@@ -2,10 +2,11 @@ import React from 'react'
 import { themes, impulses } from '../constants'
 import BehaviourButton from '../BehaviourButton'
 import { useDispatch, useSelector } from 'react-redux'
-import { selectSkipIntro, toggleIntro } from '../behaviourControlsSlice'
+import { selectSkipIntro, selectActivateGlobalKnowledge, toggleIntro, toggleGlobalKnowledge } from '../behaviourControlsSlice'
 
 const ImpulseControls = () => {
   let intro = useSelector(selectSkipIntro)
+  let globalKnowledge = useSelector(selectActivateGlobalKnowledge)
   let dispatch = useDispatch()
 
   return (
@@ -20,6 +21,15 @@ const ImpulseControls = () => {
           />
           <label className="form-check-label" for="skipIntroCheck">
             Skip Intro on theme change  
+          </label>
+        </div>
+		<div className="form-check">
+          <input
+            className="form-check-input" type="checkbox" checked={globalKnowledge} id="activateGlobalKnowledge"
+            onClick={() => dispatch(toggleGlobalKnowledge())}
+          />
+          <label className="form-check-label" for="activateGlobalKnowledge">
+            Class has common state in discussion  
           </label>
         </div>
         <div className="mt-2 btn-group">
