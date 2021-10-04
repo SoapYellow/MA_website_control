@@ -10,6 +10,7 @@ import weatherReducer from '../features/weather/weatherSlice'
 import heatmapReducer from '../features/heatmap/heatmapSlice'
 import classSelectionReducer from '../features/classSelection/classSlice'
 import presentationReducer from '../features/presentation/presentationSlice'
+import recordSlice from '../features/replay/recordSlice'
 
 export default configureStore({
   reducer: {
@@ -20,6 +21,7 @@ export default configureStore({
     schedule: scheduleReducer,
     behaviourControls: behaviourControlsReducer,
     replay: replayReducer,
+    record: recordSlice,
     weather: weatherReducer,
     heatmap: heatmapReducer,
     classSelection: classSelectionReducer,
