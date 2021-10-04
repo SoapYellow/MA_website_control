@@ -38,7 +38,6 @@ const SidebarMenu = () => (
       <ul className='nav flex-column'>
         <NavLink to="/">Classroom Controls</NavLink>
         <NavLink to="/scenario">Scenario</NavLink>
-        <NavLink to="/Legacy_Replay">Replay Controls (Legacy)</NavLink>
         <NavLink to="/replay">Record/Replay</NavLink>
         <NavLink to="/Weather">Weather</NavLink>
         <NavLink to="/classSelection">Class Selection</NavLink>
@@ -63,7 +62,6 @@ const Main = () => (
           <Switch>
             <Route path="/" exact><pages.Dashboard /></Route>
             <Route path="/scenario" exact><pages.Scenario /></Route>
-            <Route path="/Legacy_Replay" exact><pages.Replay_Legacy /></Route>
             <Route path="/Weather" exact><pages.Weather /></Route>
             <Route path="/replay" exact><pages.Replay /></Route>
             <Route path="/heatmap" exact><pages.Heatmap /></Route>

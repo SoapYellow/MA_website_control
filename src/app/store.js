@@ -4,7 +4,6 @@ import websocketReducer from '../features/websocket/websocketSlice'
 import scenarioReducer from '../features/scenario/scenarioSlice'
 import canvasReducer from '../features/classCanvas/canvasSlice'
 import scheduleReducer from '../features/schedule/scheduleSlice'
-import legacyReplayReducer from '../features/replay_legacy/replaySlice'
 import behaviourControlsReducer from '../features/behaviourControls/behaviourControlsSlice'
 import replayReducer from '../features/replay/replaySlice'
 import weatherReducer from '../features/weather/weatherSlice'
@@ -19,7 +18,6 @@ export default configureStore({
     scenario: scenarioReducer,
     canvas: canvasReducer,
     schedule: scheduleReducer,
-    record: legacyReplayReducer,
     behaviourControls: behaviourControlsReducer,
     replay: replayReducer,
     weather: weatherReducer,
