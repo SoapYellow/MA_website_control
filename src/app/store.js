@@ -4,13 +4,13 @@ import websocketReducer from '../features/websocket/websocketSlice'
 import scenarioReducer from '../features/scenario/scenarioSlice'
 import canvasReducer from '../features/classCanvas/canvasSlice'
 import scheduleReducer from '../features/schedule/scheduleSlice'
-import legacyReplayReducer from '../features/replay_legacy/replaySlice'
 import behaviourControlsReducer from '../features/behaviourControls/behaviourControlsSlice'
 import replayReducer from '../features/replay/replaySlice'
 import weatherReducer from '../features/weather/weatherSlice'
 import heatmapReducer from '../features/heatmap/heatmapSlice'
 import classSelectionReducer from '../features/classSelection/classSlice'
 import presentationReducer from '../features/presentation/presentationSlice'
+import recordSlice from '../features/replay/recordSlice'
 
 export default configureStore({
   reducer: {
@@ -19,9 +19,9 @@ export default configureStore({
     scenario: scenarioReducer,
     canvas: canvasReducer,
     schedule: scheduleReducer,
-    record: legacyReplayReducer,
     behaviourControls: behaviourControlsReducer,
     replay: replayReducer,
+    record: recordSlice,
     weather: weatherReducer,
     heatmap: heatmapReducer,
     classSelection: classSelectionReducer,
