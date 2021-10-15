@@ -62,7 +62,7 @@ const Canvas = props => {
 
   const onClick = ({ clientX, clientY }) => {
     // TODO: somehow get this to be available in a more elegant way
-    const { left, top } = document.getElementById('classCanvas').getBoundingClientRect()
+    const { left, top } = document.getElementById(props.id).getBoundingClientRect()
     props.onClick(clientX - left, clientY - top)
   }
 
