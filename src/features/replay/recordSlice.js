@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { emitMsg } from '../websocket/websocketSlice'
+import { emitMsg, emit } from '../websocket/websocketSlice'
 
 const initialState = {
   isRecording: false,
@@ -38,8 +38,7 @@ export const recordSlice = createSlice({
     clearRecording: (state, action) => {
       state.recording = undefined
     }
-
-    /*
+	/*
     init: (state, action) => {
       return action.payload
     },
@@ -100,7 +99,7 @@ export const recordSlice = createSlice({
       state.currentStudentPerspective = null
       emit({ type: 'manageReplay', command: 'resetPerspective'})
     }
-    */
+	*/
   }
 })
 

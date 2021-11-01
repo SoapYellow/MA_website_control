@@ -4,7 +4,7 @@ import { statusSelector } from '../websocket/websocketSlice'
 import "./styling.css"
 
 import {
-  requestReplayFiles, startRecording, stopRecording, abortRecording, startLoading, stopLoading, toggleTab, pauseLoading, continueLoading, setCurrentStudentPerspective,
+  requestReplayFiles, controlRecording, startLoading, stopLoading, toggleTab, pauseLoading, continueLoading, setCurrentStudentPerspective,
   selectReplayFiles, updateCurrentReplay, selectCurrentReplay, getCurrentReplayTime, updateCurrentReplayTime, tickCurrentRecordingTime, tickCurrentReplayTime, getRecordingState, getCurrentRecordingTime,
   getLoadingState, getToggleState, getCurrentStudentPerspective, resetPerspective, getLengthReplay, getStartTimeRecording
 } from "./recordSlice"
@@ -86,13 +86,13 @@ const RecordHeader = () => {
   return (
     <>
       <div className="container">
-        <button className="btn btn-primary mr-5" disabled={isRecording} onClick={() => dispatch(startRecording(new Date().getTime()))}>
+        <button className="btn btn-primary mr-5" disabled={isRecording} onClick={() => dispatch(controlRecording("start"))}>
           Start Recording
       </button >
-        <button className="btn btn-primary mr-5" disabled={!isRecording} onClick={() => dispatch(stopRecording())}>
+        <button className="btn btn-primary mr-5" disabled={!isRecording} onClick={() => dispatch(controlRecording("stop"))}>
           Stop Recording
      </button>
-        <button className="btn btn-danger mr-5" disabled={!isRecording} onClick={() => dispatch(abortRecording())}>
+        <button className="btn btn-danger mr-5" disabled={!isRecording} onClick={() => dispatch(controlRecording("abort"))}>
           Abort Recording
      </button>
       </div>
