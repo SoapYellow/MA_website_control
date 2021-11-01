@@ -1,7 +1,7 @@
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import ExportState from '../../components/ExportState'
-import { selectIsRecording, selectError, controlRecording, selectRecording, clearRecording } from './recordSlice'
+import { selectIsRecording, selectError, controlRecording, selectRecording } from './recordSlice'
 
 const abort = controlRecording({ recording: false, signal: "abort" })
 const start = controlRecording({ recording: true, signal: "start" })
@@ -18,7 +18,7 @@ const RecorderControls = () => {
 
     return (
         <div className="d-flex justify-content-end">
-            { error != "" && (<span className="alert alert-danger">{error}</span>) }
+            { error !== "" && (<span className="alert alert-danger">{error}</span>) }
             <button className={`btn ${type}`} onClick={onClick}>
                 {isRecording ? "Stop" : "Start" } Recording
             </button>
