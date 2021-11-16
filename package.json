@@ -18,7 +18,7 @@
   "homepage": "./",
   "main": "electron-start.for.builder.js",
   "scripts": {
-    "start": "react-scripts start",
+    "start": "react-scripts --openssl-legacy-provider start",
     "react-build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
