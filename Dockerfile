@@ -1,14 +1,22 @@
-FROM node:16-alpine
-
+# intermediate container
+FROM node:18-alpine3.15 AS builder
 WORKDIR /usr/app
+
 COPY package*.json ./
-RUN yarn install
+RUN npm ci
 
 COPY src ./src
 COPY public ./public
 
-RUN yarn run react-build
-RUN yarn global add serve
+RUN npm run react-build
 
 EXPOSE 3000
-CMD ["serve", "-s", "build"]
+
+# deployment container
+FROM node:18-alpine3.15 AS deploy
+WORKDIR /usr/app
+
+COPY --from=builder /usr/app/build ./
+
+RUN npm i -g serve@14.0.1
+CMD ["serve", "-s", "."]
