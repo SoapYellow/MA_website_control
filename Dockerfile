@@ -12,11 +12,11 @@ RUN npm run react-build
 
 EXPOSE 3000
 
-# deployment container
-FROM node:18-alpine3.15 AS deploy
-WORKDIR /usr/app
+# deployment container (https://hub.docker.com/r/abdennour/nginx-distroless-unprivileged)
+FROM abdennour/nginx-distroless-unprivileged:1.19 as release
+WORKDIR /usr/share/nginx/html
 
-COPY --from=builder /usr/app/build ./
+COPY --from=builder --chown=1001:0 /usr/app/build/. ./
 
-RUN npm i -g serve@14.0.1
-CMD ["serve", "-s", "."]
+EXPOSE 8080
+USER 1001
