@@ -1,21 +1,20 @@
 // TODO: Find a nicer way to import these
-import fishbone from './thumbnails/chairs/fishbone.svg'
-import groupTables from './thumbnails/chairs/group_tables.svg'
-import horseshoe from './thumbnails/chairs/horseshoe.svg'
-import pairTables from './thumbnails/chairs/pair_tables.svg'
+import { ReactComponent as fishbone } from './thumbnails/chairs/fishbone.svg'
+import { ReactComponent as groupTables } from './thumbnails/chairs/group_tables.svg'
+import { ReactComponent as horseshoe } from './thumbnails/chairs/horseshoe.svg'
+import { ReactComponent as pairTables } from './thumbnails/chairs/pair_tables.svg'
 
 import plasteredCourt from './thumbnails/exteriors/plastered_court.jpg'
 import treeCourt from './thumbnails/exteriors/tree_court.jpg'
-
 import defaultClass from './thumbnails/rooms/default_class.jpg'
 import woodenClass from './thumbnails/rooms/wooden_class.jpg'
-import labClass from './thumbnails/rooms/labroom.PNG'
+import labClass from './thumbnails/rooms/labroom.jpg'
 
 import woodenFront from './thumbnails/front/wooden_front.jpg'
-import whiteboardFront from './thumbnails/front/labfront.PNG'
-import bigBlackboard from './thumbnails/front/bigblackboard.PNG'
-import whiteboard from './thumbnails/front/whiteboard.PNG'
-import beamer from './thumbnails/front/beamer.PNG'
+import whiteboardFront from './thumbnails/front/labfront.jpg'
+import bigBlackboard from './thumbnails/front/bigblackboard.jpg'
+import whiteboard from './thumbnails/front/whiteboard.jpg'
+import beamer from './thumbnails/front/beamer.jpg'
 
 export default {
     // list of all valid rooms
