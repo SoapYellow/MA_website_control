@@ -16,7 +16,7 @@ export const neutral = ['Idle']
 neutral.forEach(b => behaviourColors[b] = NEUTRAL)
 
 export const GOOD = 'success'
-export const good = ['Writing', 'RaiseArm', 'AskQuestion', 'PutOnGoggles', 'StartNoisyFlame', 'TurnOffBunsenBurner', 'HeatUpSubstance']
+export const good = ['Writing', 'RaiseArm', 'AskQuestion', 'PutOnGoggles', 'StartNoisyFlame', 'TurnOffBunsenBurner', 'HeatUpSubstance', 'Typing']
 good.forEach(b => behaviourColors[b] = GOOD)
 
 export const WARNING = 'warning'
