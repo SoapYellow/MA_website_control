@@ -16,13 +16,13 @@ const femaleQuestions = [
     "kann ich was essen-female", "Hunger-female"
 ]
 
-const QuestionSelector = ({ student: { name, id, isMale } }) => {
+const QuestionSelector = ({ student: { name, id, gender } }) => {
     let dispatch = useDispatch()
     let qNum = useSelector(selectQuestionContext)[id]
 
     let onClick = i => dispatch(questionContext(id, i))
 
-    let questions = isMale ? maleQuestions : femaleQuestions
+    let questions = gender === "male" ? maleQuestions : femaleQuestions
 
     return (
         <div className="mt-1">
