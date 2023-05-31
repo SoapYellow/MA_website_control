@@ -12,8 +12,8 @@ stages:
   
 build:
   stage: build
-#  only:
-#    - master
+  only:
+    - master
   image:
     name: gcr.io/kaniko-project/executor:v1.9.0-debug
     entrypoint: [""]
@@ -28,7 +28,7 @@ build:
 
 deploy:
   only:
-  - main
+  - master
   before_script:
     - mkdir /root/.ssh
     - chmod 700 /root/.ssh
