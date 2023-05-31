@@ -1,5 +1,5 @@
 
-image: ubuntu:latest
+image: alpine:latest
 
 variables:
   DOCKER_BUILDKIT: 1
