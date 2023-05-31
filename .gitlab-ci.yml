@@ -7,10 +7,11 @@ variables:
 
 
 stages:
+  - build
   - deploy
   
 build:
-  stage: deploy
+  stage: build
 #  only:
 #    - master
   image:
@@ -24,4 +25,22 @@ build:
       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
       --destination ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}${CI_COMMIT_TAG}
       --destination ${CI_REGISTRY_IMAGE}:latest
+
+deploy:
+  only:
+  - main
+  before_script:
+    - mkdir /root/.ssh
+    - chmod 700 /root/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > /root/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+    - apk add openssh
+  stage: deploy
+  script:
+    - ssh  -o StrictHostKeyChecking=no -i  /root/.ssh/id_rsa root@echalk.soft.cs.uni-potsdam.de "echo 'test'"
+    #- ssh  -i  /root/.ssh/id_rsa root@runa-01.soft.cs.uni-potsdam.de "docker login -u $REGISTRY_USERNAME -p $REGISTRY_PASSWORD registry.cs.uni-potsdam.de"
+    #- ssh  -i  /root/.ssh/id_rsa root@runa-01.soft.cs.uni-potsdam.de "docker stop runa-01 && docker rm runa-01"
+    #- ssh  -i  /root/.ssh/id_rsa root@runa-01.soft.cs.uni-potsdam.de "docker run --name runa-01 --restart always -dit -p 2345:5000 registry.cs.uni-potsdam.de/runa/runa:${CI_COMMIT_SHORT_SHA}"
 
