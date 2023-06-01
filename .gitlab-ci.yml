@@ -40,7 +40,6 @@ deploy:
   stage: deploy
   script:
     - ssh  -o StrictHostKeyChecking=no -i  /root/.ssh/id_rsa root@echalk.soft.cs.uni-potsdam.de "echo 'test'"
-    #- ssh  -i  /root/.ssh/id_rsa root@runa-01.soft.cs.uni-potsdam.de "docker login -u $REGISTRY_USERNAME -p $REGISTRY_PASSWORD registry.cs.uni-potsdam.de"
-    #- ssh  -i  /root/.ssh/id_rsa root@runa-01.soft.cs.uni-potsdam.de "docker stop runa-01 && docker rm runa-01"
-    #- ssh  -i  /root/.ssh/id_rsa root@runa-01.soft.cs.uni-potsdam.de "docker run --name runa-01 --restart always -dit -p 2345:5000 registry.cs.uni-potsdam.de/runa/runa:${CI_COMMIT_SHORT_SHA}"
+    - ssh  -i  /root/.ssh/id_rsa root@echalk.soft.cs.uni-potsdam.de "docker stop website-control && docker rm website-control"
+    - ssh  -i  /root/.ssh/id_rsa root@echalk.soft.cs.uni-potsdam.de "docker run --name website-control --restart always -dit -p 127.0.0.1:8080:80 gitup.uni-potsdam.de:4567/wiepke/website-control:${CI_COMMIT_SHORT_SHA}"
 
