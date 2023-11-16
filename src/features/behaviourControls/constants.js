@@ -32,7 +32,10 @@ export const impulses = ['positive', 'neutral', 'negative', 'evoke']
 impulses.forEach(b => behaviourColors[b] = IMPULSE)
 
 export const THEME_SELECTION = 'primary'
-export const themes = ['Bismarck', 'Wende', 'achterMai', 'Bunsenbrenner','Nachfrageverschiebung','Französisch1','Französisch2','Französisch3','Französisch4','Französisch5','Spanisch1','Spanisch2','Spanisch3','Spanisch4','Spanisch5']
+export const themes = [
+  'Bismarck', 'Wende', 'achterMai', 'Bunsenbrenner','Nachfrageverschiebung','Französisch1','Französisch2','Französisch3','Französisch4','Französisch5','Spanisch1','Spanisch2','Spanisch3','Spanisch4','Spanisch5',
+  'Englisch_Unterricht_1', 'Englisch_Unterricht_2', 'Englisch_Unterricht_3', 'Englisch_Unterricht_4', 'Englisch_Unterricht_5', 'Englisch_Unterricht_6', 
+]
 themes.forEach(b => behaviourColors[b] = THEME_SELECTION)
 
 // Export behaviour labels in two different categories (maybe use map here instead?)

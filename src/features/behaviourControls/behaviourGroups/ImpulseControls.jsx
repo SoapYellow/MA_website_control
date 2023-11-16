@@ -2,7 +2,7 @@ import React from 'react'
 import { themes, impulses } from '../constants'
 import BehaviourButton from '../BehaviourButton'
 import { useDispatch, useSelector } from 'react-redux'
-import { selectSkipIntro, selectActivateGlobalKnowledge, toggleIntro, toggleGlobalKnowledge } from '../behaviourControlsSlice'
+import { selectSkipIntro, selectActivateGlobalKnowledge, toggleIntro, toggleGlobalKnowledge, setBehaviour } from '../behaviourControlsSlice'
 
 const ImpulseControls = () => {
   let intro = useSelector(selectSkipIntro)
@@ -32,9 +32,11 @@ const ImpulseControls = () => {
             Class has common state in discussion  
           </label>
         </div>
-        <div className="mt-2 btn-group">
-          {themes.map(t => <BehaviourButton behaviour={t} type="theme" />)}
-        </div>
+
+        <select onChange={ev => dispatch(setBehaviour({behaviour: ev.target.value, type: "theme", students: []}))}>
+            <option value="">Thema auswählen</option>
+            {themes.map(b => (<option value={b}>{b}</option>))}
+        </select>
       </div>
 
       <div className="col">
