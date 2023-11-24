@@ -25,7 +25,8 @@
     "dist": "npm run react-build && electron-builder && cp dist -r ../Assets/StreamingAssets/dist"
   },
   "eslintConfig": {
-    "extends": "react-app"
+    "extends": "react-app",
+    "parser": "@babel/eslint-parser"
   },
   "browserslist": {
     "production": [
