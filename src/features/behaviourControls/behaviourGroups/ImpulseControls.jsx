@@ -52,8 +52,8 @@ const ImpulseControls = () => {
 
                 <div className="col">
                     <h4>Impulses</h4>
-                    <div className={"btn-group-vertical mx-4 my-3"}>
-                        <div className="btn-group"> {/* TODO: Fix alignments */}
+                    <div className={"btn-group-vertical my-2"}>
+                        <div className="btn-group">
                             {impulses.map(i => <BehaviourButton behaviour={i} type="impulse"/>)}
                         </div>
                         <div className="btn-group">
