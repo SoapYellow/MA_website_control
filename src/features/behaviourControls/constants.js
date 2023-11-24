@@ -28,8 +28,14 @@ export const bad = ['Hitting', 'Throwing', 'Chatting', 'HeatUpSubstanceWrong', '
 bad.forEach(b => behaviourColors[b] = DANGER)
 
 export const IMPULSE = 'info'
-export const impulses = ['positive', 'neutral', 'negative', 'evoke']
-impulses.forEach(b => behaviourColors[b] = IMPULSE)
+export const impulses = ['positive', 'neutral', 'negative']
+behaviourColors['positive'] = GOOD;
+behaviourColors['neutral'] = WARNING;
+behaviourColors['negative'] = DANGER;
+
+export const evoke = ['evoke']
+behaviourColors['evoke'] = IMPULSE;
+
 
 export const THEME_SELECTION = 'primary'
 export const themes = [
