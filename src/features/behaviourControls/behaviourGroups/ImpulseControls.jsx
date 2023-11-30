@@ -9,12 +9,12 @@ import {
     toggleGlobalKnowledge,
     toggleIntro
 } from '../behaviourControlsSlice'
+import Timer from "./Timer";
 
 const ImpulseControls = () => {
     let intro = useSelector(selectSkipIntro)
     let globalKnowledge = useSelector(selectActivateGlobalKnowledge)
     let dispatch = useDispatch()
-
     return (
         <div>
             <div className="row mt-2">
@@ -60,6 +60,11 @@ const ImpulseControls = () => {
                             {evoke.map(i => <BehaviourButton behaviour={i} type="impulse"/>)}
                         </div>
                     </div>
+                </div>
+
+                <div className="col">
+                    <h4>School Gong Timer</h4>
+                    <Timer></Timer>
                 </div>
             </div>
         </div>

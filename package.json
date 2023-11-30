@@ -11,7 +11,8 @@
     "react-feather": "^2.0.9",
     "react-redux": "^7.2.0",
     "react-router-dom": "^5.2.0",
-    "react-scripts": "^5.0.1"
+    "react-scripts": "^5.0.1",
+    "react-timer-hook": "^3.0.7"
   },
   "homepage": "./",
   "main": "electron-start.for.builder.js",
