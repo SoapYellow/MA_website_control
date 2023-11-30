@@ -2,12 +2,16 @@ import React, {useState} from 'react'
 import {useTimer} from "react-timer-hook";
 import {emitJson} from "../../websocket/websocketSlice";
 
-let expireTimestamp = new Date()
 
 const Timer = () => {
     const [resetHours, SetHours] = useState(0)
     const [resetMinutes, SetMinutes] = useState(10)
     const [resetSeconds, SetSeconds] = useState(0)
+
+    let totalSeconds = resetHours * 3600 + resetMinutes * 60 + resetSeconds
+
+    let expireTimestamp = new Date()
+    expireTimestamp.setSeconds(expireTimestamp.getSeconds() + totalSeconds)
 
     let RestartTimer = () => {
         let timer = new Date()
@@ -16,11 +20,7 @@ const Timer = () => {
         if (!isRunning)
             pause()
     }
-    
-    let SetExpiryTimestamp = () => {
-        expireTimestamp = new Date()
-        expireTimestamp.setSeconds(expireTimestamp.getSeconds() + totalSeconds)
-    }
+
     let SetTime = (event, func) => {
         func(Math.max(parseInt(event.target.value), 0))
     }
@@ -29,8 +29,6 @@ const Timer = () => {
         emitJson("playSound", {sound: "chime"})
     }
 
-    let totalSeconds = resetHours * 3600 + resetMinutes * 60 + resetSeconds
-    SetExpiryTimestamp()
 
     let {
         seconds, minutes, hours, isRunning, pause, resume, restart,
