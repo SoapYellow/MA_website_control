@@ -4,6 +4,7 @@ import { Link, Switch, Route, HashRouter as Router } from 'react-router-dom'
 import Hotkeys from './Hotkeys'
 
 import * as pages from './pages'
+import SchoolGong from "./features/schoolGong/SchoolGong";
 
 const NavBar = () => (
   <nav className='navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow'>
@@ -34,22 +35,25 @@ const NavLink = ({ to, children }) => {
 
 const SidebarMenu = () => (
   <nav id='sidebarMenu' className='col-md-3 col-lg-2 d-md-block bg-light sidebar collapse'>
-    <div className='sidebar-sticky pt-3'>
-      <ul className='nav flex-column'>
-        <NavLink to="/">Classroom Controls</NavLink>
-        <NavLink to="/scenario">Scenario</NavLink>
-        <NavLink to="/replay">Record/Replay</NavLink>
-        <NavLink to="/Weather">Weather</NavLink>
-        <NavLink to="/classSelection">Class Selection</NavLink>
-        <NavLink to="/heatmap">Heatmap</NavLink>
-        <NavLink to="/presentation">Presentation</NavLink>
-      </ul>
-    </div>
+      <div className='sidebar-sticky pt-3'>
+          <ul className='nav flex-column' style={{height: "50%"}}>
+              <NavLink to="/">Classroom Controls</NavLink>
+              <NavLink to="/scenario">Scenario</NavLink>
+              <NavLink to="/replay">Record/Replay</NavLink>
+              <NavLink to="/Weather">Weather</NavLink>
+              <NavLink to="/classSelection">Class Selection</NavLink>
+              <NavLink to="/heatmap">Heatmap</NavLink>
+              <NavLink to="/presentation">Presentation</NavLink>
+          </ul>
+          <div className={"px-3"}>
+              <SchoolGong/>
+          </div>
+      </div>
   </nav>
 )
 
 const Main = () => (
-  <Router>
+    <Router>
     {/* Logic Components */}
     <Hotkeys />
 

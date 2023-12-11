@@ -9,17 +9,11 @@ import {
     toggleGlobalKnowledge,
     toggleIntro
 } from '../behaviourControlsSlice'
-import {emitJson} from "../../websocket/websocketSlice";
-import Timer from "../Timer";
 
 const ImpulseControls = () => {
     let intro = useSelector(selectSkipIntro)
     let globalKnowledge = useSelector(selectActivateGlobalKnowledge)
     let dispatch = useDispatch()
-
-    let PlayChime = () => {
-        emitJson("playSound", {sound: "chime"})
-    }
 
     return (
         <div>
@@ -66,17 +60,6 @@ const ImpulseControls = () => {
                             {evoke.map(i => <BehaviourButton behaviour={i} type="impulse"/>)}
                         </div>
                     </div>
-                </div>
-
-                <div className="col">
-                    <h4>School Gong</h4>
-                    <div className="btn-group px-0 py-0 my-2">
-                        <Timer onTimerExpired={PlayChime} className="mt-2" style={{width: "100%"}}></Timer>
-                        <button className="btn btn-dark" onClick={PlayChime}>
-                            Play Gong
-                        </button>
-                    </div>
-                    
                 </div>
             </div>
         </div>

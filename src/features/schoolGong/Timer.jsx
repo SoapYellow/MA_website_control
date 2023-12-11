@@ -1,7 +1,7 @@
 import React, {useState} from 'react'
 import {useTimer} from "react-timer-hook";
 import "./Timer.css"
-import {toHex} from "./constants";
+import {toHex} from "../behaviourControls/constants";
 
 
 const Timer = ({onTimerExpired, className, style}) => {
