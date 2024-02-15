@@ -3,7 +3,8 @@ FROM node:18-alpine3.15 AS builder
 WORKDIR /usr/app
 
 COPY package*.json ./
-RUN npm ci
+#RUN npm ci
+RUN npm install 
 
 COPY src ./src
 COPY public ./public
