@@ -12,8 +12,8 @@ stages:
   
 build:
   stage: build
-#  only:
-#    - master
+  only:
+    - master
   image:
     name: gcr.io/kaniko-project/executor:v1.20.0-debug
     entrypoint: [""]
@@ -37,7 +37,7 @@ deploy:
     - apk add openssh
   stage: deploy
   script:
-    - ssh  -o StrictHostKeyChecking=no -i  /root/.ssh/id_rsa root@echalk.soft.cs.uni-potsdam.de "echo 'test'"
+    - ssh  -o StrictHostKeyChecking=no -i  /root/.ssh/id_rsa root@teach-r.soft.cs.uni-potsdam.de "echo 'test'"
     - ssh  -i  /root/.ssh/id_rsa root@echalk.soft.cs.uni-potsdam.de "docker stop website-control && docker rm website-control"
     - ssh  -i  /root/.ssh/id_rsa root@echalk.soft.cs.uni-potsdam.de "docker run --name website-control --restart always -dit -p 127.0.0.1:8080:80 gitup.uni-potsdam.de:4567/wiepke/website-control:${CI_COMMIT_SHORT_SHA}"
 
