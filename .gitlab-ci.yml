@@ -1,6 +1,6 @@
 defaults:
   tags:
-    - teach-r
+    - teachr
 
 variables:
   GIT_STRATEGY: clone
