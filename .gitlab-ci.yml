@@ -1,8 +1,9 @@
-image: alpine:latest
+default:
+  tags:
+    - teach-r
 
 variables:
   GIT_STRATEGY: clone
-
 
 stages:
   - build
@@ -24,6 +25,7 @@ build:
       --destination ${CI_REGISTRY_IMAGE}:latest
 
 deploy:
+  image: alpine:latest
   only:
   - master
   before_script:
