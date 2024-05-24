@@ -36,6 +36,12 @@ behaviourColors['negative'] = DANGER;
 export const evoke = ['evoke']
 behaviourColors['evoke'] = IMPULSE;
 
+// Those animations should be available in each theme.
+export const defaultAnimationList = [
+    'Idle', 'RaiseArm', 'AskQuestion', 'Typing',
+    'Eating', 'Drinking', 'Playing', 'Staring', 'Tapping',
+    'Hitting', 'Throwing', 'Chatting'
+];
 
 export const THEME_SELECTION = 'primary'
 export const themes = [
