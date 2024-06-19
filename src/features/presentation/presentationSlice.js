@@ -52,6 +52,9 @@ export const selectData = ({ presentation }) => ({
 export const selectSlideCount = state => selectSlides(state).length
 
 /*
+
+
+
 export const presentationSlice = createSlice({
   name: 'presentation',
   initialState: { files: [], file_names: [], current_slide: 0 , time: [], overallTime: 0},
@@ -114,6 +117,9 @@ export const presentationSlice = createSlice({
           overallTime: time.payload}
         
        }
+
+
+      
   }
 })
 export const {

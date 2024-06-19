@@ -1,10 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { init, syncBehaviour } from '../classState/studentsSlice'
 import { init as canvasInit } from '../classCanvas/canvasSlice'
-import { updateReplayFiles, setLengthReplay, throwError, receiveRecording} from '../replay/recordSlice'
+import {updateReplayFiles, setLengthReplay, throwError, receiveRecording} from '../replay/recordSlice'
 import { setPaused, setTime } from '../replay/replaySlice'
 import { changeSlide } from '../presentation/presentationSlice'
-import { changeAnimationButtons } from '../behaviourControls/behaviourControlsSlice'
 
 export const websocketSlice = createSlice({
   name: 'websocket',
@@ -74,44 +73,29 @@ class Teacher {
 export const teacher = new Teacher()
 
 const messageHandlers = dispatch => ({
-    bootstrap: payload => { dispatch(init(payload)); dispatch(canvasInit(payload.students)) },
-    //syncPresentation : ({current_slide, timing, overalltime})=> { dispatch(updateSlide(current_slide));dispatch(updateTime(timing));dispatch(updateOverallTime(overalltime))},
-    behave: student => dispatch(syncBehaviour(student)),
-    syncTeacher: pos => teacher.setTeacherPos(pos),
-    replay: replayInfoUnity => dispatch(updateReplayFiles(replayInfoUnity.replayNames)),
-    setReplayLength: replayInfoUnity => dispatch(setLengthReplay(replayInfoUnity.replayLength)),
+  bootstrap: payload => { dispatch(init(payload)); dispatch(canvasInit(payload.students)) },
+  //syncPresentation : ({current_slide, timing, overalltime})=> { dispatch(updateSlide(current_slide));dispatch(updateTime(timing));dispatch(updateOverallTime(overalltime))},
+  behave: student => dispatch(syncBehaviour(student)),
+  syncTeacher: pos => teacher.setTeacherPos(pos),
+  replay: replayInfoUnity => dispatch(updateReplayFiles(replayInfoUnity.replayNames)),
+  setReplayLength: replayInfoUnity => dispatch(setLengthReplay(replayInfoUnity.replayLength)),
   
-    submitRecording: json => dispatch(receiveRecording(json)),
-    recordingError: json => dispatch(throwError(json)),
-    replaySync: ({ message }) => dispatch(setTime(parseFloat(message))),
-    replayState: ({ message }) => dispatch(setPaused('pause' === message)),
-    syncSlide: ({ message }) => dispatch(changeSlide(parseInt(message))),
-    availableAnimations: (payload) => {
-        console.log("WebSocket received availableAnimations message:", payload);
-        try {
-            // Prüfen, ob payload ein JSON-String ist
-            if (typeof payload === 'string') {
-                const parsedMessage = JSON.parse(payload);
-                console.log("Parsed message:", parsedMessage);
-                dispatch(changeAnimationButtons(parsedMessage));
-            } else {
-                console.error("Payload is not a string:", payload);
-            }
-        } catch (error) {
-            console.error("Error parsing message:", error);
-        }
-    }
+  submitRecording: json => dispatch(receiveRecording(json)),
+  recordingError: json => dispatch(throwError(json)),
+  replaySync: ({ message }) => dispatch(setTime(parseFloat(message))),
+  replayState: ({ message }) => dispatch(setPaused('pause' === message)),
+  syncSlide: ({ message }) => dispatch(changeSlide(parseInt(message)))
 })
 
 const handleMessage = (action, dispatch) => {
-    const handler = messageHandlers(dispatch)[action.type];
+  const handler = messageHandlers(dispatch)[action.type]
 
-    if (handler) {
-        handler(action.payload);
-    } else {
-        dispatch(socketError('Unbekannter Aktionstyp ' + action.type));
-        dispatch(connectionState('warning'));
-    }
+  if (handler) {
+    handler(action.payload)
+  } else {
+    dispatch(socketError('Unbekannter Aktionstyp ' + action.type))
+    dispatch(connectionState('warning'))
+  }
 }
 
 export const initSocket = (retry = false) => dispatch => {
