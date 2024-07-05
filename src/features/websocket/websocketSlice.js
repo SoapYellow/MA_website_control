@@ -1,22 +1,23 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { init, syncBehaviour } from '../classState/studentsSlice'
 import { init as canvasInit } from '../classCanvas/canvasSlice'
-import {updateReplayFiles, setLengthReplay, throwError, receiveRecording} from '../replay/recordSlice'
+import { updateReplayFiles, setLengthReplay, throwError, receiveRecording } from '../replay/recordSlice'
 import { setPaused, setTime } from '../replay/replaySlice'
 import { changeSlide } from '../presentation/presentationSlice'
+import { setImpulseButtonText } from '../behaviourControls/behaviourControlsSlice'
 
 export const websocketSlice = createSlice({
-  name: 'websocket',
-  initialState: {
-    status: 'closed', // TODO other interesting states?
-    error: '',
-    connecting: false
-  },
-  reducers: {
-    connectionState: (state, action) => ({ ...state, status: action.payload, connecting: false }),
-    socketError: (state, action) => ({ ...state, error: action.payload }),
-    tryConnect: (state, action) => ({ ...state, connecting: true })
-  }
+    name: 'websocket',
+    initialState: {
+        status: 'closed', // TODO other interesting states?
+        error: '',
+        connecting: false
+    },
+    reducers: {
+        connectionState: (state, action) => ({ ...state, status: action.payload, connecting: false }),
+        socketError: (state, action) => ({ ...state, error: action.payload }),
+        tryConnect: (state, action) => ({ ...state, connecting: true })
+    }
 })
 
 export const { connectionState, socketError } = websocketSlice.actions
@@ -73,18 +74,19 @@ class Teacher {
 export const teacher = new Teacher()
 
 const messageHandlers = dispatch => ({
-  bootstrap: payload => { dispatch(init(payload)); dispatch(canvasInit(payload.students)) },
-  //syncPresentation : ({current_slide, timing, overalltime})=> { dispatch(updateSlide(current_slide));dispatch(updateTime(timing));dispatch(updateOverallTime(overalltime))},
-  behave: student => dispatch(syncBehaviour(student)),
-  syncTeacher: pos => teacher.setTeacherPos(pos),
-  replay: replayInfoUnity => dispatch(updateReplayFiles(replayInfoUnity.replayNames)),
-  setReplayLength: replayInfoUnity => dispatch(setLengthReplay(replayInfoUnity.replayLength)),
+    bootstrap: payload => { dispatch(init(payload)); dispatch(canvasInit(payload.students)) },
+    //syncPresentation : ({current_slide, timing, overalltime})=> { dispatch(updateSlide(current_slide));dispatch(updateTime(timing));dispatch(updateOverallTime(overalltime))},
+    behave: student => dispatch(syncBehaviour(student)),
+    syncTeacher: pos => teacher.setTeacherPos(pos),
+    replay: replayInfoUnity => dispatch(updateReplayFiles(replayInfoUnity.replayNames)),
+    setReplayLength: replayInfoUnity => dispatch(setLengthReplay(replayInfoUnity.replayLength)),
   
-  submitRecording: json => dispatch(receiveRecording(json)),
-  recordingError: json => dispatch(throwError(json)),
-  replaySync: ({ message }) => dispatch(setTime(parseFloat(message))),
-  replayState: ({ message }) => dispatch(setPaused('pause' === message)),
-  syncSlide: ({ message }) => dispatch(changeSlide(parseInt(message)))
+    submitRecording: json => dispatch(receiveRecording(json)),
+    recordingError: json => dispatch(throwError(json)),
+    replaySync: ({ message }) => dispatch(setTime(parseFloat(message))),
+    replayState: ({ message }) => dispatch(setPaused('pause' === message)),
+    syncSlide: ({ message }) => dispatch(changeSlide(parseInt(message))),
+    setImpulseButtonText: payload => dispatch(setImpulseButtonText(payload))
 })
 
 const handleMessage = (action, dispatch) => {
