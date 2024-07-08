@@ -3,17 +3,9 @@ import { goodBehaviours, badBehaviours, impulseArray, themeArray } from '../../c
 import BehaviourButton from './BehaviourButton'
 import ImpulseButton from './ImpulseButton'
 import ThemeButton from './ThemeButton'
-//import { useSelector } from 'react-redux'
-//import selectImpulseDescriptions from '../redux/behaviourControlsSlice'
 //import KeyBinding from './keyBinding'
 
 const BehaviourControls = () => {
-    //const impulseButtonTexts = useSelector(selectImpulseDescriptions)
-
-    //const getImpulseText = (impulseType) => {
-    //    return impulseButtonTexts.find(text => text.startsWith(impulseType)) || `${impulseType}:`
-    //}
-
     return (
         <div>
             <div className="mb-4">
@@ -44,23 +36,6 @@ const BehaviourControls = () => {
                         <ThemeButton key={b} theme={b} />)}
                 </div>
             </div>
-            {/*<div>*/}
-            {/*    <h3>Impulse Descriptions</h3>*/}
-            {/*    <div>*/}
-            {/*        <div>*/}
-            {/*            <label>Negative:</label>*/}
-            {/*            <input type="text" readOnly value={getImpulseText('negative').split(':')[1]} />*/}
-            {/*        </div>*/}
-            {/*        <div>*/}
-            {/*            <label>Neutral:</label>*/}
-            {/*            <input type="text" readOnly value={getImpulseText('neutral').split(':')[1]} />*/}
-            {/*        </div>*/}
-            {/*        <div>*/}
-            {/*            <label>Positive:</label>*/}
-            {/*            <input type="text" readOnly value={getImpulseText('positive').split(':')[1]} />*/}
-            {/*        </div>*/}
-            {/*    </div>*/}
-            {/*</div>*/}
         </div>
     )
 }

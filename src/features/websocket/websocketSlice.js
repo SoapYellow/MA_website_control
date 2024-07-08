@@ -86,7 +86,10 @@ const messageHandlers = dispatch => ({
     replaySync: ({ message }) => dispatch(setTime(parseFloat(message))),
     replayState: ({ message }) => dispatch(setPaused('pause' === message)),
     syncSlide: ({ message }) => dispatch(changeSlide(parseInt(message))),
-    setImpulseButtonText: payload => dispatch(setImpulseButtonText(payload))
+    setImpulseButtonText: payload => {
+        console.log('setImpulseButtonText received with payload:', payload);
+        dispatch(setImpulseButtonText(payload))
+    }
 })
 
 const handleMessage = (action, dispatch) => {
