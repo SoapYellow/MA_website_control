@@ -4,17 +4,17 @@ import BehaviourButton from '../BehaviourButton'
 import ImpulseButton from '../ImpulseButton'
 import { useDispatch, useSelector } from 'react-redux'
 import {
-    selectActivateGlobalKnowledge,
+    //selectActivateGlobalKnowledge,
     selectSkipIntro,
     setBehaviour,
-    toggleGlobalKnowledge,
+    //toggleGlobalKnowledge,
     toggleIntro,
     selectImpulseButtonTexts
 } from '../behaviourControlsSlice'
 
 const ImpulseControls = () => {
     let intro = useSelector(selectSkipIntro)
-    let globalKnowledge = useSelector(selectActivateGlobalKnowledge)
+    //let globalKnowledge = useSelector(selectActivateGlobalKnowledge)
     let impulseButtonTexts = useSelector(selectImpulseButtonTexts)
     let dispatch = useDispatch()
 
@@ -34,12 +34,26 @@ const ImpulseControls = () => {
         textAlign: 'center',
         marginRight: '8px',
         flexShrink: 0,
+        fontSize: '1.8em',
         fontWeight: 'bold'
     };
 
+    const descriptionTextStyle = {
+        height: 'auto',
+        minHeight: '25px',
+        width: '100%',
+        padding: '4px',
+        resize: 'none',
+        overflow: 'hidden' // hide scrollbar
+    };
+
+    const calculateRows = (text, charsPerRow = 47) => {
+        return Math.ceil(text.length / charsPerRow) || 1;
+    }
+
     return (
         <div className="row mt-2">
-            <div className="col-md-3"> {/* Themes column */}
+            <div className="col-md-2"> {/* Themes column */}
                 <h4>Themes</h4>
                 <div className="form-check">
                     <input
@@ -50,16 +64,16 @@ const ImpulseControls = () => {
                         Skip Intro on theme change
                     </label>
                 </div>
-                <div className="form-check">
-                    <input
-                        className="form-check-input" type="checkbox" checked={globalKnowledge}
-                        id="activateGlobalKnowledge"
-                        onClick={() => dispatch(toggleGlobalKnowledge())}
-                    />
-                    <label className="form-check-label" htmlFor="activateGlobalKnowledge">
-                        Class has common state in discussion
-                    </label>
-                </div>
+                {/*<div className="form-check">*/}
+                {/*    <input*/}
+                {/*        className="form-check-input" type="checkbox" checked={globalKnowledge}*/}
+                {/*        id="activateGlobalKnowledge"*/}
+                {/*        onClick={() => dispatch(toggleGlobalKnowledge())}*/}
+                {/*    />*/}
+                {/*    <label className="form-check-label" htmlFor="activateGlobalKnowledge">*/}
+                {/*        Class has common state in discussion*/}
+                {/*    </label>*/}
+                {/*</div>*/}
 
                 <select onChange={ev => dispatch(setBehaviour({
                     behaviour: ev.target.value,
@@ -71,10 +85,9 @@ const ImpulseControls = () => {
                 </select>
             </div>
 
-            <div className="col-md-4">
+            <div className="col-md-3">
                 {/* Impulses column */}
                 <h4>Impulses</h4>
-
                 <div className="d-flex">
                     <div className="btn-group-vertical my-2 flex-grow-1">
                         <div className="btn-group">
@@ -93,70 +106,49 @@ const ImpulseControls = () => {
                 </div>
             </div>
             
-            <div className="ml-8"> {/* Description column */}
+            <div className="col-md-7"> {/* Description column */}
                 <h4>Impulse Descriptions</h4>
                 <div>
                     {/* Positive */}
                     <div className="mb-2 d-flex align-items-center">
                         <label className="d-flex align-items-center mb-0 mr-2">
-                            <span
-                                style={{
-                                    ...circleStyle,
-                                    border: `2px solid ${toHex.success}`,
-                                    color: toHex.success
-                                }}
-                            >
-                                +
-                            </span>
-                            Positive:
+                            <span style={{ ...circleStyle, border: `1px solid ${toHex.success}`, color: toHex.success }}> + </span>
+                            {/*Pos*/}{/*itive*/}{/*:*/}
                         </label>
-                        <input
-                            type="text"
+                        <textarea
                             readOnly
                             value={getImpulseText('positive')}
                             className="form-control flex-grow-1"
+                            style={descriptionTextStyle}
+                            rows={calculateRows(getImpulseText('positive'))}
                         />
                     </div>
                     {/* Neutral */}
                     <div className="mb-2 d-flex align-items-center">
                         <label className="d-flex align-items-center mb-0 mr-2">
-                            <span
-                                style={{
-                                    ...circleStyle,
-                                    border: `2px solid ${toHex.warning}`,
-                                    color: toHex.warning
-                                }}
-                            >
-                                ~
-                            </span>
-                            Neutral:
+                            <span style={{ ...circleStyle, border: `1px solid ${toHex.warning}`, color: toHex.warning }}> ~ </span>
+                            {/*Neu*/}{/*tral*/}{/*:*/}
                         </label>
-                        <input
-                            type="text"
+                        <textarea
                             readOnly
                             value={getImpulseText('neutral')}
                             className="form-control flex-grow-1"
+                            style={descriptionTextStyle}
+                            rows={calculateRows(getImpulseText('neutral'))}
                         />
                     </div>
                     {/* Negative */}
                     <div className="mb-2 d-flex align-items-center">
                         <label className="d-flex align-items-center mb-0 mr-2">
-                            <span
-                                style={{
-                                    ...circleStyle,
-                                    border: `2px solid ${toHex.danger}`,
-                                    color: toHex.danger
-                                }}
-                            >
-                                -
-                            </span>
-                            Negative:
+                            <span style={{ ...circleStyle, border: `1px solid ${toHex.danger}`, color: toHex.danger }}> - </span>
+                            {/*Neg*/}{/*ative*/}{/*:*/}
                         </label>
-                        <input 
-                            type="text"
+                        <textarea
                             readOnly
                             value={getImpulseText('negative')}
                             className="form-control flex-grow-1"
+                            style={descriptionTextStyle}
+                            rows={calculateRows(getImpulseText('negative'))}
                         />
                     </div>
                 </div>

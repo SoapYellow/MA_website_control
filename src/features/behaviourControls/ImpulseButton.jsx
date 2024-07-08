@@ -21,35 +21,37 @@ const ImpulseButton = ({ impulse, type }) => {
     let color = behaviourColors[impulse]
     let active = impulse === (type === "theme" ? currentTheme : currentBehaviour)
 
-    let symbol = impulse === "positive" ? "+" : impulse === "neutral" ? "~" : "-";
-    let displaySymbol = impulse === "positive" || "neutral" || "negative";
-
-    const circleStyle = {
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: '24px',
-        height: '24px',
-        borderRadius: '50%',
-        border: '1px solid #fff',
-        marginRight: '5px',
-        flexShrink: 0,
-        fontWeight: 'bold'
-    };
+    let symbol = impulse === "positive" ? "+" : impulse === "neutral" ? "~" : impulse === "negative" ? "-" : ""; /* "\u2295" "\u2298" "\u2296"*/
 
     const buttonStyle = {
-        display: 'inline-flex',
+        display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
+        padding: '6px 12px',
+        fontSize: '1.2em',
+        borderRadius: '4px',
+        color: active ? '#fff' : color,
+        background: color,
+        border: `1px solid ${color}`,
+        cursor: 'pointer',
+        height: 'auto',
+    };
+
+    const symbolStyle = {
+        fontSize: '1.8em',
+        marginRight: '1px',
+        marginLeft: '1px',
+        marginBottom: '1px',
+        marginTop: '1px',
     };
 
     return (
         <button
-            className={`btn btn-${color} ${active && 'active'}`}
-            type='button'
+            className={`btn impulse-button btn-${color} ${active && 'active'}`}
+            type="button"
             onClick={() => dispatch(setBehaviour({ impulse, type, students }))}
             style={buttonStyle}>
-            {displaySymbol && <span style={circleStyle}>{symbol}</span>} {impulse}
+            <span style={symbolStyle}>{symbol}</span>
         </button>
     )
 }
