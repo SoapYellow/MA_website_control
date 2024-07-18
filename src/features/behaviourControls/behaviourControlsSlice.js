@@ -5,14 +5,15 @@ const behaviourControlsSlice = createSlice({
   name: "behaviourControls",
 
   initialState: {
-    group: "behaviour",
-    behaviour: undefined,
-    type: undefined,
-    theme: undefined,
-	impulse: undefined,
-    skipIntro: false,
-	activateGlobalKnowledge: false,
-    context: { askQuestion: {} },
+      group: "behaviour",
+      behaviour: undefined,
+      type: undefined,
+      theme: undefined,
+	  impulse: undefined,
+      skipIntro: false,
+      activateGlobalKnowledge: false,
+      impulseButtonTexts: [],
+      context: { askQuestion: {} }
   },
 
   reducers: {
@@ -55,21 +56,24 @@ const behaviourControlsSlice = createSlice({
         }
     },
 
-    /**
-     * Toggles intro option.
-     * @param {*} state
-     */
-    toggleIntro: (state) => ({ ...state, skipIntro: !state.skipIntro }),
-	toggleGlobalKnowledge: (state) => ({ ...state, activateGlobalKnowledge: !state.activateGlobalKnowledge }),
+      /**
+       * Toggles intro option.
+       * @param {*} state
+       */
+      toggleIntro: (state) => ({ ...state, skipIntro: !state.skipIntro }),
 
-    setContext: (state, action) => {
-      let context = state.context[action.payload.context]
-      context[action.payload.key] = action.payload.value
-    }
+      setImpulseButtonText: (state, action) => ({ ...state, impulseButtonTexts: action.payload }),
+
+      toggleGlobalKnowledge: (state) => ({ ...state, activateGlobalKnowledge: !state.activateGlobalKnowledge }),
+
+      setContext: (state, action) => {
+        let context = state.context[action.payload.context]
+        context[action.payload.key] = action.payload.value
+      }
   }
 })
 
-export const { setGroup, setBehaviour, toggleIntro, toggleGlobalKnowledge, setContext } = behaviourControlsSlice.actions
+export const { setGroup, setBehaviour, toggleIntro, toggleGlobalKnowledge, setImpulseButtonText, setContext } = behaviourControlsSlice.actions
 
 /** Removes behaviour and type from the selection state. */
 export const unsetBehaviour = () => setBehaviour({ behaviour: undefined, type: undefined })
@@ -81,6 +85,7 @@ export const selectImpulse = state => state.behaviourControls.impulse
 export const selectType = state => state.behaviourControls.type
 export const selectSkipIntro = state => state.behaviourControls.skipIntro
 export const selectActivateGlobalKnowledge = state => state.behaviourControls.activateGlobalKnowledge
+export const selectImpulseButtonTexts = state => state.behaviourControls.impulseButtonTexts
 export const selectContext = context => state => state.behaviourControls.context[context]
 
 export default behaviourControlsSlice.reducer

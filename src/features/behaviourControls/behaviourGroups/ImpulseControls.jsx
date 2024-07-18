@@ -1,64 +1,155 @@
 import React from 'react'
-import {evoke, impulses, themes} from '../constants'
+import { evoke, impulses, themes, toHex } from '../constants'
 import BehaviourButton from '../BehaviourButton'
-import {useDispatch, useSelector} from 'react-redux'
+import ImpulseButton from '../ImpulseButton'
+import { useDispatch, useSelector } from 'react-redux'
 import {
-    selectActivateGlobalKnowledge,
+    //selectActivateGlobalKnowledge,
     selectSkipIntro,
     setBehaviour,
-    toggleGlobalKnowledge,
-    toggleIntro
+    //toggleGlobalKnowledge,
+    toggleIntro,
+    selectImpulseButtonTexts
 } from '../behaviourControlsSlice'
 
 const ImpulseControls = () => {
     let intro = useSelector(selectSkipIntro)
-    let globalKnowledge = useSelector(selectActivateGlobalKnowledge)
+    //let globalKnowledge = useSelector(selectActivateGlobalKnowledge)
+    let impulseButtonTexts = useSelector(selectImpulseButtonTexts)
     let dispatch = useDispatch()
 
+    const getImpulseText = (impulseType) => {
+        console.log('impulseButtonTexts:', impulseButtonTexts);
+        const impulseText = impulseButtonTexts.find(text => text.startsWith(impulseType));
+        console.log('impulseText:', impulseText);
+        return impulseText ? impulseText.split(':')[1] : "";
+    }
+
+    const circleStyle = {
+        display: 'inline-block',
+        width: '24px',
+        height: '24px',
+        lineHeight: '20px',
+        borderRadius: '50%',
+        textAlign: 'center',
+        marginRight: '8px',
+        flexShrink: 0,
+        fontSize: '1.8em',
+        fontWeight: 'bold'
+    };
+
+    const descriptionTextStyle = {
+        height: 'auto',
+        minHeight: '25px',
+        width: '100%',
+        padding: '4px',
+        resize: 'none',
+        overflow: 'hidden' // hide scrollbar
+    };
+
+    const calculateRows = (text, charsPerRow = 47) => {
+        return Math.ceil(text.length / charsPerRow) || 1;
+    }
+
     return (
-        <div>
-            <div className="row mt-2">
-                <div className="col">
-                    <h4>Themes</h4>
-                    <div className="form-check">
-                        <input
-                            className="form-check-input" type="checkbox" checked={intro} id="skipIntroCheck"
-                            onClick={() => dispatch(toggleIntro())}
-                        />
-                        <label className="form-check-label" for="skipIntroCheck">
-                            Skip Intro on theme change
-                        </label>
-                    </div>
-                    <div className="form-check">
-                        <input
-                            className="form-check-input" type="checkbox" checked={globalKnowledge}
-                            id="activateGlobalKnowledge"
-                            onClick={() => dispatch(toggleGlobalKnowledge())}
-                        />
-                        <label className="form-check-label" for="activateGlobalKnowledge">
-                            Class has common state in discussion
-                        </label>
-                    </div>
-
-                    <select onChange={ev => dispatch(setBehaviour({
-                        behaviour: ev.target.value,
-                        type: "theme",
-                        students: []
-                    }))}>
-                        <option value="">Thema auswählen</option>
-                        {themes.map(b => (<option value={b}>{b}</option>))}
-                    </select>
+        <div className="row mt-2">
+            <div className="col-md-2"> {/* Themes column */}
+                <h4>Themes</h4>
+                <div className="form-check">
+                    <input
+                        className="form-check-input" type="checkbox" checked={intro} id="skipIntroCheck"
+                        onClick={() => dispatch(toggleIntro())}
+                    />
+                    <label className="form-check-label" htmlFor="skipIntroCheck">
+                        Skip Intro on theme change
+                    </label>
                 </div>
+                {/*<div className="form-check">*/}
+                {/*    <input*/}
+                {/*        className="form-check-input" type="checkbox" checked={globalKnowledge}*/}
+                {/*        id="activateGlobalKnowledge"*/}
+                {/*        onClick={() => dispatch(toggleGlobalKnowledge())}*/}
+                {/*    />*/}
+                {/*    <label className="form-check-label" htmlFor="activateGlobalKnowledge">*/}
+                {/*        Class has common state in discussion*/}
+                {/*    </label>*/}
+                {/*</div>*/}
 
-                <div className="col">
-                    <h4>Impulses</h4>
-                    <div className={"btn-group-vertical my-2"}>
+                <select onChange={ev => dispatch(setBehaviour({
+                    behaviour: ev.target.value,
+                    type: "theme",
+                    students: []
+                }))} className="form-control">
+                    <option value="">Thema auswählen</option>
+                    {themes.map(b => (<option key={b} value={b}>{b}</option>))}
+                </select>
+            </div>
+
+            <div className="col-md-3">
+                {/* Impulses column */}
+                <h4>Impulses</h4>
+                <div className="d-flex">
+                    <div className="btn-group-vertical my-2 flex-grow-1">
                         <div className="btn-group">
-                            {impulses.map(i => <BehaviourButton behaviour={i} type="impulse"/>)}
+                            {/* BehaviourButton for impulses */}
+                            {impulses.map((i) => (
+                                <ImpulseButton key={i} impulse={i} type="impulse" />
+                            ))}
                         </div>
                         <div className="btn-group">
-                            {evoke.map(i => <BehaviourButton behaviour={i} type="impulse"/>)}
+                            {/* BehaviourButton for evoke */}
+                            {evoke.map((i) => (
+                                <BehaviourButton key={i} behaviour={i} type="impulse" />
+                            ))}
                         </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div className="col-md-7"> {/* Description column */}
+                <h4>Impulse Descriptions</h4>
+                <div>
+                    {/* Positive */}
+                    <div className="mb-2 d-flex align-items-center">
+                        <label className="d-flex align-items-center mb-0 mr-2">
+                            <span style={{ ...circleStyle, border: `1px solid ${toHex.success}`, color: toHex.success }}> + </span>
+                            {/*Pos*/}{/*itive*/}{/*:*/}
+                        </label>
+                        <textarea
+                            readOnly
+                            value={getImpulseText('positive')}
+                            className="form-control flex-grow-1"
+                            style={descriptionTextStyle}
+                            rows={calculateRows(getImpulseText('positive'))}
+                        />
+                    </div>
+                    {/* Neutral */}
+                    <div className="mb-2 d-flex align-items-center">
+                        <label className="d-flex align-items-center mb-0 mr-2">
+                            <span style={{ ...circleStyle, border: `1px solid ${toHex.warning}`, color: toHex.warning }}> ~ </span>
+                            {/*Neu*/}{/*tral*/}{/*:*/}
+                        </label>
+                        <textarea
+                            readOnly
+                            value={getImpulseText('neutral')}
+                            className="form-control flex-grow-1"
+                            style={descriptionTextStyle}
+                            rows={calculateRows(getImpulseText('neutral'))}
+                        />
+                    </div>
+                    {/* Negative */}
+                    <div className="mb-2 d-flex align-items-center">
+                        <label className="d-flex align-items-center mb-0 mr-2">
+                            <span style={{ ...circleStyle, border: `1px solid ${toHex.danger}`, color: toHex.danger }}> - </span>
+                            {/*Neg*/}{/*ative*/}{/*:*/}
+                        </label>
+                        <textarea
+                            readOnly
+                            value={getImpulseText('negative')}
+                            className="form-control flex-grow-1"
+                            style={descriptionTextStyle}
+                            rows={calculateRows(getImpulseText('negative'))}
+                        />
                     </div>
                 </div>
             </div>

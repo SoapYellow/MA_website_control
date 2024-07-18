@@ -1,6 +1,14 @@
 {
   "ExpandedNodes": [
-    ""
+    "",
+    "\\src",
+    "\\src\\features",
+    "\\src\\features\\behaviourControls",
+    "\\src\\features\\behaviourControls\\behaviourGroups",
+    "\\src\\features\\classCanvas",
+    "\\src\\features\\classState",
+    "\\src\\features\\websocket"
   ],
+  "SelectedNode": "\\src\\features\\behaviourControls\\behaviourGroups\\ImpulseControls.jsx",
   "PreviewInSolutionExplorer": false
 }
