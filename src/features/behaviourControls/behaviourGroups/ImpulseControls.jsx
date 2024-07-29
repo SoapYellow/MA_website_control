@@ -1,22 +1,23 @@
-import React from 'react'
+import React, { useState } from 'react';
 import { evoke, impulses, themes, toHex } from '../constants'
 import BehaviourButton from '../BehaviourButton'
 import ImpulseButton from '../ImpulseButton'
 import { useDispatch, useSelector } from 'react-redux'
 import {
-    //selectActivateGlobalKnowledge,
     selectSkipIntro,
     setBehaviour,
-    //toggleGlobalKnowledge,
     toggleIntro,
     selectImpulseButtonTexts
 } from '../behaviourControlsSlice'
 
 const ImpulseControls = () => {
     let intro = useSelector(selectSkipIntro)
-    //let globalKnowledge = useSelector(selectActivateGlobalKnowledge)
     let impulseButtonTexts = useSelector(selectImpulseButtonTexts)
     let dispatch = useDispatch()
+
+    const impulse = useSelector(selectImpulse);
+    // save last selected impulse type (positive, neutral, negative)
+    const [selectedImpulse, setSelectedImpulse] = useState(null); 
 
     const getImpulseText = (impulseType) => {
         console.log('impulseButtonTexts:', impulseButtonTexts);
@@ -64,16 +65,6 @@ const ImpulseControls = () => {
                         Skip Intro on theme change
                     </label>
                 </div>
-                {/*<div className="form-check">*/}
-                {/*    <input*/}
-                {/*        className="form-check-input" type="checkbox" checked={globalKnowledge}*/}
-                {/*        id="activateGlobalKnowledge"*/}
-                {/*        onClick={() => dispatch(toggleGlobalKnowledge())}*/}
-                {/*    />*/}
-                {/*    <label className="form-check-label" htmlFor="activateGlobalKnowledge">*/}
-                {/*        Class has common state in discussion*/}
-                {/*    </label>*/}
-                {/*</div>*/}
 
                 <select onChange={ev => dispatch(setBehaviour({
                     behaviour: ev.target.value,
@@ -91,15 +82,31 @@ const ImpulseControls = () => {
                 <div className="d-flex">
                     <div className="btn-group-vertical my-2 flex-grow-1">
                         <div className="btn-group">
-                            {/* BehaviourButton for impulses */}
+                            {/* ImpulseButton for impulses */}
+                            {/*{impulses.map((i) => (*/}
+                            {/*    <ImpulseButton key={i} impulse={i} type="impulse" />*/}
+                            {/*))}*/}
                             {impulses.map((i) => (
-                                <ImpulseButton key={i} impulse={i} type="impulse" />
+                                <ImpulseButton
+                                    key={i}
+                                    impulse={i}
+                                    type="impulse"
+                                    setSelectedImpulse={setSelectedImpulse}
+                                />
                             ))}
                         </div>
                         <div className="btn-group">
                             {/* BehaviourButton for evoke */}
-                            {evoke.map((i) => (
-                                <BehaviourButton key={i} behaviour={i} type="impulse" />
+                            {/*{evoke.map((j) => (*/}
+                            {/*    <BehaviourButton key={j} behaviour={j} type="impulse" />*/}
+                            {/*))}*/}
+                            {evoke.map((j) => (
+                                <BehaviourButton
+                                    key={j}
+                                    behaviour={j}
+                                    type="impulse"
+                                    selectedImpulse={selectedImpulse}
+                                />
                             ))}
                         </div>
                     </div>
@@ -113,7 +120,6 @@ const ImpulseControls = () => {
                     <div className="mb-2 d-flex align-items-center">
                         <label className="d-flex align-items-center mb-0 mr-2">
                             <span style={{ ...circleStyle, border: `1px solid ${toHex.success}`, color: toHex.success }}> + </span>
-                            {/*Pos*/}{/*itive*/}{/*:*/}
                         </label>
                         <textarea
                             readOnly
@@ -127,7 +133,6 @@ const ImpulseControls = () => {
                     <div className="mb-2 d-flex align-items-center">
                         <label className="d-flex align-items-center mb-0 mr-2">
                             <span style={{ ...circleStyle, border: `1px solid ${toHex.warning}`, color: toHex.warning }}> ~ </span>
-                            {/*Neu*/}{/*tral*/}{/*:*/}
                         </label>
                         <textarea
                             readOnly
@@ -141,7 +146,6 @@ const ImpulseControls = () => {
                     <div className="mb-2 d-flex align-items-center">
                         <label className="d-flex align-items-center mb-0 mr-2">
                             <span style={{ ...circleStyle, border: `1px solid ${toHex.danger}`, color: toHex.danger }}> - </span>
-                            {/*Neg*/}{/*ative*/}{/*:*/}
                         </label>
                         <textarea
                             readOnly

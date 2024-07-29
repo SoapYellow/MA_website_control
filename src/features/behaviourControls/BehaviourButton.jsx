@@ -9,7 +9,7 @@ import { findSelectedStudents } from '../classState/studentsSlice'
  * Button which changes the currently selected behaviour.
  * @param {*} props 
  */
-const BehaviourButton = ({ behaviour, type }) => {
+const BehaviourButton = ({ behaviour, type, selectedImpulse }) => {
     const dispatch = useDispatch()
 
     const currentBehaviour = useSelector(selectBehaviour)
@@ -25,11 +25,19 @@ const BehaviourButton = ({ behaviour, type }) => {
         <button
             className={`btn btn-${color} ${active && 'active'}`}
             type='button'
-            onClick={() => dispatch(setBehaviour({ behaviour, type, students }))}
+            onClick={() => {
+                if (behaviour === "evoke") {
+                    console.log(`Evoke button clicked with impulse=${selectedImpulse}`);
+                    dispatch(setBehaviour({ behaviour: selectedImpulse, type, students }));
+                } else {
+                    console.log(`Behaviour button clicked: behaviour=${behaviour}, type=${type}`);
+                    dispatch(setBehaviour({ behaviour, type, students }));
+                }
+            }}
         >
             {behaviour}
         </button>
-    )
+    );
 }
 
 BehaviourButton.propTypes = {

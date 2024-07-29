@@ -5,10 +5,13 @@
     "\\src\\features",
     "\\src\\features\\behaviourControls",
     "\\src\\features\\behaviourControls\\behaviourGroups",
-    "\\src\\features\\classCanvas",
-    "\\src\\features\\classState",
+    "\\src\\features\\classSelection",
+    "\\src\\features\\scenario",
+    "\\src\\features\\scenario\\actions",
+    "\\src\\features\\schedule",
+    "\\src\\features\\schedule\\events",
     "\\src\\features\\websocket"
   ],
-  "SelectedNode": "\\src\\features\\behaviourControls\\behaviourGroups\\ImpulseControls.jsx",
+  "SelectedNode": "\\src\\features\\behaviourControls\\ImpulseButton.jsx",
   "PreviewInSolutionExplorer": false
 }

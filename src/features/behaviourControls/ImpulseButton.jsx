@@ -1,27 +1,14 @@
-import React from 'react'
-import PropTypes from 'prop-types'
-import { behaviourColors } from './constants'
-import { useDispatch, useSelector } from 'react-redux'
-import { selectBehaviour, selectTheme, setBehaviour } from './behaviourControlsSlice'
-import { findSelectedStudents } from '../classState/studentsSlice'
+import React from 'react';
+import PropTypes from 'prop-types';
+import { behaviourColors } from './constants';
 
 /**
  * Button which changes the currently selected impulse.
  * @param {*} props 
  */
-const ImpulseButton = ({ impulse, type }) => {
-    const dispatch = useDispatch()
-
-    const currentBehaviour = useSelector(selectBehaviour)
-    const currentTheme = useSelector(selectTheme)
-    const students = useSelector(findSelectedStudents)
-
-    type = type || "behaviour"
-
-    let color = behaviourColors[impulse]
-    let active = impulse === (type === "theme" ? currentTheme : currentBehaviour)
-
-    let symbol = impulse === "positive" ? "+" : impulse === "neutral" ? "~" : impulse === "negative" ? "-" : ""; /* "\u2295" "\u2298" "\u2296"*/
+const ImpulseButton = ({ impulse, type, setSelectedImpulse }) => {
+    let color = behaviourColors[impulse];
+    let symbol = impulse === "positive" ? "+" : impulse === "neutral" ? "~" : impulse === "negative" ? "-" : "";
 
     const buttonStyle = {
         display: 'flex',
@@ -30,7 +17,7 @@ const ImpulseButton = ({ impulse, type }) => {
         padding: '6px 12px',
         fontSize: '1.2em',
         borderRadius: '4px',
-        color: active ? '#fff' : color,
+        color: '#fff',
         background: color,
         border: `1px solid ${color}`,
         cursor: 'pointer',
@@ -47,21 +34,22 @@ const ImpulseButton = ({ impulse, type }) => {
 
     return (
         <button
-            className={`btn impulse-button btn-${color} ${active && 'active'}`}
+            className={`btn impulse-button btn-${color}`}
             type="button"
-            onClick={() => dispatch(setBehaviour({ impulse, type, students }))}
+            onClick={() => {
+                console.log(`Impulse button clicked: impulse=${impulse}, type=${type}`);
+                setSelectedImpulse(impulse);  // Speichern des Impulses in der Elternkomponente
+            }}
             style={buttonStyle}>
             <span style={symbolStyle}>{symbol}</span>
         </button>
-    )
+    );
 }
 
 ImpulseButton.propTypes = {
-    /** Behaviour to switch to. */
-    behaviour: PropTypes.string.isRequired,
-
-    /** Type of the behaviour. */
-    type: PropTypes.string
+    impulse: PropTypes.string.isRequired,
+    type: PropTypes.string,
+    setSelectedImpulse: PropTypes.func.isRequired
 }
 
 export default ImpulseButton
