@@ -83,9 +83,9 @@ const messageHandlers = dispatch => ({
   
     submitRecording: json => dispatch(receiveRecording(json)),
     recordingError: json => dispatch(throwError(json)),
-    replaySync: ({ message }) => dispatch(setTime(parseFloat(message))),
-    replayState: ({ message }) => dispatch(setPaused('pause' === message)),
-    syncSlide: ({ message }) => dispatch(changeSlide(parseInt(message))),
+    replaySync: payload => dispatch(setTime(parseFloat(payload))),
+    replayState: payload => dispatch(setPaused('pause' === payload)),
+    syncSlide: payload =>  dispatch(changeSlide(parseInt(payload))),
     setImpulseButtonText: payload => {
         console.log('setImpulseButtonText received with payload:', payload);
         dispatch(setImpulseButtonText(payload))
