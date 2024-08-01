@@ -12,6 +12,6 @@
     "\\src\\features\\schedule\\events",
     "\\src\\features\\websocket"
   ],
-  "SelectedNode": "\\src\\features\\behaviourControls\\ImpulseButton.jsx",
+  "SelectedNode": "\\src\\features\\behaviourControls\\behaviourControlsSlice.js",
   "PreviewInSolutionExplorer": false
 }
