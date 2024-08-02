@@ -5,6 +5,7 @@ import { updateReplayFiles, setLengthReplay, throwError, receiveRecording } from
 import { setPaused, setTime } from '../replay/replaySlice'
 import { changeSlide } from '../presentation/presentationSlice'
 import { setImpulseButtonText } from '../behaviourControls/behaviourControlsSlice'
+import { checkFunctionsExist } from '../functionRequest/functionRequest';
 
 export const websocketSlice = createSlice({
     name: 'websocket',
@@ -48,12 +49,12 @@ export const emitJson = (type, payload) => emitMsg(type, JSON.stringify(payload)
 export const emit = action => emitJson(action.type, { ...action, type: undefined })
 
 export const requestBootstrapping = () => {
-  emit({ type: 'bootstrap' })
+    emit({ type: 'bootstrap' })
 }
 
 export const requestNextSlide = () => {
-  console.log('here')
-  emit({ type: 'presentation' })
+    console.log('here')
+    emit({ type: 'presentation' })
 }
 
 class Teacher {
@@ -75,7 +76,6 @@ export const teacher = new Teacher()
 
 const messageHandlers = dispatch => ({
     bootstrap: payload => { dispatch(init(payload)); dispatch(canvasInit(payload.students)) },
-    //syncPresentation : ({current_slide, timing, overalltime})=> { dispatch(updateSlide(current_slide));dispatch(updateTime(timing));dispatch(updateOverallTime(overalltime))},
     behave: student => dispatch(syncBehaviour(student)),
     syncTeacher: pos => teacher.setTeacherPos(pos),
     replay: replayInfoUnity => dispatch(updateReplayFiles(replayInfoUnity.replayNames)),
@@ -89,45 +89,50 @@ const messageHandlers = dispatch => ({
     setImpulseButtonText: payload => {
         console.log('setImpulseButtonText received with payload:', payload);
         dispatch(setImpulseButtonText(payload))
+    },
+    checkFunctions: payload => {
+        const results = checkFunctionsExist(payload.functions);
+        console.log('checkFuntions: ', payload.functions, ' result: ', results);
+        emitJson('functionCheckResult', results);
     }
 })
 
 const handleMessage = (action, dispatch) => {
-  const handler = messageHandlers(dispatch)[action.type]
+    const handler = messageHandlers(dispatch)[action.type]
 
-  if (handler) {
-    handler(action.payload)
-  } else {
-    dispatch(socketError('Unbekannter Aktionstyp ' + action.type))
-    dispatch(connectionState('warning'))
-  }
+    if (handler) {
+        handler(action.payload)
+    } else {
+        dispatch(socketError('Unbekannter Aktionstyp ' + action.type))
+        dispatch(connectionState('warning'))
+    }
 }
 
 export const initSocket = (retry = false) => dispatch => {
-  if (socket && !retry) return // Don't run this twice
+    if (socket && !retry) return // Don't run this twice
 
-  socket = new WebSocket("ws://localhost:10000/SockServer")
-  dispatch(tryConnect())
+    socket = new WebSocket("ws://localhost:10000/SockServer")
+    dispatch(tryConnect())
 
-  socket.onopen = e => {
-    console.log("[socket] Connection established!")
-    dispatch(connectionState('connected'))
-    requestBootstrapping()
-  }
+    socket.onopen = e => {
+        console.log("[socket] Connection established!")
+        dispatch(connectionState('connected'))
+        requestBootstrapping()
+    }
 
-  socket.onmessage = e => {
-    const action = JSON.parse(e.data)
-    handleMessage(action, dispatch)
-  }
+    socket.onmessage = e => {
+        const action = JSON.parse(e.data)
+        handleMessage(action, dispatch)
+    }
 
-  socket.onerror = e => {
-    dispatch(connectionState('error'))
-    dispatch(socketError(e.message))
-  }
+    socket.onerror = e => {
+        dispatch(connectionState('error'))
+        dispatch(socketError(e.message))
+    }
 
-  socket.onclose = e => {
-    dispatch(connectionState('closed'))
-  }
+    socket.onclose = e => {
+        dispatch(connectionState('closed'))
+    }
 }
 
 export const { tryConnect } = websocketSlice.actions
