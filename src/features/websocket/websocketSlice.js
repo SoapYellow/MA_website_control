@@ -5,7 +5,6 @@ import { updateReplayFiles, setLengthReplay, throwError, receiveRecording } from
 import { setPaused, setTime } from '../replay/replaySlice'
 import { changeSlide } from '../presentation/presentationSlice'
 import { setImpulseButtonText } from '../behaviourControls/behaviourControlsSlice'
-import { checkFunctionsExist } from '../functionRequest/functionRequest';
 
 export const websocketSlice = createSlice({
     name: 'websocket',
@@ -21,7 +20,7 @@ export const websocketSlice = createSlice({
     }
 })
 
-export const { connectionState, socketError } = websocketSlice.actions
+export const { connectionState, socketError, tryConnect } = websocketSlice.actions
 
 let socket
 
@@ -53,7 +52,6 @@ export const requestBootstrapping = () => {
 }
 
 export const requestNextSlide = () => {
-    console.log('here')
     emit({ type: 'presentation' })
 }
 
@@ -87,12 +85,12 @@ const messageHandlers = dispatch => ({
     replayState: payload => dispatch(setPaused('pause' === payload)),
     syncSlide: payload =>  dispatch(changeSlide(parseInt(payload))),
     setImpulseButtonText: payload => {
-        console.log('setImpulseButtonText received with payload:', payload);
+        //console.log('setImpulseButtonText received with payload:', payload);
         dispatch(setImpulseButtonText(payload))
     },
-    checkFunctions: payload => {
+    checkFunctions: (payload) => {
         const results = checkFunctionsExist(payload.functions);
-        console.log('checkFuntions: ', payload.functions, ' result: ', results);
+        console.log('checkFunctions: ', payload.functions, ' result: ', results);
         emitJson('functionCheckResult', results);
     }
 })
@@ -135,7 +133,19 @@ export const initSocket = (retry = false) => dispatch => {
     }
 }
 
-export const { tryConnect } = websocketSlice.actions
+/**
+ * Checks if the requested functions exist in the message handlers.
+ * @param {Array} requestedFunctions - List of requested function names.
+ * @returns {Object} - Object indicating whether each function exists.
+ */
+export const checkFunctionsExist = (requestedFunctions) => {
+    const handlers = Object.keys(messageHandlers(() => { }));
+    return requestedFunctions.reduce((acc, func) => {
+        acc[func] = handlers.includes(func);
+        //console.log(`Function ${func} exists: ${acc[func]}`);
+        return acc;
+    }, {});
+};
 
 export const statusSelector = ({ websocket }) => websocket.status
 export const errorSelector = ({ websocket }) => websocket.error

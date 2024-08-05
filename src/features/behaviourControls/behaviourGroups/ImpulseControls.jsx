@@ -7,7 +7,8 @@ import {
     selectSkipIntro,
     setBehaviour,
     toggleIntro,
-    selectImpulseButtonTexts
+    selectImpulseButtonTexts,
+    selectImpulse
 } from '../behaviourControlsSlice'
 
 const ImpulseControls = () => {
@@ -83,9 +84,6 @@ const ImpulseControls = () => {
                     <div className="btn-group-vertical my-2 flex-grow-1">
                         <div className="btn-group">
                             {/* ImpulseButton for impulses */}
-                            {/*{impulses.map((i) => (*/}
-                            {/*    <ImpulseButton key={i} impulse={i} type="impulse" />*/}
-                            {/*))}*/}
                             {impulses.map((i) => (
                                 <ImpulseButton
                                     key={i}
@@ -97,9 +95,6 @@ const ImpulseControls = () => {
                         </div>
                         <div className="btn-group">
                             {/* BehaviourButton for evoke */}
-                            {/*{evoke.map((j) => (*/}
-                            {/*    <BehaviourButton key={j} behaviour={j} type="impulse" />*/}
-                            {/*))}*/}
                             {evoke.map((j) => (
                                 <BehaviourButton
                                     key={j}

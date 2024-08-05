@@ -4,13 +4,7 @@
     "\\src",
     "\\src\\features",
     "\\src\\features\\behaviourControls",
-    "\\src\\features\\behaviourControls\\behaviourGroups",
-    "\\src\\features\\classSelection",
-    "\\src\\features\\scenario",
-    "\\src\\features\\scenario\\actions",
-    "\\src\\features\\schedule",
-    "\\src\\features\\schedule\\events",
-    "\\src\\features\\websocket"
+    "\\src\\features\\behaviourControls\\behaviourGroups"
   ],
   "SelectedNode": "\\src\\features\\behaviourControls\\ImpulseButton.jsx",
   "PreviewInSolutionExplorer": false
