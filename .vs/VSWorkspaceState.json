@@ -6,6 +6,6 @@
     "\\src\\features\\behaviourControls",
     "\\src\\features\\behaviourControls\\behaviourGroups"
   ],
-  "SelectedNode": "\\src\\features\\behaviourControls\\ImpulseButton.jsx",
+  "SelectedNode": "\\src\\features\\behaviourControls\\behaviourControlsSlice.js",
   "PreviewInSolutionExplorer": false
 }

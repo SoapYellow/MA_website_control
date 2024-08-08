@@ -9,7 +9,7 @@ import {
     toggleIntro,
     selectImpulseButtonTexts,
     selectImpulse
-} from '../behaviourControlsSlice'
+} from '../behaviourControlsSlice';
 
 const ImpulseControls = () => {
     let intro = useSelector(selectSkipIntro)
