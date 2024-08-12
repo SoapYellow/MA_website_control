@@ -11,16 +11,24 @@ export const websocketSlice = createSlice({
     initialState: {
         status: 'closed', // TODO other interesting states?
         error: '',
-        connecting: false
+        connecting: false,
+        availableHandlers: {}
     },
     reducers: {
         connectionState: (state, action) => ({ ...state, status: action.payload, connecting: false }),
         socketError: (state, action) => ({ ...state, error: action.payload }),
-        tryConnect: (state, action) => ({ ...state, connecting: true })
+        tryConnect: (state, action) => ({ ...state, connecting: true }),
+        setAvailableHandlers: (state, action) => {
+            console.log("Setting available handlers:", action.payload);
+            //for (const [handler, status] of Object.entries(action.payload)) {
+            //    console.log(`Handler: ${handler}, Status: ${status}`);
+            //}
+            return { ...state, availableHandlers: action.payload };
+        }
     }
 })
 
-export const { connectionState, socketError, tryConnect } = websocketSlice.actions
+export const { connectionState, socketError, tryConnect, setAvailableHandlers } = websocketSlice.actions
 
 let socket
 
@@ -116,6 +124,10 @@ export const initSocket = (retry = false) => dispatch => {
         console.log("[socket] Connection established!")
         dispatch(connectionState('connected'))
         requestBootstrapping()
+
+        // Check available handlers after connection
+        const availableHandlers = checkFunctionsExist(Object.keys(messageHandlers(dispatch)))
+        dispatch(setAvailableHandlers(availableHandlers))
     }
 
     socket.onmessage = e => {
@@ -150,5 +162,7 @@ export const checkFunctionsExist = (requestedFunctions) => {
 export const statusSelector = ({ websocket }) => websocket.status
 export const errorSelector = ({ websocket }) => websocket.error
 export const isConnectingSelector = ({ websocket }) => websocket.connecting
+export const availableHandlersSelector = ({ websocket }) => websocket.availableHandlers
+
 
 export default websocketSlice.reducer

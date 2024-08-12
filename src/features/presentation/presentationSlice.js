@@ -38,8 +38,6 @@ export const selectCurrent = ({ presentation }) => presentation.current;
  */
 export const selectCurrentSlide = state => selectSlides(state)[selectCurrent(state)];
 
-
-
 /**
  * Extracts infos from store which will be used to initialize
  * a presentation in the application.
@@ -52,7 +50,6 @@ export const selectData = ({ presentation }) => ({
 })
 
 export const selectSlideCount = state => selectSlides(state).length
-
 
 /*
 

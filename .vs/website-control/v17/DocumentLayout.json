@@ -1,18 +1,38 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\",
+  "WorkspaceRootPath": "D:\\Git-Projekte\\website-control\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\features\\behaviourControls\\behaviourControlsSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\behaviourControls\\behaviourControlsSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\websocket\\websocketSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\websocket\\websocketSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\features\\behaviourControls\\behaviourGroups\\ImpulseControls.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\Main.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\Main.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\behaviourControls\\behaviourGroups\\ImpulseControls.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\behaviourControls\\behaviourGroups\\ImpulseControls.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\features\\behaviourControls\\ImpulseButton.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\behaviourControls\\ImpulseButton.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\heatmap\\heatmapSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\heatmap\\heatmapSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\pages\\Presentation.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\Presentation.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\pages\\Dashboard.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\Dashboard.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\presentation\\presentationSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\presentation\\presentationSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\presentation\\PresentationHeader.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\presentation\\PresentationHeader.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,45 +42,110 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "behaviourControlsSlice.js",
-              "DocumentMoniker": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\features\\behaviourControls\\behaviourControlsSlice.js",
-              "RelativeDocumentMoniker": "src\\features\\behaviourControls\\behaviourControlsSlice.js",
-              "ToolTip": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\features\\behaviourControls\\behaviourControlsSlice.js",
-              "RelativeToolTip": "src\\features\\behaviourControls\\behaviourControlsSlice.js",
-              "ViewState": "AQIAAAQAAAAAAAAAAAAAAFsAAAAAAAAA",
+              "DocumentIndex": 2,
+              "Title": "ImpulseControls.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\behaviourControls\\behaviourGroups\\ImpulseControls.jsx",
+              "RelativeDocumentMoniker": "src\\features\\behaviourControls\\behaviourGroups\\ImpulseControls.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\behaviourControls\\behaviourGroups\\ImpulseControls.jsx",
+              "RelativeToolTip": "src\\features\\behaviourControls\\behaviourGroups\\ImpulseControls.jsx",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABcAAAA/AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-08-12T15:43:12.257Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "heatmapSlice.js",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\heatmap\\heatmapSlice.js",
+              "RelativeDocumentMoniker": "src\\features\\heatmap\\heatmapSlice.js",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\heatmap\\heatmapSlice.js",
+              "RelativeToolTip": "src\\features\\heatmap\\heatmapSlice.js",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABMAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-07-30T07:31:37.769Z",
+              "WhenOpened": "2024-08-12T15:03:20.821Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "ImpulseControls.jsx",
-              "DocumentMoniker": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\features\\behaviourControls\\behaviourGroups\\ImpulseControls.jsx",
-              "RelativeDocumentMoniker": "src\\features\\behaviourControls\\behaviourGroups\\ImpulseControls.jsx",
-              "ToolTip": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\features\\behaviourControls\\behaviourGroups\\ImpulseControls.jsx",
-              "RelativeToolTip": "src\\features\\behaviourControls\\behaviourGroups\\ImpulseControls.jsx",
-              "ViewState": "AQIAADYAAAAAAAAAAAAAAGEAAAAzAAAA",
+              "Title": "Main.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\Main.jsx",
+              "RelativeDocumentMoniker": "src\\Main.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\Main.jsx",
+              "RelativeToolTip": "src\\Main.jsx",
+              "ViewState": "AQIAACcAAAAAAAAAAAAAAC8AAAAnAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-07-30T07:31:37.769Z",
+              "WhenOpened": "2024-08-12T14:51:22.019Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "ImpulseButton.jsx",
-              "DocumentMoniker": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\features\\behaviourControls\\ImpulseButton.jsx",
-              "RelativeDocumentMoniker": "src\\features\\behaviourControls\\ImpulseButton.jsx",
-              "ToolTip": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\features\\behaviourControls\\ImpulseButton.jsx",
-              "RelativeToolTip": "src\\features\\behaviourControls\\ImpulseButton.jsx",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABcAAAAXAAAA",
+              "DocumentIndex": 6,
+              "Title": "presentationSlice.js",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\presentationSlice.js",
+              "RelativeDocumentMoniker": "src\\features\\presentation\\presentationSlice.js",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\presentationSlice.js",
+              "RelativeToolTip": "src\\features\\presentation\\presentationSlice.js",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABQAAAAoAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2024-08-12T09:28:13.976Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "websocketSlice.js",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\websocket\\websocketSlice.js",
+              "RelativeDocumentMoniker": "src\\features\\websocket\\websocketSlice.js",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\websocket\\websocketSlice.js",
+              "RelativeToolTip": "src\\features\\websocket\\websocketSlice.js",
+              "ViewState": "AQIAAE0AAAAAAAAAAAAIwFoAAAA3AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2024-08-09T10:09:11.938Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PresentationHeader.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\PresentationHeader.jsx",
+              "RelativeDocumentMoniker": "src\\features\\presentation\\PresentationHeader.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\PresentationHeader.jsx",
+              "RelativeToolTip": "src\\features\\presentation\\PresentationHeader.jsx",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAAAhAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-07-30T07:34:32.534Z",
+              "WhenOpened": "2024-08-12T09:12:44.015Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Presentation.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\pages\\Presentation.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\Presentation.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\pages\\Presentation.jsx",
+              "RelativeToolTip": "src\\pages\\Presentation.jsx",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAAAbAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-08-12T08:36:31.775Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Dashboard.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\pages\\Dashboard.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\Dashboard.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\pages\\Dashboard.jsx",
+              "RelativeToolTip": "src\\pages\\Dashboard.jsx",
+              "ViewState": "AQIAAAMAAAAAAAAAAAAAABIAAAArAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-08-12T08:34:18.674Z",
               "EditorCaption": ""
             }
           ]

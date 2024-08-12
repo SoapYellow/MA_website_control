@@ -4,8 +4,11 @@
     "\\src",
     "\\src\\features",
     "\\src\\features\\behaviourControls",
-    "\\src\\features\\behaviourControls\\behaviourGroups"
+    "\\src\\features\\behaviourControls\\behaviourGroups",
+    "\\src\\features\\heatmap",
+    "\\src\\features\\websocket",
+    "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\features\\behaviourControls\\behaviourControlsSlice.js",
+  "SelectedNode": "\\src\\features\\websocket\\websocketSlice.js",
   "PreviewInSolutionExplorer": false
 }

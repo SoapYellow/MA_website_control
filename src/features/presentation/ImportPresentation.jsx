@@ -28,14 +28,11 @@ const ImportPresentation = () => {
             fileBase64 = result.replace("data:", "").replace(/^.+,/, "")
             dispatch(addPresentationSlide({file: fileBase64, file_name: name}))
             });
-
             
             //let url = window.URL.createObjectURL(f);
             //dispatch(addPresentationSlide({file: fileBase64, file_name: f.name}))
         }
-       
-    }    
-  
+    }
 
     return(
         <div className="input-group mr-2">
@@ -48,4 +45,3 @@ const ImportPresentation = () => {
 }
 
 export default ImportPresentation
-

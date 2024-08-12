@@ -1,10 +1,13 @@
 import React from 'react'
+import { useSelector } from 'react-redux'
 import './sidebar.css'
 import { Link, Switch, Route, HashRouter as Router } from 'react-router-dom'
 import Hotkeys from './Hotkeys'
 
 import * as pages from './pages'
 import SchoolGong from "./features/schoolGong/SchoolGong";
+import { availableHandlersSelector } from './features/websocket/websocketSlice'
+import { NavLink as RouterNavLink } from 'react-router-dom' // Highlighting
 
 const NavBar = () => (
   <nav className='navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow'>
@@ -24,33 +27,72 @@ const NavBar = () => (
 )
 
 const NavLink = ({ to, children }) => {
-  // TODO: Highlight active link
-  //
-  return (
-    <li className="nav-item">
-      <Link className={`nav-link`} to={to}>{children}</Link>
-    </li>
-  )
+    return (
+        <li className="nav-item">
+            <RouterNavLink
+                className="nav-link"
+                activeClassName="active"
+                exact
+                to={to}
+            >
+                {children}
+            </RouterNavLink>
+        </li>
+    )
 }
 
-const SidebarMenu = () => (
-  <nav id='sidebarMenu' className='col-md-3 col-lg-2 d-md-block bg-light sidebar collapse'>
-      <div className='sidebar-sticky pt-3'>
-          <ul className='nav flex-column' style={{height: "50%"}}>
-              <NavLink to="/">Classroom Controls</NavLink>
-              <NavLink to="/scenario">Scenario</NavLink>
-              <NavLink to="/replay">Record/Replay</NavLink>
-              <NavLink to="/Weather">Weather</NavLink>
-              <NavLink to="/classSelection">Class Selection</NavLink>
-              <NavLink to="/heatmap">Heatmap</NavLink>
-              <NavLink to="/presentation">Presentation</NavLink>
-          </ul>
-          <div className={"px-3"}>
-              <SchoolGong/>
-          </div>
-      </div>
-  </nav>
-)
+const SidebarMenu = () => {
+    const availableHandlers = useSelector(availableHandlersSelector)
+    console.log("Available Handlers:", availableHandlers);
+    const reduceReplay = availableHandlers.replay &&  //       
+        availableHandlers.setReplayLength &&
+        availableHandlers.submitRecording &&
+        availableHandlers.recordingError &&
+        availableHandlers.replaySync &&
+        availableHandlers.replayState;
+    console.log("reduceReplay:", reduceReplay);
+
+    return (
+        <nav id='sidebarMenu' className='col-md-3 col-lg-2 d-md-block bg-light sidebar collapse'>
+            <div className='sidebar-sticky pt-3'>
+                <ul className='nav flex-column' style={{ height: "50%" }}>
+                    <NavLink to="/">Classroom Controls</NavLink>
+
+                    <NavLink to="/scenario">Scenario</NavLink>
+
+                    {/*<NavLink to="/replay">Record/Replay</NavLink>*/}
+                    {reduceReplay ? (
+                        <NavLink to="/replay">Record/Replay</NavLink>
+                    ) : (
+                        <li className="nav-item">
+                            <span className="nav-link text-muted" style={{ cursor: 'not-allowed', paddingLeft: '1rem' }}>
+                                    Record/Replay
+                            </span>
+                        </li>
+                    )}
+                    <NavLink to="/Weather">Weather</NavLink>
+                    <NavLink to="/classSelection">Class Selection</NavLink>
+
+                    <NavLink to="/heatmap">Heatmap</NavLink>
+
+                    {/*<NavLink to="/presentation">Presentation</NavLink>*/}
+                    {availableHandlers.syncSlide ? (
+                        <NavLink to="/presentation">Presentation</NavLink>
+                    ) : (
+                        <li className="nav-item">
+                            <span className="nav-link text-muted" style={{ cursor: 'not-allowed', paddingLeft: '1rem' }}>
+                                Presentation
+                            </span>
+                        </li>
+                    )}
+                </ul>
+                <div className="px-3">
+                    <SchoolGong />
+                </div>
+            </div>
+        </nav>
+    )
+}
 
 const Main = () => (
     <Router>
