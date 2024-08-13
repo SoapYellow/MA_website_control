@@ -20,9 +20,6 @@ export const websocketSlice = createSlice({
         tryConnect: (state, action) => ({ ...state, connecting: true }),
         setAvailableHandlers: (state, action) => {
             console.log("Setting available handlers:", action.payload);
-            //for (const [handler, status] of Object.entries(action.payload)) {
-            //    console.log(`Handler: ${handler}, Status: ${status}`);
-            //}
             return { ...state, availableHandlers: action.payload };
         }
     }
@@ -84,7 +81,7 @@ const messageHandlers = dispatch => ({
     bootstrap: payload => { dispatch(init(payload)); dispatch(canvasInit(payload.students)) },
     behave: student => dispatch(syncBehaviour(student)),
     syncTeacher: pos => teacher.setTeacherPos(pos),
-    replay: replayInfoUnity => dispatch(updateReplayFiles(replayInfoUnity.replayNames)),
+    //replay: replayInfoUnity => dispatch(updateReplayFiles(replayInfoUnity.replayNames)),
     setReplayLength: replayInfoUnity => dispatch(setLengthReplay(replayInfoUnity.replayLength)),
   
     submitRecording: json => dispatch(receiveRecording(json)),
