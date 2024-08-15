@@ -1,23 +1,38 @@
-﻿import Timer from "./Timer";
-import React from "react";
-import {emitJson} from "../websocket/websocketSlice";
+﻿import React, { useState } from 'react';
+import { emitJson } from '../websocket/websocketSlice';
+import Timer from './Timer';
+import './SidebarStyle.css'; // style in seperate file
 
 const SchoolGong = () => {
-    let PlayChime = () => {
-        emitJson("playSound", {sound: "chime"})
-    }
+    const [isTimerVisible, setIsTimerVisible] = useState(true);
+
+    const playChime = () => {
+        emitJson("playSound", { sound: "chime" });
+    };
 
     return (
-        <div>
-            <h3>School Gong</h3>
-            <div className="btn-group px-0 py-0 my-2">
-                <Timer onTimerExpired={PlayChime} className="mt-2" style={{width: "100%"}}></Timer>
-                <button className="btn btn-dark" onClick={PlayChime}>
-                    Play Gong
-                </button>
+        <div className="school-gong">
+            <div className="school-gong-header">
+                <span className="toggle-btn" onClick={() => setIsTimerVisible(!isTimerVisible)}>
+                    {isTimerVisible ? "\u25B2" : "\u25BC"}
+                </span>
+                <h5>School Gong</h5>
             </div>
+            {isTimerVisible && (
+                <div className="school-gong-controls">
+                    <span className="play-gong-label">Play Gong:</span>
+                    <button
+                        className="play-gong"
+                        onClick={playChime}
+                        aria-label="Play Gong"
+                    >
+                        {"\u266A"}
+                    </button>
+                </div>
+            )}
+            {isTimerVisible && <Timer onTimerExpired={playChime} />}
         </div>
-    )
-}
+    );
+};
 
-export default SchoolGong
+export default SchoolGong;

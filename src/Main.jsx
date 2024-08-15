@@ -3,11 +3,11 @@ import { useSelector } from 'react-redux'
 import './sidebar.css'
 import { Link, Switch, Route, HashRouter as Router } from 'react-router-dom'
 import Hotkeys from './Hotkeys'
-
 import * as pages from './pages'
 import SchoolGong from "./features/schoolGong/SchoolGong";
 import { availableHandlersSelector } from './features/websocket/websocketSlice'
-import { NavLink as RouterNavLink } from 'react-router-dom' // Highlighting
+import Dropdown from './components/Dropdown';
+import Schedule from './features/schedule/Schedule';
 
 const NavBar = () => (
   <nav className='navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow'>
@@ -26,98 +26,71 @@ const NavBar = () => (
   </nav>
 )
 
-const NavLink = ({ to, children }) => {
-    return (
-        <li className="nav-item">
-            <RouterNavLink
-                className="nav-link"
-                activeClassName="active"
-                exact
-                to={to}
-            >
-                {children}
-            </RouterNavLink>
-        </li>
-    )
-}
-
+/* Contains the dropdown menu, the school gong and the events (scenarios).*/
 const SidebarMenu = () => {
-    const availableHandlers = useSelector(availableHandlersSelector)
-    console.log("Available Handlers:", availableHandlers);
-    const reduceReplay = availableHandlers.replay &&  //       
+    const availableHandlers = useSelector(availableHandlersSelector);
+
+    const reduceReplay = availableHandlers.replay &&
         availableHandlers.setReplayLength &&
         availableHandlers.submitRecording &&
         availableHandlers.recordingError &&
         availableHandlers.replaySync &&
         availableHandlers.replayState;
-    console.log("reduceReplay:", reduceReplay);
+
+    const menuItems = [
+        { to: "/", label: "Classroom Controls", disabled: false },
+        { to: "/scenario", label: "Scenario", disabled: false },
+        { to: "/replay", label: "Record/Replay", disabled: !reduceReplay },
+        { to: "/Weather", label: "Weather", disabled: false },
+        { to: "/classSelection", label: "Class Selection", disabled: false },
+        { to: "/heatmap", label: "Heatmap", disabled: false },
+        { to: "/presentation", label: "Presentation", disabled: !availableHandlers.syncSlide }
+    ];
 
     return (
-        <nav id='sidebarMenu' className='col-md-3 col-lg-2 d-md-block bg-light sidebar collapse'>
-            <div className='sidebar-sticky pt-3'>
-                <ul className='nav flex-column' style={{ height: "50%" }}>
-                    <NavLink to="/">Classroom Controls</NavLink>
-
-                    <NavLink to="/scenario">Scenario</NavLink>
-
-                    {/*<NavLink to="/replay">Record/Replay</NavLink>*/}
-                    {reduceReplay ? (
-                        <NavLink to="/replay">Record/Replay</NavLink>
-                    ) : (
-                        <li className="nav-item">
-                            <span className="nav-link text-muted" style={{ cursor: 'not-allowed', paddingLeft: '1rem' }}>
-                                    Record/Replay
-                            </span>
-                        </li>
-                    )}
-                    <NavLink to="/Weather">Weather</NavLink>
-                    <NavLink to="/classSelection">Class Selection</NavLink>
-
-                    <NavLink to="/heatmap">Heatmap</NavLink>
-
-                    {/*<NavLink to="/presentation">Presentation</NavLink>*/}
-                    {availableHandlers.syncSlide ? (
-                        <NavLink to="/presentation">Presentation</NavLink>
-                    ) : (
-                        <li className="nav-item">
-                            <span className="nav-link text-muted" style={{ cursor: 'not-allowed', paddingLeft: '1rem' }}>
-                                Presentation
-                            </span>
-                        </li>
-                    )}
-                </ul>
-                <div className="px-3">
+        <nav id='sidebarMenu' className='col-md-3 col-lg-2 d-md-block bg-light sidebar collapse' style={{ width: '200px' }}>
+            <div className='sidebar-sticky pt-0'>
+                <Dropdown title="Menu    " items={menuItems} />
+                <div className="px-0">
                     <SchoolGong />
+                </div>
+                <div className="px-0">
+                    <Schedule />
                 </div>
             </div>
         </nav>
-    )
-}
+    );
+};
+
 
 const Main = () => (
-    <Router>
-    {/* Logic Components */}
-    <Hotkeys />
+   <Router>
+   {/* Logic Components */}
+      <Hotkeys />
 
-    {/* Visual components */}
-    <NavBar />
-    <div className='container-fluid'>
-      <div className='row'>
-        <SidebarMenu />
-        <main className='col-md-9 ml-sm-auto col-lg-10 px-md-4' role='main'>
-          <Switch>
-            <Route path="/" exact><pages.Dashboard /></Route>
-            <Route path="/scenario" exact><pages.Scenario /></Route>
-            <Route path="/Weather" exact><pages.Weather /></Route>
-            <Route path="/replay" exact><pages.Replay /></Route>
-            <Route path="/heatmap" exact><pages.Heatmap /></Route>
-            <Route path="/classSelection" exact><pages.ClassSelection /></Route>
-            <Route path="/presentation" exact><pages.Presentation/></Route>
-          </Switch>
-        </main>
-      </div>
-    </div>
-  </Router>
+        {/* Pages */}
+        <NavBar />
+        <div className='container-fluid'>
+            <div className='row'>
+                {/* Sidebar, contains Dropdown, SchoolGong and Events (Scenarios with Timer).*/}
+                <div className='col-md-2'>
+                    <SidebarMenu />
+                </div>
+                {/* Main content that starts after the sidebar */}
+                <main className='col ml-sm-auto px-md-4' role='main'>
+                    <Switch>
+                        <Route path="/" exact><pages.Dashboard /></Route>
+                        <Route path="/scenario" exact><pages.Scenario /></Route>
+                        <Route path="/Weather" exact><pages.Weather /></Route>
+                        <Route path="/replay" exact><pages.Replay /></Route>
+                        <Route path="/heatmap" exact><pages.Heatmap /></Route>
+                        <Route path="/classSelection" exact><pages.ClassSelection /></Route>
+                        <Route path="/presentation" exact><pages.Presentation /></Route>
+                    </Switch>
+                </main>
+            </div>
+        </div>
+    </Router>
 )
 
 export default Main

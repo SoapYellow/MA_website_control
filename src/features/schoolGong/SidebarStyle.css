@@ -1,0 +1,60 @@
+/* SchoolGong.css */
+.schedule,
+.school-gong {
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.schedule-header,
+.school-gong-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.toggle-btn {
+    background: none;
+    color: #04539E;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+    .toggle-btn:hover {
+        color: #007bff;
+    }
+
+.schedule-events,
+.school-gong-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.play-gong-label {
+    font-size: 18px;
+    margin-right: 5px;
+}
+
+.play-gong {
+    font-size: 20px;
+    cursor: pointer;
+    color: #343a40;
+}
+
+h5 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.timer-display {
+    font-size: 23px;
+}
+
+.play-gong:focus {
+    outline: none;
+}

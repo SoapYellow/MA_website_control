@@ -2,13 +2,14 @@
   "ExpandedNodes": [
     "",
     "\\src",
+    "\\src\\app",
     "\\src\\features",
-    "\\src\\features\\behaviourControls",
-    "\\src\\features\\behaviourControls\\behaviourGroups",
-    "\\src\\features\\heatmap",
+    "\\src\\features\\scenario",
+    "\\src\\features\\schedule",
+    "\\src\\features\\schoolGong",
     "\\src\\features\\websocket",
     "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\features\\websocket\\websocketSlice.js",
+  "SelectedNode": "\\src\\features\\schoolGong\\SidebarStyle.css",
   "PreviewInSolutionExplorer": false
 }
