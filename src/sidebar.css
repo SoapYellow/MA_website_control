@@ -1,11 +1,17 @@
+/*  
+    dark blue: 
+    blue:
+    light blue: 
+*/
+
 .sidebar {
   position: fixed;
   top: 0;
   bottom: 0;
   left: 0;
   z-index: 100; /* Behind the navbar */
-  padding: 48px 0 0; /* Height of navbar */
-  box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+  padding: 41px 0px 0px; /* Height of navbar */
+  box-shadow: inset -2px 0 0 rgba(0, 0, 0, .1);
 }
 
 @media (max-width: 767.98px) {
@@ -44,12 +50,107 @@
   color: #007bff;
 }
 
-.sidebar .nav-link:hover .feather,
-.sidebar .nav-link.active .feather {
-  color: inherit;
+.sidebar-heading {
+  font-size: .12px;
+  text-transform: uppercase;
 }
 
-.sidebar-heading {
-  font-size: .75rem;
-  text-transform: uppercase;
+.sidebar .btn {
+    font-size: 20px;
+    color: #f9f9f9;
+    background-color: #1A3357;
+    border: none;
+    width: 32%;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.sidebar-home-btn {
+    justify-content: right;
+    margin-right: 10px;
+    font-size: 20px;
+    color: #f9f9f9;
+    background-color: #1A3357;
+    border: none;
+    width: 32%;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.sidebar-home-btn:hover {
+    background-color: #04539E;
+}
+
+.schedule,
+.school-gong {
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.schedule-header,
+.school-gong-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.toggle-btn {
+    background: none;
+    color: #04539E;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+    .toggle-btn:hover {
+        color: #007bff;
+    }
+
+.schedule-events,
+.school-gong-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.play-gong-label {
+    font-size: 18px;
+    margin-right: 5px;
+}
+
+.play-gong {
+    font-size: 18px;
+    cursor: pointer;
+    color: #f9f9f9;
+    border: none;
+    background: #04539E;
+}
+
+h5 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.timer-display {
+    font-size: 23px;
+}
+
+.play-gong:focus {
+    outline: none;
 }

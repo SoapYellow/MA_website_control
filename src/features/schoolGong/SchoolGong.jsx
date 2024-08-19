@@ -1,7 +1,7 @@
 ﻿import React, { useState } from 'react';
 import { emitJson } from '../websocket/websocketSlice';
 import Timer from './Timer';
-import './SidebarStyle.css'; // style in seperate file
+import '../../Sidebar.css'; // style in seperate file
 
 const SchoolGong = () => {
     const [isTimerVisible, setIsTimerVisible] = useState(true);

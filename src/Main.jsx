@@ -1,6 +1,6 @@
 import React from 'react'
 import { useSelector } from 'react-redux'
-import './sidebar.css'
+import './Sidebar.css'
 import { Link, Switch, Route, HashRouter as Router } from 'react-router-dom'
 import Hotkeys from './Hotkeys'
 import * as pages from './pages'
@@ -10,21 +10,21 @@ import Dropdown from './components/Dropdown';
 import Schedule from './features/schedule/Schedule';
 
 const NavBar = () => (
-  <nav className='navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow'>
-    <Link className='navbar-brand col-md-3 col-lg-2 mr-0 px-3' to='/'>VR Classroom</Link>
-    <button
-      className='navbar-toggler position-absolute d-md-none collapsed'
-      type='button'
-      data-toggle='collapse'
-      data-target='#sidebarMenu'
-      aria-controls='sidebarMenu'
-      aria-expanded='false'
-      aria-label='Toggle navigation'
-    >
-      <span className='navbar-toggler-icon' />
-    </button>
-  </nav>
-)
+    <nav className='navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow'>
+        <Link className='navbar-brand col-md-3 col-lg-2 mr-0 px-3' to='/'>Teach-R</Link>
+        <button
+            className='navbar-toggler position-absolute d-md-none collapsed'
+            type='button'
+            data-toggle='collapse'
+            data-target='#sidebarMenu'
+            aria-controls='sidebarMenu'
+            aria-expanded='false'
+            aria-label='Toggle navigation'
+        >
+            <span className='navbar-toggler-icon' />
+        </button>
+    </nav>
+);
 
 /* Contains the dropdown menu, the school gong and the events (scenarios).*/
 const SidebarMenu = () => {
@@ -38,7 +38,7 @@ const SidebarMenu = () => {
         availableHandlers.replayState;
 
     const menuItems = [
-        { to: "/", label: "Classroom Controls", disabled: false },
+/*        { to: "/", label: "Classroom Controls", disabled: false },*/
         { to: "/scenario", label: "Scenario", disabled: false },
         { to: "/replay", label: "Record/Replay", disabled: !reduceReplay },
         { to: "/Weather", label: "Weather", disabled: false },
@@ -48,12 +48,21 @@ const SidebarMenu = () => {
     ];
 
     return (
-        <nav id='sidebarMenu' className='col-md-3 col-lg-2 d-md-block bg-light sidebar collapse' style={{ width: '200px' }}>
+        <nav id='sidebarMenu' className='d-md-block bg-light sidebar collapse' style={{ width: '200px' }}>
             <div className='sidebar-sticky pt-0'>
-                <Dropdown title="Menu    " items={menuItems} />
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                    {/* Menu Dropdown */}
+                    <Dropdown title="Menu" items={menuItems} />
+                    {/* Home Button */}
+                    <Link to="/" className="btn btn-light sidebar-home-btn">
+                        Home{/*&#x1F3EB*/} {/* House Symbol */}
+                    </Link>
+                </div>
+                {/* SchoolGong */}
                 <div className="px-0">
                     <SchoolGong />
                 </div>
+                {/* Schedule */}
                 <div className="px-0">
                     <Schedule />
                 </div>
@@ -77,7 +86,7 @@ const Main = () => (
                     <SidebarMenu />
                 </div>
                 {/* Main content that starts after the sidebar */}
-                <main className='col ml-sm-auto px-md-4' role='main'>
+                <main className='col-md-10 ml-sm-auto px-md-4' role='main'>
                     <Switch>
                         <Route path="/" exact><pages.Dashboard /></Route>
                         <Route path="/scenario" exact><pages.Scenario /></Route>
