@@ -38,7 +38,6 @@ const SidebarMenu = () => {
         availableHandlers.replayState;
 
     const menuItems = [
-/*        { to: "/", label: "Classroom Controls", disabled: false },*/
         { to: "/scenario", label: "Scenario", disabled: false },
         { to: "/replay", label: "Record/Replay", disabled: !reduceReplay },
         { to: "/Weather", label: "Weather", disabled: false },
@@ -54,14 +53,15 @@ const SidebarMenu = () => {
                     {/* Menu Dropdown */}
                     <Dropdown title="Menu" items={menuItems} />
                     {/* Home Button */}
-                    <Link to="/" className="btn btn-light sidebar-home-btn">
-                        Home{/*&#x1F3EB*/} {/* House Symbol */}
-                    </Link>
+                    <Link to="/" className="btn btn-light sidebar-home-btn">Home</Link>
                 </div>
                 {/* SchoolGong */}
                 <div className="px-0">
                     <SchoolGong />
                 </div>
+                {/*<div className="px-0">*/}
+                {/*    <SchoolGong />*/}
+                {/*</div>*/}
                 {/* Schedule */}
                 <div className="px-0">
                     <Schedule />

@@ -1,34 +1,26 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\Git-Projekte\\website-control\\",
+  "WorkspaceRootPath": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\Main.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\Main.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\Main.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\pages\\Dashboard.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\Dashboard.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\pages\\Weather.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\Weather.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\schedule\\Event.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\schedule\\Event.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\Dropdown.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\Dropdown.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\schoolGong\\SidebarStyle.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\schoolGong\\SidebarStyle.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\schedule\\Schedule.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\schedule\\Schedule.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\schoolGong\\SchoolGong.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\schoolGong\\SchoolGong.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\schoolGong\\Timer.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\schoolGong\\Timer.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\pages\\ClassSelection.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\ClassSelection.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,96 +30,72 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Dashboard.jsx",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\pages\\Dashboard.jsx",
-              "RelativeDocumentMoniker": "src\\pages\\Dashboard.jsx",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\pages\\Dashboard.jsx",
-              "RelativeToolTip": "src\\pages\\Dashboard.jsx",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAACNAAAA",
+              "DocumentIndex": 2,
+              "Title": "Dropdown.jsx",
+              "DocumentMoniker": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\Dropdown.jsx",
+              "RelativeDocumentMoniker": "src\\components\\Dropdown.jsx",
+              "ToolTip": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\Dropdown.jsx",
+              "RelativeToolTip": "src\\components\\Dropdown.jsx",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAAAGAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-08-15T14:56:54.103Z",
+              "WhenOpened": "2024-08-21T10:42:18.577Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Weather.jsx",
+              "DocumentMoniker": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\pages\\Weather.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\Weather.jsx",
+              "ToolTip": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\pages\\Weather.jsx",
+              "RelativeToolTip": "src\\pages\\Weather.jsx",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAYAAAAWAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-08-21T10:39:31.209Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ClassSelection.jsx",
+              "DocumentMoniker": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\pages\\ClassSelection.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\ClassSelection.jsx",
+              "ToolTip": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\pages\\ClassSelection.jsx",
+              "RelativeToolTip": "src\\pages\\ClassSelection.jsx",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-08-21T10:38:14.633Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "app.js",
+              "DocumentMoniker": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\app.js",
+              "RelativeDocumentMoniker": "src\\app.js",
+              "ToolTip": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\app.js",
+              "RelativeToolTip": "src\\app.js",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAB0AAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2024-08-21T10:36:27.392Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Main.jsx",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\Main.jsx",
+              "DocumentMoniker": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\Main.jsx",
               "RelativeDocumentMoniker": "src\\Main.jsx",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\Main.jsx",
+              "ToolTip": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\Main.jsx",
               "RelativeToolTip": "src\\Main.jsx",
-              "ViewState": "AQIAADMAAAAAAAAAAAAAAE8AAABLAAAA",
+              "ViewState": "AQIAACEAAAAAAAAAAAAAAEkAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
               "WhenOpened": "2024-08-12T14:51:22.019Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Event.jsx",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\schedule\\Event.jsx",
-              "RelativeDocumentMoniker": "src\\features\\schedule\\Event.jsx",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\schedule\\Event.jsx",
-              "RelativeToolTip": "src\\features\\schedule\\Event.jsx",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAoAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-08-15T14:51:44.756Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "SidebarStyle.css",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\schoolGong\\SidebarStyle.css",
-              "RelativeDocumentMoniker": "src\\features\\schoolGong\\SidebarStyle.css",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\schoolGong\\SidebarStyle.css",
-              "RelativeToolTip": "src\\features\\schoolGong\\SidebarStyle.css",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAMAAAAeAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2024-08-15T14:50:23.544Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Schedule.jsx",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\schedule\\Schedule.jsx",
-              "RelativeDocumentMoniker": "src\\features\\schedule\\Schedule.jsx",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\schedule\\Schedule.jsx",
-              "RelativeToolTip": "src\\features\\schedule\\Schedule.jsx",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABUAAAAiAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-08-15T14:14:12.586Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Timer.jsx",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\schoolGong\\Timer.jsx",
-              "RelativeDocumentMoniker": "src\\features\\schoolGong\\Timer.jsx",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\schoolGong\\Timer.jsx",
-              "RelativeToolTip": "src\\features\\schoolGong\\Timer.jsx",
-              "ViewState": "AQIAAAoAAAAAAAAAAAAMwCgAAAA/AAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-08-15T10:51:07.295Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "SchoolGong.jsx",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\schoolGong\\SchoolGong.jsx",
-              "RelativeDocumentMoniker": "src\\features\\schoolGong\\SchoolGong.jsx",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\schoolGong\\SchoolGong.jsx",
-              "RelativeToolTip": "src\\features\\schoolGong\\SchoolGong.jsx",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA4AAAAwAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-08-15T10:32:01.599Z"
             }
           ]
         }

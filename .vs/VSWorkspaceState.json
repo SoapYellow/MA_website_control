@@ -1,15 +1,8 @@
 {
   "ExpandedNodes": [
     "",
-    "\\src",
-    "\\src\\app",
-    "\\src\\features",
-    "\\src\\features\\scenario",
-    "\\src\\features\\schedule",
-    "\\src\\features\\schoolGong",
-    "\\src\\features\\websocket",
-    "\\src\\pages"
+    "\\src"
   ],
-  "SelectedNode": "\\src\\Main.jsx",
+  "SelectedNode": "\\src\\app",
   "PreviewInSolutionExplorer": false
 }
