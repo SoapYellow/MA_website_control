@@ -12,7 +12,8 @@ export const websocketSlice = createSlice({
         status: 'closed', // TODO other interesting states?
         error: '',
         connecting: false,
-        availableHandlers: {}
+        availableHandlers: {},
+        controllers: []
     },
     reducers: {
         connectionState: (state, action) => ({ ...state, status: action.payload, connecting: false }),
@@ -21,11 +22,15 @@ export const websocketSlice = createSlice({
         setAvailableHandlers: (state, action) => {
             console.log("Setting available handlers:", action.payload);
             return { ...state, availableHandlers: action.payload };
+        },
+        setControllers: (state, action) => {
+            console.log("Received controllers:", action.payload);
+            return { ...state, controllers: action.payload };
         }
     }
 })
 
-export const { connectionState, socketError, tryConnect, setAvailableHandlers } = websocketSlice.actions
+export const { connectionState, socketError, tryConnect, setAvailableHandlers, setControllers } = websocketSlice.actions
 
 let socket
 
@@ -60,6 +65,10 @@ export const requestNextSlide = () => {
     emit({ type: 'presentation' })
 }
 
+export const requestControllerAvailability = () => {
+    emit({ type: 'askForControllerAvailability' })
+}
+
 class Teacher {
   Teacher() {
     this.pos = undefined
@@ -90,13 +99,16 @@ const messageHandlers = dispatch => ({
     replayState: payload => dispatch(setPaused('pause' === payload)),
     syncSlide: payload =>  dispatch(changeSlide(parseInt(payload))),
     setImpulseButtonText: payload => {
-        //console.log('setImpulseButtonText received with payload:', payload);
+        console.log('setImpulseButtonText received with payload:', payload);
         dispatch(setImpulseButtonText(payload))
     },
     checkFunctions: (payload) => {
         const results = checkFunctionsExist(payload.functions);
         console.log('checkFunctions: ', payload.functions, ' result: ', results);
         emitJson('functionCheckResult', results);
+    },
+    receiveControllerAvailability: controllers => {
+        dispatch(setControllers(controllers));
     }
 })
 
@@ -125,9 +137,14 @@ export const initSocket = (retry = false) => dispatch => {
         // Check available handlers after connection
         const availableHandlers = checkFunctionsExist(Object.keys(messageHandlers(dispatch)))
         dispatch(setAvailableHandlers(availableHandlers))
+
+        // Ask unity for controllers (non-existent or deactivated controllers lead 
+        // to a deactivation of the functionality)
+        requestControllerAvailability()
     }
 
     socket.onmessage = e => {
+        console.log("[socket] Received message:", e.data);
         const action = JSON.parse(e.data)
         handleMessage(action, dispatch)
     }
@@ -151,7 +168,6 @@ export const checkFunctionsExist = (requestedFunctions) => {
     const handlers = Object.keys(messageHandlers(() => { }));
     return requestedFunctions.reduce((acc, func) => {
         acc[func] = handlers.includes(func);
-        //console.log(`Function ${func} exists: ${acc[func]}`);
         return acc;
     }, {});
 };
@@ -160,6 +176,7 @@ export const statusSelector = ({ websocket }) => websocket.status
 export const errorSelector = ({ websocket }) => websocket.error
 export const isConnectingSelector = ({ websocket }) => websocket.connecting
 export const availableHandlersSelector = ({ websocket }) => websocket.availableHandlers
+export const controllersSelector = ({ websocket }) => websocket.controllers
 
 
 export default websocketSlice.reducer
