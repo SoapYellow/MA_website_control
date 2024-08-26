@@ -43,7 +43,8 @@ const SidebarMenu = () => {
         { to: "/Weather", label: "Weather", disabled: false },
         { to: "/classSelection", label: "Class Selection", disabled: false },
         { to: "/heatmap", label: "Heatmap", disabled: false },
-        { to: "/presentation", label: "Presentation", disabled: !availableHandlers.syncSlide }
+        { to: "/presentation", label: "Presentation", disabled: !availableHandlers.syncSlide },
+        { to: "/mockup", label: "Mockup", disabled: false }
     ];
 
     return (
@@ -95,6 +96,7 @@ const Main = () => (
                         <Route path="/heatmap" exact><pages.Heatmap /></Route>
                         <Route path="/classSelection" exact><pages.ClassSelection /></Route>
                         <Route path="/presentation" exact><pages.Presentation /></Route>
+                        <Route path="/mockup" exact><pages.MockUp /></Route>
                     </Switch>
                 </main>
             </div>

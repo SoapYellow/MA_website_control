@@ -1,8 +1,10 @@
 {
   "ExpandedNodes": [
     "",
-    "\\src"
+    "\\src",
+    "\\src\\components",
+    "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\app",
+  "SelectedNode": "\\src\\pages\\MockUp.jsx",
   "PreviewInSolutionExplorer": false
 }
