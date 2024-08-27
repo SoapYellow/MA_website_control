@@ -1,0 +1,113 @@
+@import '../constants/ColorCodes.css';
+
+/* Basic styling for the container */
+.collapsible-container {
+    border: 2px solid var(--teachR_darkBlue);
+    background-color: var(--teachR_beige);
+    margin: 2px 2px 2px 2px;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: background-color 0.5s, border-color 0.5s;
+    align-items: flex-start;
+}
+
+    .collapsible-container .content {
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 5px;
+        background-color: var(--teachR_beige);
+    }
+
+    .collapsible-container.vertical {
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .collapsible-container.horizontal {
+        width: auto;
+        height: 100%;
+        display: flex;
+        flex-direction: row;
+    }
+
+    .collapsible-container.disabled {
+        border-color: var(--teachR_gray);
+    }
+
+        .collapsible-container.disabled .container-name {
+            font-weight: bold;
+            color: var(--teachR_gray);
+        }
+
+    .collapsible-container.vertical .disabled {
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .collapsible-container.horizontal .disabled{
+        width: auto;
+        height: 100%;
+        display: flex;
+        flex-direction: row;
+    }
+
+    .collapsible-container .header {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        position: relative; /* Needed for absolute positioning of the ::after element */
+        justify-content: flex-start; 
+        padding: 2px;
+        background-color: var(--teachR_beige);
+        cursor: pointer;
+        user-select: none;
+    }
+
+        /* Dividing line after header */
+        .collapsible-container .header::after {
+            content: "";
+            position: absolute; /* Position the line absolutely within the header */
+            left: 5px;
+            right: 5px;
+            bottom: 0; /* Position at the bottom of the header */
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--teachR_darkBlue), transparent); /* Gradient effect */
+        }
+
+    .collapsible-container.collapsed .header::after {
+        content: none;
+    }
+
+    .collapsible-container.disabled .header {
+        cursor: not-allowed;
+        background-color: var(--teachR_lightGray);
+    }
+
+        .collapsible-container.disabled .header::after {
+            content: none;
+        }
+
+    .collapsible-container .collapse-button {
+        background: none;
+        border: none;
+        color: var(--teachR_pink);
+        font-size: 16px;
+        padding: 2px;
+        cursor: pointer;
+        margin-right: 10px;
+    }
+
+    .collapsible-container.disabled .collapse-button {
+        color: var(--teachR_orange);
+        cursor: not-allowed;
+    }
+
+    .collapsible-container .container-name {
+        font-weight: bold;
+        color: var(--teachR_darkBlue);
+    }

@@ -1,0 +1,11 @@
+/* CollapsibleFeatureDraggableContent.css */
+
+div[draggable="true"] {
+    cursor: move;
+    border: 2px solid transparent; /* Highlighting during drag */
+    transition: border 0.2s ease;
+}
+
+    div[draggable="true"]:hover {
+        border: 2px dashed var(--teachR_darkBlue); /* The visual feedback on hover */
+    }

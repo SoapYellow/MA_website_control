@@ -1,13 +1,15 @@
 import React from 'react';
 import Sidebar from '../components/Sidebar';
+import '../constants/ColorCodes.css';
+
 
 const ClassArea = () => {
     return (
         <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
             {/* Hauptinhalt */}
-            <div style={{ flex: 1, backgroundColor: '#1982C4', padding: '20px', overflow: 'auto' }}>
-                <h2>Main Content</h2>
-                <p>This is the main content area where you can add any content you like. It could be text, images, forms, or anything else.</p>
+            <div style={{ flex: 1, backgroundColor: 'var(--teachR_beige)', padding: '20px', overflow: 'auto' }}>
+                <h2>Classroom</h2>
+                <p>The entire class is displayed here.</p>
             </div>
 
             {/* Untere Sidebar */}
@@ -16,7 +18,6 @@ const ClassArea = () => {
                     <h3>Bottom Sidebar Content</h3>
                     <p>1 This is the bottom sidebar content area, which is part of the main content layout.</p>
                     <p>2 This is the bottom sidebar content area, which is part of the main content layout.</p>
-                    <p>3 This is the bottom sidebar content area, which is part of the main content layout.</p>
                 </div>
             </Sidebar>
         </div>

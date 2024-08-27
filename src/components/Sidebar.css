@@ -1,25 +1,27 @@
 /* General sidebar styles */
+@import '../constants/ColorCodes.css';
+
 .sidebar {
     position: relative;
-    background-color: #f4f4f4;
+    background-color: var(--teachR_beige);
     transition: width 0.5s, height 0.5s; /* Smooth transition for collapsing */
     display: flex;
-    align-items: flex-start; /* Start alignment for content */
+    align-items: flex-start;
     padding: 0px;
 }
 
 .sidebar-content {
     flex: 1; /* Takes up the available space */
-    padding: 5px; /* Inner spacing for the text */
+    padding: 5px;
 }
 
 .sidebar.collapsed {
-    width: 20px; /* Minimum width for collapsed state */
-    height: 20px; /* Minimum height for collapsed state */
+    width: 20px;
+    height: 20px;
 }
 
     .sidebar.collapsed .sidebar-content {
-        display: none; /* Hides content when collapsed */
+        display: none;
     }
 
 /* Sidebar positioning */
@@ -28,6 +30,8 @@
     left: 0;
     width: 100%;
     height: auto;
+    flex-direction: row;
+    padding-bottom: 20px;
 }
 
 .sidebar.bottom {
@@ -35,18 +39,24 @@
     left: 0;
     width: 100%;
     height: auto;
+    flex-direction: row;
+    padding-top: 20px;
 }
 
 .sidebar.left {
     top: 0;
     left: 0;
     height: 100%;
+    flex-direction: column;
+    padding-right: 20px;
 }
 
 .sidebar.right {
     top: 0;
     right: 0;
     height: 100%;
+    flex-direction: column;
+    padding-left: 20px;
 }
 
 /* Styles for the toggle button */
@@ -54,22 +64,22 @@
     position: absolute;
     background-color: none;
     color: #404040;
-    font-size: 16px; /* Minimum font size for visibility */
+    font-size: 16px;
     cursor: pointer;
-    padding: 0; /* Remove padding */
+    padding: 0;
     z-index: 1;
     user-select: none;
-    transition: background-color 0.5s; /* Smooth transition for hover effect */
-    border: 2px solid rgba(68, 68, 68, 0.32); /* Dark gray border with slight transparency */
-    border-radius: 4px; /* Slightly round the corners */
+    transition: background-color 0.5s;
+    border: 2px solid rgba(68, 68, 68, 0.32);
+    border-radius: 4px;
 }
 
 /* Styles for the fold-out buttons depending on position */
 .sidebar.top .toggle-button {
     bottom: 0;
     left: 0;
-    width: 100%; /* Full width */
-    height: 20px; /* Adjust to desired height */
+    width: 100%;
+    height: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -78,8 +88,8 @@
 .sidebar.bottom .toggle-button {
     top: 0;
     left: 0;
-    width: 100%; /* Full width */
-    height: 20px; /* Adjust to desired height */
+    width: 100%;
+    height: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -88,8 +98,8 @@
 .sidebar.left .toggle-button {
     top: 0;
     right: 0;
-    width: 20px; /* Adjust to desired width */
-    height: 100%; /* Full height */
+    width: 20px;
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -98,8 +108,8 @@
 .sidebar.right .toggle-button {
     top: 0;
     left: 0;
-    width: 20px; /* Adjust to desired width */
-    height: 100%; /* Full height */
+    width: 20px;
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -109,11 +119,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px; /* Minimum font size for visibility */
+    font-size: 16px;
     height: 100%;
     width: 100%;
     padding: 0;
     background-color: none;
-    border: 2px solid rgba(68, 68, 68, 0.32); /* Dark gray border with slight transparency for collapsed state */
-    border-radius: 4px; /* Slightly round the corners */
+    border: 2px solid rgba(68, 68, 68, 0.32);
+    border-radius: 4px;
 }

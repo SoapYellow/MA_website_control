@@ -1,0 +1,36 @@
+import React, { useState } from 'react';
+import './CollapsibleContainer.css';
+
+const CollapsibleContainer = ({
+    name, 
+    defaultCollapsed = false,
+    orientation = 'vertical',
+    disabled = false,
+    children
+}) => {
+    const [collapsed, setCollapsed] = useState(defaultCollapsed);
+
+    const toggleCollapse = () => {
+        if (!disabled) {
+            setCollapsed(!collapsed);
+        }
+    };
+
+    return (
+        <div className={`collapsible-container ${orientation} ${disabled ? 'disabled' : ''} ${collapsed ? 'collapsed' : ''}`}>
+            <div className="header" onClick={toggleCollapse}>
+                <button className="collapse-button" disabled={disabled}>
+                    {disabled ? '\u2300' : collapsed ? '\u23F7' : '\u23F6'}
+                </button>
+                <span className="container-name">{name}</span>
+            </div>
+            {!collapsed && !disabled && (
+                <div className="content">
+                    {children}
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default CollapsibleContainer;

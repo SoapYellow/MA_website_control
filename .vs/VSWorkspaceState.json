@@ -3,6 +3,8 @@
     "",
     "\\src",
     "\\src\\components",
+    "\\src\\constants",
+    "\\src\\features",
     "\\src\\pages"
   ],
   "SelectedNode": "\\src\\pages\\MockUp.jsx",

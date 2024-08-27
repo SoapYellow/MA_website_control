@@ -5,16 +5,16 @@ const Sidebar = ({
     position = 'Left',           // Position: 'Left', 'Right', 'Top', 'Bottom'
     draggable = false,           // Whether the sidebar is draggable
     defaultSize = 140,           // Standard size (width or height)
-    backgroundColor = '#f4f4f4',
     collapsible = false,         // Whether the sidebar can be folded in/out
     children,                    // Content of the sidebar
-    style = {}                   // Additional styles
+    style = {},                  // Additional styles
+    isDragging = false           // control draggable state of content within the sidebar
 }) => {
     const [size, setSize] = useState(defaultSize); // Size of the sidebar (draggable)
     const [collapsed, setCollapsed] = useState(false); // Status of the sidebar (collapsed or not)
 
     const handleMouseDown = (e) => {
-        if (!draggable || collapsed) return;
+        if (!draggable || collapsed || isDragging) return;
 
         const startPosition = position === 'Left' || position === 'Right' ? e.clientX : e.clientY;
         const startSize = size;
@@ -44,8 +44,7 @@ const Sidebar = ({
         height: position === 'Top' || position === 'Bottom' ? `${sidebarSize}px` : '100%',
         display: 'flex',
         flexDirection: position === 'Top' || position === 'Bottom' ? 'column' : 'row',
-        cursor: draggable && !collapsed ? (position === 'Left' || position === 'Right' ? 'col-resize' : 'row-resize') : 'default',
-        backgroundColor: backgroundColor,
+        cursor: draggable && !collapsed && !isDragging ? (position === 'Left' || position === 'Right' ? 'col-resize' : 'row-resize') : 'default',
         overflow: 'auto',
         ...style // additional styles
     };
