@@ -2,8 +2,9 @@
 
 /* Basic styling for the container */
 .collapsible-container {
-    border: 2px solid var(--teachR_darkBlue);
-    background-color: var(--teachR_beige);
+    border: 2px solid var(--highlight_1);
+    background-color: var(--background);
+    color: var(--textcolor);
     margin: 2px 2px 2px 2px;
     border-radius: 4px;
     overflow: hidden;
@@ -16,30 +17,28 @@
         justify-content: flex-start;
         align-items: flex-start;
         padding: 5px;
-        background-color: var(--teachR_beige);
+        background-color: var(--background);
     }
 
     .collapsible-container.vertical {
         width: 100%;
         height: auto;
-        display: flex;
         flex-direction: column;
     }
 
     .collapsible-container.horizontal {
         width: auto;
         height: 100%;
-        display: flex;
         flex-direction: row;
     }
 
     .collapsible-container.disabled {
-        border-color: var(--teachR_gray);
+        border-color: var(--gray_2);
     }
 
         .collapsible-container.disabled .container-name {
             font-weight: bold;
-            color: var(--teachR_gray);
+            color: var(--gray_2);
         }
 
     .collapsible-container.vertical .disabled {
@@ -62,8 +61,8 @@
         align-items: center;
         position: relative; /* Needed for absolute positioning of the ::after element */
         justify-content: flex-start; 
-        padding: 2px;
-        background-color: var(--teachR_beige);
+        padding: 0px 14px 1px 0px;
+        background-color: var(--background);
         cursor: pointer;
         user-select: none;
     }
@@ -75,8 +74,8 @@
             left: 5px;
             right: 5px;
             bottom: 0; /* Position at the bottom of the header */
-            height: 3px;
-            background: linear-gradient(to right, transparent, var(--teachR_darkBlue), transparent); /* Gradient effect */
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--highlight_1), transparent); /* Gradient effect */
         }
 
     .collapsible-container.collapsed .header::after {
@@ -85,17 +84,19 @@
 
     .collapsible-container.disabled .header {
         cursor: not-allowed;
-        background-color: var(--teachR_lightGray);
+        background-color: var(--gray_1);
+        width: auto;
     }
 
         .collapsible-container.disabled .header::after {
             content: none;
+            width: auto;
         }
 
     .collapsible-container .collapse-button {
         background: none;
         border: none;
-        color: var(--teachR_pink);
+        color: var(--select);
         font-size: 16px;
         padding: 2px;
         cursor: pointer;
@@ -103,11 +104,11 @@
     }
 
     .collapsible-container.disabled .collapse-button {
-        color: var(--teachR_orange);
+        color: var(--highlight_3);
         cursor: not-allowed;
     }
 
     .collapsible-container .container-name {
         font-weight: bold;
-        color: var(--teachR_darkBlue);
+        color: var(--textcolor);
     }

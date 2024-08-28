@@ -6,7 +6,9 @@ const CollapsibleContainer = ({
     defaultCollapsed = false,
     orientation = 'vertical',
     disabled = false,
-    children
+    children,
+    default_width = 100,
+    default_height = 100
 }) => {
     const [collapsed, setCollapsed] = useState(defaultCollapsed);
 

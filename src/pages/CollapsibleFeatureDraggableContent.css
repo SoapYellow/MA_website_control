@@ -1,4 +1,5 @@
 /* CollapsibleFeatureDraggableContent.css */
+@import '../constants/ColorCodes.css';
 
 div[draggable="true"] {
     cursor: move;
@@ -7,5 +8,5 @@ div[draggable="true"] {
 }
 
     div[draggable="true"]:hover {
-        border: 2px dashed var(--teachR_darkBlue); /* The visual feedback on hover */
+        border: 3px dashed var(--highlight_5); /* The visual feedback on hover */
     }

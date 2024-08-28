@@ -1,20 +1,23 @@
 import React from 'react';
+import '../constants/ColorCodes.css';
+/*components*/
 import Sidebar from '../components/Sidebar';
+/*sidebar content*/
 import ClassArea from './ClassArea';
 import CollapsibleFeatureTest from './CollapsibleFeatureTest';
 import CollapsibleFeatureTestHorizontal from './CollapsibleFeatureTestHorizontal';
 import CollapsibleFeatureDraggableContent from './CollapsibleFeatureDraggableContent';
-import '../constants/ColorCodes.css';
+import MenuBar from './MenuBar';
 
 const MockUp = () => {
     return (
-        <div style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
             {/* Menu bar top */}
-            <div style={{ height: '40px', backgroundColor: 'var(--teachR_darkBlue)', color: '#fff', display: 'flex', alignItems: 'center', padding: '0 10px' }}>
-                <h2>Menubar</h2>
+            <div style={{ height: '40px', display: 'flex', width: '100%' }}>
+                <MenuBar></MenuBar>
             </div>
             {/* Top Sidebar */}
-            <Sidebar position="Top" draggable={false} collapsible={true} defaultSize={230} style={{ flexShrink: 0 }}>
+            <Sidebar position="Top" draggable={false} collapsible={true} defaultSize={100} style={{ flexShrink: 0 }}>
                 <div className="sidebar-content-top">
                     <CollapsibleFeatureTestHorizontal />
                 </div>

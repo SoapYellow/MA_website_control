@@ -7,3 +7,4 @@ export { default as Weather } from './Weather'
 export { default as Presentation } from './Presentation'
 export { default as MockUp } from './MockUp';
 export { default as ClassArea } from './ClassArea';
+export { default as MenuBar } from './MenuBar'

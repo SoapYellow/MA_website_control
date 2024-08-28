@@ -1,15 +1,18 @@
 /* dropdown.css 
     Used to switch between pages in the web application
 */
+@import '../constants/ColorCodes.css';
+
 .dropdown {
     position: relative;
     display: inline-block;
     padding: 5px;
+    width: 100%;
 }
 
 .dropdown-toggle {
-    background-color: #1A3357;
-    color: white;
+    background-color: var(--background);
+    color: var(--textcolor);
     border: none;
     padding: 5px;
     cursor: pointer;
