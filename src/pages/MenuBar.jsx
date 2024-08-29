@@ -5,6 +5,11 @@ import MyIcon1 from '../logos/Logo_Teach-R.svg'; /* long, including 'Teach-R'*/
 import MyIcon2 from '../logos/Teach-R_Icon.png'; /* icon only*/
 import './MenuBar.css'
 
+
+/*
+    This component is the top bar in the web app, from 
+    which other views can be selected and settings made.
+*/
 const MenuBar = () => {
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 

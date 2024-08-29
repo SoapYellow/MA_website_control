@@ -1,4 +1,17 @@
 /* ColorCodes.css */
+/* 
+	This file is a central style file that should be used for all 
+	components in order to remain consistent with the colors. It 
+	is imported into another style file with:
+
+	@import '../constants/ColorCodes.css';
+
+	Access to the colors defined here can be obtained e.g. via:
+
+	background-color: var(--background);
+    color: var(--textcolor);
+*/
+
 /* normal mode (light) */
 :root {
 	--background: #F5F0E1; /* --teachR_beige */

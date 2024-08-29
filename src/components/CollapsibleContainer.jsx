@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
 import './CollapsibleContainer.css';
 
+/* 
+    This component should contain the individual features of Teach-R. 
+    It can be folded away to save space on the side when not in use. 
+    In addition, the entire component can be deactivated, which can 
+    also be seen visually.
+*/
 const CollapsibleContainer = ({
     name, 
     defaultCollapsed = false,

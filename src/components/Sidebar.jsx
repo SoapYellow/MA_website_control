@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
 import './Sidebar.css';
 
+/*
+    A sidebar is a component of the WebApp that can be placed at the top, bottom, 
+    left or right. It can be collapsible and adjustable in size (draggable). 
+*/
 const Sidebar = ({
     position = 'Left',           // Position: 'Left', 'Right', 'Top', 'Bottom'
     draggable = false,           // Whether the sidebar is draggable

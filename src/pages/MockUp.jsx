@@ -9,6 +9,9 @@ import CollapsibleFeatureTestHorizontal from './CollapsibleFeatureTestHorizontal
 import CollapsibleFeatureDraggableContent from './CollapsibleFeatureDraggableContent';
 import MenuBar from './MenuBar';
 
+/* 
+    This represents the MainPage on which all other content is displayed.
+*/
 const MockUp = () => {
     return (
         <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
@@ -17,7 +20,7 @@ const MockUp = () => {
                 <MenuBar></MenuBar>
             </div>
             {/* Top Sidebar */}
-            <Sidebar position="Top" draggable={false} collapsible={true} defaultSize={100} style={{ flexShrink: 0 }}>
+            <Sidebar position="Top" draggable={false} collapsible={true} defaultSize={230} style={{ flexShrink: 0 }}>
                 <div className="sidebar-content-top">
                     <CollapsibleFeatureTestHorizontal />
                 </div>
