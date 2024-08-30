@@ -22,21 +22,21 @@ const MenuBar = () => {
             <div className="menuBar">
                 {/* Icon und Text */}
                 <div className="leftSection">
-                    <img src={MyIcon2} alt="Icon" className="icon" />
-                    <span className="title">Teach-R</span>
-                    <div className="dropdown">
-                        {/* The dropdown options */}
-                        <select>
-                            <option value="option1">Option 1</option>
-                            <option value="option2">Option 2</option>
-                            <option value="option3">Option 3</option>
-                        </select>
-                    </div>
+                    <img src={MyIcon2} alt="Icon" className="menuBarIcon" />
+                    <span className="menuBarTitle">Teach-R</span>
+                {/*<div className="menuBarDropdown">*/}
+                {/*        */}{/* The dropdown options */}
+                {/*        <select>*/}
+                {/*            <option value="option1">Option 1</option>*/}
+                {/*            <option value="option2">Option 2</option>*/}
+                {/*            <option value="option3">Option 3</option>*/}
+                {/*        </select>*/}
+                {/*    </div>*/}
                 </div>
 
                 <div className="rightSection">
                     <DarkModeToggle />
-                    <button className="settingsButton" onClick={toggleSettings}>
+                    <button className="menuBarSettingsButton" onClick={toggleSettings}>
                         {'\u2699'}
                     </button>
                     {isSettingsOpen && (

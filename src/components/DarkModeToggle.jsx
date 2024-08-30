@@ -28,9 +28,11 @@ const DarkModeToggle = () => {
     }, [darkMode]);
 
     return (
-        <button onClick={() => setDarkMode(prevMode => !prevMode)}>
-            {darkMode ? '\u25EF' : '\u25D0'}
-        </button>
+        <div className='dark-mode-button'>
+            <button onClick={() => setDarkMode(prevMode => !prevMode)}>
+                {darkMode ? '\u25EF' : '\u25D0'}
+            </button>
+        </div> 
     );
 };
 

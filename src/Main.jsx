@@ -1,6 +1,6 @@
 import React from 'react'
 import { useSelector } from 'react-redux'
-import './Sidebar.css'
+import './OldSidebar.css'
 import { Link, Switch, Route, HashRouter as Router } from 'react-router-dom'
 import Hotkeys from './Hotkeys'
 import * as pages from './pages'
@@ -44,7 +44,8 @@ const SidebarMenu = () => {
         { to: "/classSelection", label: "Class Selection", disabled: false },
         { to: "/heatmap", label: "Heatmap", disabled: false },
         { to: "/presentation", label: "Presentation", disabled: !availableHandlers.syncSlide },
-        { to: "/mockup", label: "Mockup", disabled: false }
+        { to: "/mockup", label: "Mockup", disabled: false },
+        { to: "/mainPage", label: "MainPage", disabled: false }
     ];
 
     return (
@@ -97,6 +98,7 @@ const Main = () => (
                         <Route path="/classSelection" exact><pages.ClassSelection /></Route>
                         <Route path="/presentation" exact><pages.Presentation /></Route>
                         <Route path="/mockup" exact><pages.MockUp /></Route>
+                        <Route path="/mainPage" exact><pages.MainPage /></Route>
                     </Switch>
                 </main>
             </div>

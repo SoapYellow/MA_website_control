@@ -67,3 +67,17 @@
 	--gray_1: #303030;
 	--gray_2: #8F8F8F;
 }*/
+
+/* dark mode (4) */
+/*[data-theme="dark"] {
+	--background: #181A1B;
+	--select: #093E70;
+	--textcolor: #C2D4DF;
+	--highlight_1: #3A566D;
+	--highlight_2: #A04C66;
+	--highlight_3: #C06A29;
+	--highlight_4: #B7980D;
+	--highlight_5: #5D7B55;
+	--gray_1: #303030;
+	--gray_2: #8F8F8F;
+}*/

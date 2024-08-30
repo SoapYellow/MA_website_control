@@ -8,3 +8,7 @@ export { default as Presentation } from './Presentation'
 export { default as MockUp } from './MockUp';
 export { default as ClassArea } from './ClassArea';
 export { default as MenuBar } from './MenuBar'
+export { default as MainPage } from './MainPage'
+export { default as ConfigureSessionPage } from './ConfigureSessionPage'
+export { default as TeachRPage } from './TeachRPage'
+export { default as DashboardPage } from './DashboardPage'

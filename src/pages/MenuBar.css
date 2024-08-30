@@ -26,13 +26,13 @@
     align-items: center;
 }
 
-.icon {
+.menuBarIcon {
     width: 40px;
     height: 40px;
     margin-right: 10px;
 }
 
-.title {
+.menuBarTitle {
     font-size: 20px;
     font-weight: bold;
     margin-right: 10px;
@@ -42,7 +42,7 @@
     flex-shrink: 0;
 }
 
-.dropdown {
+.menuBarDropdown {
     margin-right: 10px;
     background: var(--background);
     border-color: var(--highlight_3);
@@ -54,7 +54,7 @@
     align-items: center;
 }
 
-.settingsButton {
+.menuBarSettingsButton {
     margin-left: 10px;
     font-size: 20px;
     border: none;
@@ -82,7 +82,7 @@
     position: absolute;
     left: 10px;
     right: 10px;
-    bottom: 5px; 
+    bottom: 0px; 
     height: 2px;
     background: linear-gradient(to right, transparent, var(--highlight_1), transparent); /* Gradient effect */
     z-index: 1;

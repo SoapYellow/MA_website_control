@@ -11,20 +11,22 @@ import heatmapReducer from '../features/heatmap/heatmapSlice'
 import classSelectionReducer from '../features/classSelection/classSlice'
 import presentationReducer from '../features/presentation/presentationSlice'
 import recordSlice from '../features/replay/recordSlice'
+import tabReducer from '../components/PageTabs/tabSlice';
 
 export default configureStore({
-  reducer: {
-    students: studentsReducer,
-    websocket: websocketReducer,
-    scenario: scenarioReducer,
-    canvas: canvasReducer,
-    schedule: scheduleReducer,
-    behaviourControls: behaviourControlsReducer,
-    replay: replayReducer,
-    record: recordSlice,
-    weather: weatherReducer,
-    heatmap: heatmapReducer,
-    classSelection: classSelectionReducer,
-    presentation: presentationReducer
+    reducer: {
+        students: studentsReducer,
+        websocket: websocketReducer,
+        scenario: scenarioReducer,
+        canvas: canvasReducer,
+        schedule: scheduleReducer,
+        behaviourControls: behaviourControlsReducer,
+        replay: replayReducer,
+        record: recordSlice,
+        weather: weatherReducer,
+        heatmap: heatmapReducer,
+        classSelection: classSelectionReducer,
+        presentation: presentationReducer,
+        pageTabs: tabReducer
   },
 });

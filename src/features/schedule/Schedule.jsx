@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux'
 import { selectEvents } from './scheduleSlice'
 import { BehaveEvent } from './events/'
 import Dispatcher from './Dispatcher'
-import '../../Sidebar.css'; // style in seperate file
+import '../../OldSidebar.css'; // style in seperate file
 
 const Schedule = () => {
     const events = useSelector(selectEvents)
