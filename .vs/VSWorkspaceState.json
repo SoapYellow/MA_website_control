@@ -2,11 +2,15 @@
   "ExpandedNodes": [
     "",
     "\\src",
+    "\\src\\app",
     "\\src\\components",
-    "\\src\\constants",
-    "\\src\\logos",
+    "\\src\\components\\ConfigureTabs",
+    "\\src\\components\\PageTabs",
+    "\\src\\features",
+    "\\src\\features\\ConfigurationContent",
+    "\\src\\features\\websocket",
     "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\pages\\MockUp.jsx",
+  "SelectedNode": "\\src\\pages\\ConfigureSessionPage.jsx",
   "PreviewInSolutionExplorer": false
 }
