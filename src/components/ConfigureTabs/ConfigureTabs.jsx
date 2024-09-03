@@ -1,11 +1,11 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setTab } from '../ConfigureTabs/configureTabSlice';
-import ConfigureOptions from '../../features/ConfigurationContent/ConfigureOptions'
-import ConfigureScenario from '../../features/ConfigurationContent/ConfigureScenario'
-import ConfigurePresentation from '../../features/ConfigurationContent/ConfigurePresentation'
-import ConfigureRoomModules from '../../features/ConfigurationContent/ConfigureRoomModules'
-import ConfigureDocumentation from '../../features/ConfigurationContent/ConfigureDocumentation'
+//import ConfigureOptions from '../../features/ConfigurationContent/ConfigureOptions'
+//import ConfigureScenario from '../../features/ConfigurationContent/ConfigureScenario'
+//import ConfigurePresentation from '../../features/ConfigurationContent/ConfigurePresentation'
+//import ConfigureRoomModules from '../../features/ConfigurationContent/ConfigureRoomModules'
+//import ConfigureDocumentation from '../../features/ConfigurationContent/ConfigureDocumentation'
 import '../ConfigureTabs/configureTabsStyle.css'
 
 const ConfigureTabs = () => {
@@ -59,13 +59,13 @@ const ConfigureTabs = () => {
                 </button>
             </div>
 
-            <div style={{ flexGrow: 1, padding: '20px' }}>
-                {activeTab === 1 && <ConfigureOptions />}
-                {activeTab === 2 && <ConfigureScenario />}
-                {activeTab === 3 && <ConfigurePresentation />}
-                {activeTab === 4 && <ConfigureRoomModules />}
-                {activeTab === 5 && <ConfigureDocumentation />}
-            </div>
+            {/*<div style={{ flexGrow: 1, padding: '20px' }}>*/}
+            {/*    {activeTab === 1 && <ConfigureOptions />}*/}
+            {/*    {activeTab === 2 && <ConfigureScenario />}*/}
+            {/*    {activeTab === 3 && <ConfigurePresentation />}*/}
+            {/*    {activeTab === 4 && <ConfigureRoomModules />}*/}
+            {/*    {activeTab === 5 && <ConfigureDocumentation />}*/}
+            {/*</div>*/}
         </div>
     );
 };
