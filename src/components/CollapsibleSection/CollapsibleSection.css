@@ -1,0 +1,105 @@
+@import '../../constants/ColorCodes.css';
+
+.collapsible-section {
+    position: relative;
+    transition: height 0.5s, width 0.5s;
+    background-color: var(--background);
+    color: var(--textcolor);
+}
+    .collapsible-section .content {
+        background-color: var(--background);
+        color: var(--textcolor);
+    }
+
+    .collapsible-section.collapsed .content {
+        display: none;
+    }
+
+    .collapsible-section.top,
+    .collapsible-section.bottom {
+        width: 100%;
+    }
+
+    .collapsible-section.left,
+    .collapsible-section.right {
+        height: 100%;
+    }
+
+.collapsible-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #ccc;
+    position: relative;
+    height: 60px;
+    transition: font-size 0.3s;
+    box-sizing: border-box;
+    background-color: var(--background);
+    color: var(--textcolor);
+}
+
+.collapsible-section.collapsed.left .collapsible-header {
+    padding-right: 23px;
+}
+
+.collapsible-section.collapsed.right .collapsible-header {
+    padding-left: 23px;
+}
+
+.collapsible-section.collapsed.top .collapsible-header {
+    margin-bottom: 14px;
+}
+
+.collapsible-section.collapsed.bottom .collapsible-header {
+    margin-top: 14px;
+}
+
+.collapsible-section.bottom .collapsible-header {
+    border-bottom: none;
+    border-top: 1px solid #ccc;
+}
+
+.collapsible-header span {
+    font-size: 20px;
+    font-weight: bold;
+    transition: font-size 0.3s;
+}
+
+.collapsible-section.collapsed .collapsible-header span {
+    font-size: 12px;
+}
+
+.toggle-button {
+    font-size: 14px;
+    padding: 0;
+    height: 24px;
+    width: 24px;
+    position: absolute;
+}
+
+.collapsible-section.top .toggle-button {
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.collapsible-section.bottom .toggle-button {
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.collapsible-section.left .toggle-button {
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.collapsible-section.right .toggle-button {
+    left: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+}

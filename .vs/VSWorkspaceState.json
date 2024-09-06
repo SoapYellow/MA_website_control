@@ -2,15 +2,15 @@
   "ExpandedNodes": [
     "",
     "\\src",
-    "\\src\\app",
     "\\src\\components",
-    "\\src\\components\\ConfigureTabs",
-    "\\src\\components\\PageTabs",
+    "\\src\\components\\CollapsibleSection",
+    "\\src\\components\\Sidebars",
+    "\\src\\constants",
     "\\src\\features",
     "\\src\\features\\ConfigurationContent",
     "\\src\\features\\websocket",
     "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\pages\\ConfigureSessionPage.jsx",
+  "SelectedNode": "\\src\\components\\CollapsibleSection\\CollapsibleSection.css",
   "PreviewInSolutionExplorer": false
 }

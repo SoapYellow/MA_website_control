@@ -1,7 +1,7 @@
 import React from 'react'
 import { useSelector } from 'react-redux'
 import './OldSidebar.css'
-import { Link, Switch, Route, HashRouter as Router } from 'react-router-dom'
+import { Link, Routes, Route, HashRouter as Router } from 'react-router-dom'
 import Hotkeys from './Hotkeys'
 import * as pages from './pages'
 import SchoolGong from "./features/schoolGong/SchoolGong";
@@ -73,11 +73,10 @@ const SidebarMenu = () => {
     );
 };
 
-
 const Main = () => (
-   <Router>
-   {/* Logic Components */}
-      <Hotkeys />
+    <Router>
+        {/* Logic Components */}
+        <Hotkeys />
 
         {/* Pages */}
         <NavBar />
@@ -89,17 +88,17 @@ const Main = () => (
                 </div>
                 {/* Main content that starts after the sidebar */}
                 <main className='col-md-10 ml-sm-auto px-md-4' role='main'>
-                    <Switch>
-                        <Route path="/" exact><pages.Dashboard /></Route>
-                        <Route path="/scenario" exact><pages.Scenario /></Route>
-                        <Route path="/Weather" exact><pages.Weather /></Route>
-                        <Route path="/replay" exact><pages.Replay /></Route>
-                        <Route path="/heatmap" exact><pages.Heatmap /></Route>
-                        <Route path="/classSelection" exact><pages.ClassSelection /></Route>
-                        <Route path="/presentation" exact><pages.Presentation /></Route>
-                        <Route path="/mockup" exact><pages.MockUp /></Route>
-                        <Route path="/mainPage" exact><pages.MainPage /></Route>
-                    </Switch>
+                    <Routes>
+                        <Route path="/" element={<pages.Dashboard />} />
+                        <Route path="/scenario" element={<pages.Scenario />} />
+                        <Route path="/Weather" element={<pages.Weather />} />
+                        <Route path="/replay" element={<pages.Replay />} />
+                        <Route path="/heatmap" element={<pages.Heatmap />} />
+                        <Route path="/classSelection" element={<pages.ClassSelection />} />
+                        <Route path="/presentation" element={<pages.Presentation />} />
+                        <Route path="/mockup" element={<pages.MockUp />} />
+                        <Route path="/mainPage" element={<pages.MainPage />} />
+                    </Routes>
                 </main>
             </div>
         </div>

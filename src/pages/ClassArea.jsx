@@ -1,7 +1,6 @@
 import React from 'react';
-import Sidebar from '../components/Sidebar';
+import Sidebar from '../components/Sidebars/Sidebar';
 import '../constants/ColorCodes.css';
-
 
 const ClassArea = () => {
     return (
@@ -13,13 +12,13 @@ const ClassArea = () => {
             </div>
 
             {/* Untere Sidebar */}
-            <Sidebar position="Bottom" draggable={false} collapsible={true} defaultSize={230} backgroundColor="#8AC926" style={{ flexShrink: 0 }}>
-                <div>
-                    <h3>Bottom Sidebar Content</h3>
-                    <p>1 This is the bottom sidebar content area, which is part of the main content layout.</p>
-                    <p>2 This is the bottom sidebar content area, which is part of the main content layout.</p>
-                </div>
-            </Sidebar>
+            {/*<Sidebar position="Bottom" draggable={false} collapsible={true} defaultSize={230} style={{ backgroundColor: '#8AC926', flexShrink: 0 }}>*/}
+            {/*    <div>*/}
+            {/*        <h3>Bottom Sidebar Content</h3>*/}
+            {/*        <p>1 This is the bottom sidebar content area, which is part of the main content layout.</p>*/}
+            {/*        <p>2 This is the bottom sidebar content area, which is part of the main content layout.</p>*/}
+            {/*    </div>*/}
+            {/*</Sidebar>*/}
         </div>
     );
 };

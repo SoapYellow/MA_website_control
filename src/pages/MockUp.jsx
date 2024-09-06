@@ -1,56 +1,61 @@
 import React from 'react';
 import '../constants/ColorCodes.css';
-/*components*/
-import Sidebar from '../components/Sidebar';
-/*sidebar content*/
+import Sidebar from '../components/Sidebars/Sidebar';
 import ClassArea from './ClassArea';
 import CollapsibleFeatureTest from './CollapsibleFeatureTest';
 import CollapsibleFeatureTestHorizontal from './CollapsibleFeatureTestHorizontal';
 import CollapsibleFeatureDraggableContent from './CollapsibleFeatureDraggableContent';
+import { Card, CardList, Section, SectionCard } from "@blueprintjs/core";
 import MenuBar from './MenuBar';
+import CollapsibleSection from '../components/CollapsibleSection/CollapsibleSection';
 
 /* 
     This represents the MainPage on which all other content is displayed.
 */
 const MockUp = () => {
     return (
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ height: '100vh', position: 'relative', overflow: 'hidden' }}>
             {/* Menu bar top */}
-            <div style={{ height: '40px', display: 'flex', width: '100%' }}>
-                <MenuBar></MenuBar>
+            <div style={{ height: '40px', display: 'flex', width: '100%', position: 'relative' }}>
+                <MenuBar />
             </div>
-            {/* Top Sidebar */}
-            <Sidebar position="Top" draggable={false} collapsible={true} defaultSize={230} style={{ flexShrink: 0 }}>
-                <div className="sidebar-content-top">
-                    <CollapsibleFeatureTestHorizontal />
-                </div>
-                {/*<div className="sidebar-content-top">*/}
-                {/*    <CollapsibleFeatureTest />*/}
-                {/*</div>*/}
-            </Sidebar>
+            {/* Top Section */}
+            <CollapsibleSection position="top" title="Top Section" size={100} collapsible={true}>
+                <Card>
+                    <h2>Top Section</h2>
+                    <p>This section can be collapsed and expanded.</p>
+                </Card>
+            </CollapsibleSection>
             {/* Main area */}
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'row' }}>
-                {/* Left Sidebar */}
-                <Sidebar position="Left" draggable={false} collapsible={true} defaultSize={230} style={{ flexShrink: 0 }}>
-                    <div>Left Sidebar Content</div>
-                    {/*<div className="sidebar-content-left">*/}
-                    {/*    <CollapsibleFeatureTest />*/}
-                    {/*</div>*/}
-                    <div>Drag & Drop!</div>
-                    <CollapsibleFeatureDraggableContent />
-                    {/*<div className="sidebar-content">*/}
-                    {/*    <CollapsibleFeatureTestHorizontal />*/}
-                    {/*</div>*/}
-                </Sidebar>
+            <div style={{ display: 'flex', flexDirection: 'row', height: 'calc(100% - 230px)', marginTop: '40px', position: 'relative' }}>
+                {/* Left Section */}
+                <CollapsibleSection position="left" title="Left Section" size={140} collapsible={true}>
+                    <Card>
+                        <h2>Left Section</h2>
+                        <p>This section can be collapsed and expanded.</p>
+                    </Card>
+                </CollapsibleSection>
                 {/* Classroom */}
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
                     <ClassArea />
+                    <div>
+                        {/* Bottom Sidebar */}
+                        <CollapsibleSection position="bottom" title="Bottom Section" size={230} collapsible={true}>
+                            <Card>
+                                <h2>Bottom Section</h2>
+                                <p>This section can be collapsed and expanded.</p>
+                            </Card>
+                        </CollapsibleSection>
+                    </div>
                 </div>
-                {/* Right Sidebar */}
-                <Sidebar position="Right" draggable={true} collapsible={true} defaultSize={320} style={{ flexShrink: 4 }}>
-                    <div>Right Sidebar Content</div>
-                    <CollapsibleFeatureTest />
-                </Sidebar>
+
+                {/* Right Section */}
+                <CollapsibleSection position="right" title="Right Section" size={100} collapsible={true}>
+                    <Card>
+                        <h2>Right Section</h2>
+                        <p>This section can be collapsed and expanded.</p>
+                    </Card>
+                </CollapsibleSection>
             </div>
         </div>
     );

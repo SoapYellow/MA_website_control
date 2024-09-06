@@ -1,5 +1,5 @@
 /* Sidebar.css */
-@import '../constants/ColorCodes.css';
+@import '../../constants/ColorCodes.css';
 
 .sidebar {
     position: relative;

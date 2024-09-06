@@ -4,17 +4,15 @@ import Main from './Main';
 import store from './app/store';
 import { Provider } from 'react-redux';
 import * as serviceWorker from './serviceWorker';
-
-
-
+import "@blueprintjs/core/lib/css/blueprint.css";
+import "@blueprintjs/icons/lib/css/blueprint-icons.css";
 
 ReactDOM.render(
-  
-  <React.StrictMode>
-    <Provider store={store}>
-      <Main />
-    </Provider>
-  </React.StrictMode>,
+    <React.StrictMode>
+        <Provider store={store}>
+            <Main />
+        </Provider>
+    </React.StrictMode>,
   document.getElementById('root')
 );
 

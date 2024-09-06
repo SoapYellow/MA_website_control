@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+//import { Drawer, Button } from '@blueprintjs/core';
+import SidebarToggleButton from './SidebarToggleButton';
 import './Sidebar.css';
 
 /*
@@ -65,15 +67,20 @@ const Sidebar = ({
                 </div>
             )}
             {collapsible && (
-                <div
-                    className={`toggle-button ${position.toLowerCase()}`}
-                    onClick={toggleCollapse}
-                >
-                    {position === 'Top' && (collapsed ? '\u23F7' : '\u23F6')}
-                    {position === 'Bottom' && (collapsed ? '\u23F6' : '\u23F7')}
-                    {position === 'Left' && (collapsed ? '\u23F5' : '\u23F4')}
-                    {position === 'Right' && (collapsed ? '\u23F4' : '\u23F5')}
-                </div>
+                //<div
+                //    className={`toggle-button ${position.toLowerCase()}`}
+                //    onClick={toggleCollapse}
+                //>
+                //    {position === 'Top' && (collapsed ? '\u23F7' : '\u23F6')}
+                //    {position === 'Bottom' && (collapsed ? '\u23F6' : '\u23F7')}
+                //    {position === 'Left' && (collapsed ? '\u23F5' : '\u23F4')}
+                //    {position === 'Right' && (collapsed ? '\u23F4' : '\u23F5')}
+                //</div>
+                <SidebarToggleButton
+                    collapsed={!collapsed}
+                    position={position}
+                    toggleCollapse={toggleCollapse}
+                />
             )}
         </div>
     );
