@@ -1,11 +1,31 @@
 @import '../../constants/ColorCodes.css';
+/* CollapsibleSection.css*/
 
 .collapsible-section {
+    display: flex;
     position: relative;
     transition: height 0.5s, width 0.5s;
+    margin: 0;
     background-color: var(--background);
     color: var(--textcolor);
+    box-sizing: border-box;
+    overflow: auto;
 }
+
+    .collapsible-section.top,
+    .collapsible-section.bottom {
+        width: 100%;
+        flex-direction: column;
+        flex-grow: 0; /*Prevent shrinking */
+    }
+
+    .collapsible-section.left,
+    .collapsible-section.right {
+        height: 100%;
+        flex-direction: column;
+    }
+
+    /* CONTENT */
     .collapsible-section .content {
         background-color: var(--background);
         color: var(--textcolor);
@@ -15,16 +35,28 @@
         display: none;
     }
 
-    .collapsible-section.top,
-    .collapsible-section.bottom {
-        width: 100%;
+    .collapsible-section.top.collapsed .content,
+    .collapsible-section.bottom.collapsed .content,
+    .collapsible-section.left.collapsed .content,
+    .collapsible-section.right.collapsed .content {
+        display: none;
     }
 
-    .collapsible-section.left,
-    .collapsible-section.right {
+    .collapsible-section.top .content,
+    .collapsible-section.bottom .content {
+        display: flex;
+        flex-direction: row;
         height: 100%;
+        width: auto;
     }
 
+collapsible-section.left .content,
+collapsible-section.right .content {
+    height: auto;
+    width: 100%;
+}
+
+/* HEADER */
 .collapsible-header {
     display: flex;
     flex-direction: column;
@@ -45,7 +77,15 @@
     padding-right: 23px;
 }
 
+.collapsible-section.left .collapsible-header {
+    padding-right: 23px;
+}
+
 .collapsible-section.collapsed.right .collapsible-header {
+    padding-left: 23px;
+}
+
+.collapsible-section.right.collapsible-header {
     padding-left: 23px;
 }
 
@@ -53,11 +93,17 @@
     margin-bottom: 14px;
 }
 
+.collapsible-section.top.collapsible-header {
+    margin-bottom: 41px;
+    padding-bottom: 23px;
+}
+
 .collapsible-section.collapsed.bottom .collapsible-header {
     margin-top: 14px;
 }
 
 .collapsible-section.bottom .collapsible-header {
+    margin-top: 14px;
     border-bottom: none;
     border-top: 1px solid #ccc;
 }
@@ -72,16 +118,19 @@
     font-size: 12px;
 }
 
+/* TOGGLE BUTTON */
 .toggle-button {
-    font-size: 14px;
+    font-size: 10px;
+    height: 12px;
+    width: 12px;
     padding: 0;
-    height: 24px;
-    width: 24px;
+    background: var(--highlight_3);
+    z-index: 100;
     position: absolute;
 }
 
 .collapsible-section.top .toggle-button {
-    bottom: -14px;
+    bottom: -14px; 
     left: 50%;
     transform: translateX(-50%);
 }

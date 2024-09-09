@@ -4,7 +4,7 @@
     "\\src",
     "\\src\\components",
     "\\src\\components\\CollapsibleSection",
-    "\\src\\components\\Sidebars",
+    "\\src\\components\\FeatureCard",
     "\\src\\constants",
     "\\src\\features",
     "\\src\\features\\ConfigurationContent",

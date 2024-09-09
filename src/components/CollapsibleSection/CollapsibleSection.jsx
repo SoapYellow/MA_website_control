@@ -2,6 +2,12 @@ import React from 'react';
 import { Button } from '@blueprintjs/core';
 import './CollapsibleSection.css';
 
+/**
+ * This component is a sidebar that can be collapsible. It contains individual features 
+ * (@see{FeatureCard}, which can be moved within their @see{CollapsibleSection} using drag&drop.)
+ * @param {any} param0
+ * @returns
+ */
 const CollapsibleSection = ({ collapsible = false, position, title, children }) => {
     const [collapsed, setCollapsed] = React.useState(false);
 
@@ -34,7 +40,7 @@ const CollapsibleSection = ({ collapsible = false, position, title, children }) 
                     <Button
                         icon={getIcon()}
                         onClick={toggleCollapse}
-                        className="bp3-minimal toggle-button"
+                        className="toggle-button"
                     />
                 )}
             </div>
