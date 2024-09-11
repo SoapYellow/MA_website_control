@@ -8,7 +8,7 @@ import './CollapsibleSection.css';
  * @param {any} param0
  * @returns
  */
-const CollapsibleSection = ({ collapsible = false, position, title, children }) => {
+const CollapsibleSection = ({ collapsible = false, position, title, size = 140, children }) => {
     const [collapsed, setCollapsed] = React.useState(false);
 
     const toggleCollapse = () => {
@@ -32,6 +32,12 @@ const CollapsibleSection = ({ collapsible = false, position, title, children }) 
         }
     };
 
+    const sectionStyle = {
+        flexBasis: collapsed ? `${size}px` : 'auto',
+        height: collapsed && (position === 'top' || position === 'bottom') ? `${size}px` : 'auto',
+        width: collapsed && (position === 'left' || position === 'right') ? `${size}px` : 'auto',
+    };
+
     return (
         <div className={`collapsible-section ${position} ${collapsed ? 'collapsed' : ''}`}>
             <div className="collapsible-header">
@@ -41,6 +47,8 @@ const CollapsibleSection = ({ collapsible = false, position, title, children }) 
                         icon={getIcon()}
                         onClick={toggleCollapse}
                         className="toggle-button"
+                        padding={0}
+                        margin={0}
                     />
                 )}
             </div>

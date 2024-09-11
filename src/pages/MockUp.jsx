@@ -19,7 +19,7 @@ const MockUp = () => {
             </div>
             {/* Top Section */}
             <div style={{ display: 'flex', flexDirection: 'row', width: '100%', background: '#AA00AA', zIndex: 10 }}>
-                <CollapsibleSection position="top" title="Top Section" size={100} collapsible={true}>
+                <CollapsibleSection position="top" title="Top" size={100} collapsible={true}>
                     <FeatureCard title='Top 1' collapsible={true} >Top content 1</FeatureCard>
                     <FeatureCard title='Top 2' collapsible={true} >Top content 2</FeatureCard>
                     <FeatureCard title='Top 3' collapsible={true} >Top content 3</FeatureCard>
@@ -27,22 +27,22 @@ const MockUp = () => {
             </div>
             
             {/* Main area */}
-            <div style={{ display: 'flex', flex: 1, flexDirection: 'row', height: '90%', position: 'relative', background: '#BBCCEE', zIndex: 20 }}>
+            <div style={{ display: 'flex', flex: 1, flexDirection: 'row', height: '90%', position: 'relative', background: '#BBCCEE' }}>
                 {/* Left Section */}
-                <CollapsibleSection position="left" title="Left Section" size={140} collapsible={true}>
+                <CollapsibleSection position="left" title="Left" size={140} collapsible={true}>
                     <FeatureCard title='Left 1' collapsible={true} >Left content 1</FeatureCard>
                     <FeatureCard title='Left 2' collapsible={true} >Left content 2</FeatureCard>
                     <FeatureCard title='Left 3' collapsible={true} >Left content 3</FeatureCard>
                 </CollapsibleSection>
                 {/* Classroom */}
-                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', background: '#995599', zIndex: 9 }}>
+                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', background: '#995599', zIndex: 5 }}>
                     <div style={{ zIndex: 10 }}>
                         <ClassArea />
                     </div>
                     
                     {/* Bottom Sidebar */}
                     <div style={{ flex: 1, display: 'flex', flexDirection: 'row', background: '#00AA55' }}>
-                        <CollapsibleSection position="bottom" title="Bottom Section" size={140} collapsible={true}>
+                        <CollapsibleSection position="bottom" title="Bottom" size={140} collapsible={true}>
                             <FeatureCard title='Bottom 1' collapsible={true} >Bottom content 1</FeatureCard>
                             <FeatureCard title='Bottom 2' collapsible={true} >Bottom content 2</FeatureCard>
                             <FeatureCard title='Bottom 3' collapsible={true} >Bottom content 3</FeatureCard>
@@ -51,7 +51,7 @@ const MockUp = () => {
                 </div>
 
                 {/* Right Section */}
-                    <CollapsibleSection position="right" title="Right Section" size={140} collapsible={true}>
+                    <CollapsibleSection position="right" title="Right" size={140} collapsible={true}>
                         <FeatureCard title='Right 1' collapsible={true} >Right content 1</FeatureCard>
                         <FeatureCard title='Right 2' collapsible={true} >Right content 2</FeatureCard>
                         <FeatureCard title='Right 3' collapsible={true} >Right content 3</FeatureCard>

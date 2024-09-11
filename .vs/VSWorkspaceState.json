@@ -11,6 +11,6 @@
     "\\src\\features\\websocket",
     "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\components\\CollapsibleSection\\CollapsibleSection.css",
+  "SelectedNode": "\\src\\components\\FeatureCard\\FeatureCardList.jsx",
   "PreviewInSolutionExplorer": false
 }
