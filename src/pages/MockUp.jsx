@@ -6,19 +6,19 @@ import CollapsibleSection from '../components/CollapsibleSection/CollapsibleSect
 import FeatureCard from '../components/FeatureCard/FeatureCard';
 
 /**
- * This represents the MainPage on which all other content is displayed.
- * @returns
+ * ToDo.
+ * @returns {JSX.Element} The rendered `MockUp` component.
  */
 const MockUp = () => {
 
     return (
-        <div style={{ height: '100vh', position: 'relative', overflow: 'hidden', background: '#8833AA' }}>
+        <div style={{ height: '100vh', position: 'relative', overflow: 'hidden' }}>
             {/* Menu bar top */}
             <div style={{ height: '40px', display: 'flex', width: '100%', position: 'relative'}}>
                 <MenuBar />
             </div>
             {/* Top Section */}
-            <div style={{ display: 'flex', flexDirection: 'row', width: '100%', background: '#AA00AA', zIndex: 10 }}>
+            <div style={{ flex: 'none', display: 'flex', flexDirection: 'row', width: '100%'}}>
                 <CollapsibleSection position="top" title="Top" size={100} collapsible={true}>
                     <FeatureCard title='Top 1' collapsible={true} >Top content 1</FeatureCard>
                     <FeatureCard title='Top 2' collapsible={true} >Top content 2</FeatureCard>
@@ -27,7 +27,7 @@ const MockUp = () => {
             </div>
             
             {/* Main area */}
-            <div style={{ display: 'flex', flex: 1, flexDirection: 'row', height: '90%', position: 'relative', background: '#BBCCEE' }}>
+            <div style={{ display: 'flex', flex: 1, flexDirection: 'row', position: 'relative' }}>
                 {/* Left Section */}
                 <CollapsibleSection position="left" title="Left" size={140} collapsible={true}>
                     <FeatureCard title='Left 1' collapsible={true} >Left content 1</FeatureCard>
@@ -35,13 +35,13 @@ const MockUp = () => {
                     <FeatureCard title='Left 3' collapsible={true} >Left content 3</FeatureCard>
                 </CollapsibleSection>
                 {/* Classroom */}
-                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', background: '#995599', zIndex: 5 }}>
-                    <div style={{ zIndex: 10 }}>
+                <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ flex: 1, display: 'flex', width: '100%', height: '100%' }}>
                         <ClassArea />
                     </div>
                     
                     {/* Bottom Sidebar */}
-                    <div style={{ flex: 1, display: 'flex', flexDirection: 'row', background: '#00AA55' }}>
+                    <div style={{ display: 'flex', flexDirection: 'row' }}>
                         <CollapsibleSection position="bottom" title="Bottom" size={140} collapsible={true}>
                             <FeatureCard title='Bottom 1' collapsible={true} >Bottom content 1</FeatureCard>
                             <FeatureCard title='Bottom 2' collapsible={true} >Bottom content 2</FeatureCard>

@@ -3,10 +3,21 @@ import { Card } from "@blueprintjs/core";
 import './FeatureCard.css';
 
 /**
- * This component serves as a container for the individual features. It should be a 
- * child element of @see{CollapsibleContainer} so that it can be moved using drag&drop.
- * @param {any} param0
- * @returns
+ * The `FeatureCard` component represents an individual feature card with optional collapsible functionality.
+ * It is a child element of `XXX` for drag-and-drop functionality.
+ * 
+ * @param {object} props - The properties object.
+ * @param {string} props.title - The title of the feature card.
+ * @param {boolean} props.collapsible - Determines if the card can be collapsed or expanded.
+ * @param {string} [props.orientation='vertical'] - Defines the orientation of the card. Can be 'vertical' or 'horizontal'.
+ * @param {React.ReactNode} props.children - The content to be displayed inside the card when not collapsed.
+ * 
+ * @returns {JSX.Element} The rendered `FeatureCard` component.
+ * 
+ * @example
+ * <FeatureCard title="My Feature" collapsible={true} orientation="horizontal">
+ *     <p>This is the content of the card.</p>
+ * </FeatureCard>
  */
 const FeatureCard = ({ title, collapsible, orientation = 'vertical', children }) => {
     const [isCollapsed, setIsCollapsed] = useState(false);

@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { Button } from '@blueprintjs/core';
 import './CollapsibleSection.css';
 
@@ -11,10 +12,27 @@ import './CollapsibleSection.css';
 const CollapsibleSection = ({ collapsible = false, position, title, size = 140, children }) => {
     const [collapsed, setCollapsed] = React.useState(false);
 
+    // Convert children (=FeatureCards) into an array so they can be reordered
+    const initialCards = React.Children.toArray(children).map((child, index) => ({
+        id: `card-${index}`,
+        content: child,
+    }));
+    const [cards, setCards] = useState(initialCards);
+
     const toggleCollapse = () => {
         if (collapsible) {
             setCollapsed(!collapsed);
         }
+    };
+
+    const handleOnDragEnd = (result) => {
+        if (!result.destination) return;
+
+        const items = Array.from(cards);
+        const [reorderedItem] = items.splice(result.source.index, 1);
+        items.splice(result.destination.index, 0, reorderedItem);
+
+        setCards(items);
     };
 
     const getIcon = () => {
@@ -33,13 +51,22 @@ const CollapsibleSection = ({ collapsible = false, position, title, size = 140, 
     };
 
     const sectionStyle = {
-        flexBasis: collapsed ? `${size}px` : 'auto',
-        height: collapsed && (position === 'top' || position === 'bottom') ? `${size}px` : 'auto',
-        width: collapsed && (position === 'left' || position === 'right') ? `${size}px` : 'auto',
+        ...(position === 'top' || position === 'bottom'
+            ? {
+                height: collapsed ? `auto` : '${size}px',
+                width: '100%',
+            }
+            : {
+                width: collapsed ? `$auto` : '${size}px',
+                height: '100%',
+            }),
     };
 
     return (
-        <div className={`collapsible-section ${position} ${collapsed ? 'collapsed' : ''}`}>
+        <div
+            className={`collapsible-section ${position} ${collapsed ? 'collapsed' : ''}`}
+            style={sectionStyle}
+        >
             <div className="collapsible-header">
                 <span>{title}</span>
                 {collapsible && (
@@ -52,9 +79,34 @@ const CollapsibleSection = ({ collapsible = false, position, title, size = 140, 
                     />
                 )}
             </div>
-            <div className="content">
-                {children}
-            </div>
+
+            <DragDropContext onDragEnd={handleOnDragEnd}>
+                <Droppable droppableId="droppable-cards">
+                    {(provided) => (
+                        <div
+                            className="content"
+                            {...provided.droppableProps}
+                            ref={provided.innerRef}
+                        >
+                            {cards.map((card, index) => (
+                                <Draggable key={card.id} draggableId={card.id} index={index}>
+                                    {(provided) => (
+                                        <div
+                                            ref={provided.innerRef}
+                                            {...provided.draggableProps}
+                                            {...provided.dragHandleProps}
+                                        >
+                                            {card.content}
+                                        </div>
+                                    )}
+                                </Draggable>
+                            ))}
+                            {provided.placeholder}
+                        </div>
+                    )}
+                </Droppable>
+            </DragDropContext>
+
         </div >
     );
 };
