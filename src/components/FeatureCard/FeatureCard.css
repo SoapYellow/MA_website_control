@@ -1,29 +1,68 @@
-.feature-card-list.vertical {
-    display: flex;
-    flex-direction: column;
-    width: 100%; /* Full width for vertical layout */
-    height: 100%; /* Full height */
+/* FeatureCard.css */
+@import '../../constants/ColorCodes.css';
+
+.feature-card {
+    width: 100%;
+    padding: 0px;
+    background-color: var(--background);
+    color: var(--textcolor);
+    border-top: 2px solid var(--background);
+    border-right: 3px solid var(--gray_1);
+    border-bottom: 3px solid var(--gray_1);
+    border-left: 2px solid var(--background);
+    border-radius: 5px;
+    transition: border-top 0.3s, border-right 0.3s, border-bottom 0.3s, border-left 0.3s, /*transform 0.3s*/;
 }
 
-.feature-card-list.horizontal {
-    display: flex;
-    flex-direction: row;
-    width: 100%; /* Full width */
-    height: 100%; /* Full height */
-    overflow-x: auto; /* Enable horizontal scrolling if needed */
+    .feature-card:hover {
+        transform: scale(1.04);        
+        border-top: 2px solid var(--select);
+        border-right: 3px solid var(--select);
+        border-bottom: 3px solid var(--select);
+        border-left: 2px solid var(--select);
+    }
+
+    .feature-card.vertical {
+        width: 100%;
+        padding: 2px;
+        background-color: var(--background);
+        color: var(--textcolor);
+    }
+
+    .feature-card.horizontal {
+        height: 100%;
+        padding: 2px;
+        background-color: var(--background);
+        color: var(--textcolor);
+    }
+
+.collapse-button {
+    padding: 2px;
+    background: var(--textcolor);
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
 }
 
-.draggable-card {
-    flex: 1; /* Allow cards to take up available space */
-    display: flex;
+    .collapse-button .bp5-icon svg {
+        color: var(--textcolor);
+    }
+
+    .collapse-button:hover .bp5-icon svg {
+        fill: var(--select);
+    }
+
+.card-header {
+    height: 32px;
+    font: bold 16px;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
+    padding: 2px 5px 2px 5px;
+    background-color: var(--highlight_1);
+    color: var(--textcolor);
 }
 
-.feature-card.vertical {
-    width: 100%; /* Ensure vertical cards take full width */
-}
-
-.feature-card.horizontal {
-    height: 100%; /* Ensure horizontal cards take full height */
+.card-content {
+    margin: 2px;
+    background-color: var(--background);
 }

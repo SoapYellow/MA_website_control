@@ -1,42 +1,103 @@
-import React, { useState } from 'react';
-import { Navbar, NavbarGroup, NavbarHeading, NavbarDivider, Button } from "@blueprintjs/core";
-import { Icon } from "@blueprintjs/icons";
-import DarkModeToggle from "../components/DarkModeToggle"
-import TeachRIcon from '../logos/Teach-R_Icon.png'; /* icon only*/
-/*import './MenuBar.css'*/
+import React, { useState, useCallback } from 'react';
+import { Navbar, NavbarGroup, NavbarHeading, Button, Menu, MenuItem } from "@blueprintjs/core";
+import DarkModeToggle from "../components/DarkModeToggle";
+import TeachRIcon from '../logos/Teach-R_Icon.png'; /* icon only */
+import './MenuBar.css';
 
-
-/*
-    This component is the top bar in the web app, from 
-    which other views can be selected and settings made.
-*/
+/**
+ * `MenuBar` is a top navigation bar component for the teach-r web app.
+ * It offers users the option of accessing settings.
+ * The `MenuBar` includes:
+ * - An icon and title on the left side.
+ * - A Dark Mode toggle switch.
+ * - A settings button that opens a dropdown menu with additional options.
+ *
+ * The `MenuBar` is styled using the BlueprintJS library and custom CSS to ensure it fits seamlessly into the application's design.
+ * 
+ * @component
+ * @example
+ * return (
+ *   <MenuBar />
+ * );
+ * @returns {JSX.Element} The rendered `MenuBar` component.
+ */
 const MenuBar = () => {
-    const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isLinksOpen, setIsLinksOpen] = useState(false);
 
-    const toggleSettings = () => {
-        setIsSettingsOpen(!isSettingsOpen);
+    const toggleMenu = () => {
+        setIsMenuOpen(!isMenuOpen);
+    };
+
+    const toggleLinks = () => {
+        setIsLinksOpen(!isLinksOpen);
     };
 
     return (
-        <Navbar>
+        <Navbar className="menu-bar">
             <NavbarGroup align="left">
-                <img src={TeachRIcon} alt="Icon" style={{ width: "30px" }} />
+                <img src={TeachRIcon} alt="Icon" className="menu-bar-icon" />
                 <NavbarHeading>Teach-R</NavbarHeading>
             </NavbarGroup>
             <NavbarGroup align="right">
+                {/* DARKMODE */}
                 <DarkModeToggle />
-                <Button icon="cog" onClick={toggleSettings} minimal={true} />
-                {isSettingsOpen && (
-                    <div className="menu">
-                        <ul>
-                            <li>Option 1</li>
-                            <li>Option 2</li>
-                            <li>Option 3</li>
-                            <li>Option 4</li>
-                            <li>Option 5</li>
-                        </ul>
-                    </div>
-                )}
+                {/* LINKS */}
+                <div className="menu-container">
+                    <Button
+                        icon="document-share"
+                        minimal={true}
+                        className="settings-button"
+                        onClick={toggleLinks}
+                    />
+                    {isLinksOpen && (
+                        <Menu className="settings-menu">
+                            <MenuItem
+                                text="Documentation 1"
+                                icon="share"
+                                onClick={() => window.open('https://example.com/doc1', '_blank')}
+                            />
+                            <MenuItem
+                                text="Documentation 2"
+                                icon="share"
+                                onClick={() => window.open('https://example.com/doc2', '_blank')}
+                            />
+                            <MenuItem
+                                text="Documentation 3"
+                                icon="share"
+                                onClick={() => window.open('https://example.com/doc3', '_blank')}
+                            />
+                            <MenuItem
+                                text="Documentation 4"
+                                icon="share"
+                                onClick={() => window.open('https://example.com/doc4', '_blank')}
+                            />
+                            <MenuItem
+                                text="Documentation 5"
+                                icon="share"
+                                onClick={() => window.open('https://example.com/doc5', '_blank')}
+                            />
+                        </Menu>
+                    )}
+                </div>
+                {/* SETTINGS */}
+                <div className="menu-container">
+                    <Button
+                        icon="cog"
+                        minimal={true}
+                        className="settings-button"
+                        onClick={toggleMenu}
+                    />
+                    {isMenuOpen && (
+                        <Menu className="settings-menu">
+                            <MenuItem text="Option 1" />
+                            <MenuItem text="Option 2" />
+                            <MenuItem text="Option 3" />
+                            <MenuItem text="Option 4" />
+                            <MenuItem text="Option 5" />
+                        </Menu>
+                    )}
+                </div>
             </NavbarGroup>
         </Navbar>
     );

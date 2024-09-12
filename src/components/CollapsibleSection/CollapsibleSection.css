@@ -28,6 +28,7 @@
     /* CONTENT */
     .collapsible-section .content {
         background-color: var(--background);
+        padding: 2px;
         color: var(--textcolor);
     }
 

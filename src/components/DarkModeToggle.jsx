@@ -1,18 +1,20 @@
 import React, { useState, useEffect } from 'react';
+import { Button } from '@blueprintjs/core';
 import './DarkModeToggle.css'
 
-/* 
-    This component is a button that can be used to switch DarkMode on and off. 
-    To ensure that this also makes a visual difference, instructions for the 
-    DarkMode should be stored in style files:
-    [data-theme="dark"] 
-    .myComponent {
-       ... instructions here
-    }
-    In this project, there is a central css file for the colors that are used 
-    by all components (@see ColorCodes.css), so that the DarkMode can be 
-    conveniently adjusted in this file.
-*/
+/**
+ * `DarkModeToggle` is a button component that allows users to switch between dark and light modes.
+ * It toggles the dark mode setting and updates the UI accordingly. The dark mode preference is
+ * saved to the browser's local storage to persist across sessions.
+ * In order to use the dark mode, you need to use ColorCodes.css for bachground, text and higlight colors.
+ *
+ * @component
+ * @example
+ * return (
+ *   <DarkModeToggle />
+ * );
+ * @returns {JSX.Element} The rendered `DarkModeToggle` component.
+ */
 const DarkModeToggle = () => {
     const [darkMode, setDarkMode] = useState(() => {
         return localStorage.getItem('darkMode') === 'true';
@@ -28,11 +30,13 @@ const DarkModeToggle = () => {
     }, [darkMode]);
 
     return (
-        <div className='dark-mode-button'>
-            <button onClick={() => setDarkMode(prevMode => !prevMode)}>
-                {darkMode ? '\u25EF' : '\u25D0'}
-            </button>
-        </div> 
+        <div className="dark-mode-button">
+            <Button
+                icon={darkMode ? 'moon' : 'flash'}
+                minimal={true}
+                onClick={() => setDarkMode(prevMode => !prevMode)}
+            />
+        </div>
     );
 };
 

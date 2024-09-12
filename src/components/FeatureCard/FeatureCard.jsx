@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { Card } from "@blueprintjs/core";
+import { Button } from '@blueprintjs/core';
 import './FeatureCard.css';
 
 /**
  * The `FeatureCard` component represents an individual feature card with optional collapsible functionality.
- * It is a child element of `XXX` for drag-and-drop functionality.
+ * It is a child element of `CollapsibleSection` for drag-and-drop functionality.
  * 
  * @param {object} props - The properties object.
  * @param {string} props.title - The title of the feature card.
@@ -19,28 +19,30 @@ import './FeatureCard.css';
  *     <p>This is the content of the card.</p>
  * </FeatureCard>
  */
-const FeatureCard = ({ title, collapsible, orientation = 'vertical', children }) => {
-    const [isCollapsed, setIsCollapsed] = useState(false);
+const FeatureCard = ({ title, collapsible, children, orientation }) => {
+    const [isCollapsed, setIsCollapsed] = useState(true);
 
     const toggleCollapse = () => {
-        if (collapsible) {
-            setIsCollapsed(!isCollapsed);
-        }
+        setIsCollapsed(prevState => !prevState);
     };
 
     return (
-        <Card className={`feature-card ${orientation}`} interactive onClick={toggleCollapse}>
+        <div className={`feature-card ${orientation}`}>
             <div className="card-header">
-                <h4>{title}</h4>
+                {title}
                 {collapsible && (
-                    <button className="collapse-button" onClick={toggleCollapse}>
-                        {isCollapsed ? 'Expand' : 'Collapse'}
-                    </button>
+                    <Button
+                        className="collapse-button"
+                        minimal
+                        icon={isCollapsed ? 'chevron-down' : 'chevron-up'}
+                        onClick={toggleCollapse}
+                    />
                 )}
             </div>
             {!isCollapsed && <div className="card-content">{children}</div>}
-        </Card>
+        </div>
     );
 };
 
 export default FeatureCard;
+
