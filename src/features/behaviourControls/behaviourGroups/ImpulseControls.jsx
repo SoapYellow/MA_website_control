@@ -77,36 +77,48 @@ const ImpulseControls = () => {
                 </select>
             </div>
 
-            <div className="col-md-3">
-                {/* Impulses column */}
+            {/*<div className="col-md-3">*/}
+            {/*    */}{/* Impulses column */}
+            {/*    <h4>Impulses</h4>*/}
+            {/*    <div className="d-flex">*/}
+            {/*        <div className="btn-group-vertical my-2 flex-grow-1">*/}
+            {/*            <div className="btn-group">*/}
+            {/*                */}{/* ImpulseButton for impulses */}
+            {/*                {impulses.map((i) => (*/}
+            {/*                    <ImpulseButton*/}
+            {/*                        key={i}*/}
+            {/*                        impulse={i}*/}
+            {/*                        type="impulse"*/}
+            {/*                        setSelectedImpulse={setSelectedImpulse}*/}
+            {/*                    />*/}
+            {/*                ))}*/}
+            {/*            </div>*/}
+            {/*            <div className="btn-group">*/}
+            {/*                */}{/* BehaviourButton for evoke */}
+            {/*                {evoke.map((j) => (*/}
+            {/*                    <BehaviourButton*/}
+            {/*                        key={j}*/}
+            {/*                        behaviour={j}*/}
+            {/*                        type="impulse"*/}
+            {/*                        selectedImpulse={selectedImpulse}*/}
+            {/*                    />*/}
+            {/*                ))}*/}
+            {/*            </div>*/}
+            {/*        </div>*/}
+            {/*    </div>*/}
+            {/*</div>*/}
+            <div className="col">
                 <h4>Impulses</h4>
-                <div className="d-flex">
-                    <div className="btn-group-vertical my-2 flex-grow-1">
-                        <div className="btn-group">
-                            {/* ImpulseButton for impulses */}
-                            {impulses.map((i) => (
-                                <ImpulseButton
-                                    key={i}
-                                    impulse={i}
-                                    type="impulse"
-                                    setSelectedImpulse={setSelectedImpulse}
-                                />
-                            ))}
-                        </div>
-                        <div className="btn-group">
-                            {/* BehaviourButton for evoke */}
-                            {evoke.map((j) => (
-                                <BehaviourButton
-                                    key={j}
-                                    behaviour={j}
-                                    type="impulse"
-                                    selectedImpulse={selectedImpulse}
-                                />
-                            ))}
-                        </div>
+                <div className={"btn-group-vertical my-2"}>
+                    <div className="btn-group">
+                        {impulses.map(i => <BehaviourButton behaviour={i} type="impulse" />)}
+                    </div>
+                    <div className="btn-group">
+                        {evoke.map(i => <BehaviourButton behaviour={i} type="impulse" />)}
                     </div>
                 </div>
             </div>
+
             
             <div className="col-md-7"> {/* Description column */}
                 <h4>Impulse Descriptions</h4>
