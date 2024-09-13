@@ -2,8 +2,6 @@
 @import '../../constants/ColorCodes.css';
 
 .collapsible-section {
-    display: flex;
-    flex-direction: column;
     position: relative;
     transition: height 0.3s, width 0.3s;
     margin: 0;
@@ -26,12 +24,6 @@
     }
 
     /* CONTENT */
-    .collapsible-section .content {
-        background-color: var(--background);
-        padding: 2px;
-        color: var(--textcolor);
-    }
-
     .collapsible-section.collapsed .content {
         display: none;
     }
@@ -46,7 +38,6 @@
     .collapsible-section.top .content,
     .collapsible-section.bottom .content {
         display: flex;
-        flex-direction: row;
         height: 100%;
         width: auto;
     }
@@ -120,10 +111,21 @@ collapsible-section.right .content {
     height: 12px;
     width: 12px;
     padding: 0;
+    margin: 0;
     background: var(--highlight_3);
     z-index: 100;
     position: absolute;
 }
+
+    .toggle-button .bp5-icon svg {
+        color: var(--textcolor);
+        padding: 0;
+        margin: 0;
+    }
+
+    .toggle-button:hover .bp5-icon svg {
+        fill: var(--select);
+    }
 
 .collapsible-section.top .toggle-button {
     bottom: -14px;

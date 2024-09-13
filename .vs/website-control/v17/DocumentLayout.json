@@ -1,34 +1,62 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\",
+  "WorkspaceRootPath": "D:\\Git-Projekte\\website-control\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\CollapsibleSection\\CollapsibleSection.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\CollapsibleSection\\CollapsibleSection.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\pages\\MainPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\MainPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\CollapsibleSection\\CollapsibleSection.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\CollapsibleSection\\CollapsibleSection.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\pages\\MockUp.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\pages\\MockUp.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\MockUp.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\CollapsibleContainer.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\CollapsibleContainer.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\pages\\index.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\index.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\FeatureCard\\FeatureCardList.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\FeatureCard\\FeatureCardList.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\FeatureCard\\FeatureCardList.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\FeatureCard\\FeatureCardList.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\index.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\index.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\FeatureCard\\FeatureCard.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\FeatureCard\\FeatureCard.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\components\\DarkModeToggle.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\DarkModeToggle.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\components\\CollapsibleSection\\CollapsibleSection.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\CollapsibleSection\\CollapsibleSection.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\components\\CollapsibleSection\\CollapsibleSection.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\CollapsibleSection\\CollapsibleSection.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\components\\Stepper\\StepperStyle.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\Stepper\\StepperStyle.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\components\\Stepper\\Stepper.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\Stepper\\Stepper.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\pages\\ConfigureSessionPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\ConfigureSessionPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\pages\\DashboardPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\DashboardPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\pages\\TeachRPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\TeachRPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\components\\Stepper\\PageStepper.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\Stepper\\PageStepper.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,21 +66,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 11,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "CollapsibleSection.css",
-              "DocumentMoniker": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\CollapsibleSection\\CollapsibleSection.css",
-              "RelativeDocumentMoniker": "src\\components\\CollapsibleSection\\CollapsibleSection.css",
-              "ToolTip": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\CollapsibleSection\\CollapsibleSection.css",
-              "RelativeToolTip": "src\\components\\CollapsibleSection\\CollapsibleSection.css",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAYwDgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2024-09-09T11:49:42.734Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
@@ -60,78 +75,183 @@
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "CollapsibleSection.jsx",
-              "DocumentMoniker": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\CollapsibleSection\\CollapsibleSection.jsx",
-              "RelativeDocumentMoniker": "src\\components\\CollapsibleSection\\CollapsibleSection.jsx",
-              "ToolTip": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\CollapsibleSection\\CollapsibleSection.jsx",
-              "RelativeToolTip": "src\\components\\CollapsibleSection\\CollapsibleSection.jsx",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAowB8AAAAJAAAAAAAAAA==",
+              "Title": "MockUp.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\pages\\MockUp.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\MockUp.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\pages\\MockUp.jsx",
+              "RelativeToolTip": "src\\pages\\MockUp.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-09-06T11:48:02.96Z",
+              "WhenOpened": "2024-09-13T15:00:59.774Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "MockUp.jsx",
-              "DocumentMoniker": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\pages\\MockUp.jsx",
-              "RelativeDocumentMoniker": "src\\pages\\MockUp.jsx",
-              "ToolTip": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\pages\\MockUp.jsx",
-              "RelativeToolTip": "src\\pages\\MockUp.jsx",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAACcAAAAlAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-09-06T10:26:18.539Z",
+              "Title": "index.js",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\pages\\index.js",
+              "RelativeDocumentMoniker": "src\\pages\\index.js",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\pages\\index.js",
+              "RelativeToolTip": "src\\pages\\index.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2024-09-13T15:00:32.612Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "FeatureCardList.css",
-              "DocumentMoniker": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\FeatureCard\\FeatureCardList.css",
-              "RelativeDocumentMoniker": "src\\components\\FeatureCard\\FeatureCardList.css",
-              "ToolTip": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\FeatureCard\\FeatureCardList.css",
-              "RelativeToolTip": "src\\components\\FeatureCard\\FeatureCardList.css",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2024-09-09T11:47:47.398Z",
+              "DocumentIndex": 3,
+              "Title": "app.js",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\app.js",
+              "RelativeDocumentMoniker": "src\\app.js",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\app.js",
+              "RelativeToolTip": "src\\app.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2024-09-13T15:00:09.271Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "FeatureCardList.jsx",
-              "DocumentMoniker": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\FeatureCard\\FeatureCardList.jsx",
-              "RelativeDocumentMoniker": "src\\components\\FeatureCard\\FeatureCardList.jsx",
-              "ToolTip": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\FeatureCard\\FeatureCardList.jsx",
-              "RelativeToolTip": "src\\components\\FeatureCard\\FeatureCardList.jsx",
-              "ViewState": "AgIAABgAAAAAAAAAAAAowCcAAAAoAAAAAAAAAA==",
+              "Title": "index.js",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\index.js",
+              "RelativeDocumentMoniker": "src\\index.js",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\index.js",
+              "RelativeToolTip": "src\\index.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2024-09-13T14:59:59.493Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DarkModeToggle.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\components\\DarkModeToggle.jsx",
+              "RelativeDocumentMoniker": "src\\components\\DarkModeToggle.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\components\\DarkModeToggle.jsx",
+              "RelativeToolTip": "src\\components\\DarkModeToggle.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAA7AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-09-09T09:15:58.933Z",
+              "WhenOpened": "2024-09-13T14:58:44.795Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CollapsibleSection.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\components\\CollapsibleSection\\CollapsibleSection.jsx",
+              "RelativeDocumentMoniker": "src\\components\\CollapsibleSection\\CollapsibleSection.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\components\\CollapsibleSection\\CollapsibleSection.jsx",
+              "RelativeToolTip": "src\\components\\CollapsibleSection\\CollapsibleSection.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-09-13T14:55:37.847Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "FeatureCard.css",
-              "DocumentMoniker": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\FeatureCard\\FeatureCard.css",
-              "RelativeDocumentMoniker": "src\\components\\FeatureCard\\FeatureCard.css",
-              "ToolTip": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\FeatureCard\\FeatureCard.css",
-              "RelativeToolTip": "src\\components\\FeatureCard\\FeatureCard.css",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Title": "CollapsibleSection.css",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\components\\CollapsibleSection\\CollapsibleSection.css",
+              "RelativeDocumentMoniker": "src\\components\\CollapsibleSection\\CollapsibleSection.css",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\components\\CollapsibleSection\\CollapsibleSection.css",
+              "RelativeToolTip": "src\\components\\CollapsibleSection\\CollapsibleSection.css",
+              "ViewState": "AgIAAIcAAAAAAAAAAAAAAAMAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2024-09-09T11:47:45.906Z"
+              "WhenOpened": "2024-09-13T14:55:37.128Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "CollapsibleContainer.jsx",
-              "DocumentMoniker": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\CollapsibleContainer.jsx",
-              "RelativeDocumentMoniker": "src\\components\\CollapsibleContainer.jsx",
-              "ToolTip": "C:\\Users\\vr\\Documents\\GitProjekte\\website-control\\src\\components\\CollapsibleContainer.jsx",
-              "RelativeToolTip": "src\\components\\CollapsibleContainer.jsx",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "DocumentIndex": 11,
+              "Title": "DashboardPage.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\pages\\DashboardPage.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\DashboardPage.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\pages\\DashboardPage.jsx",
+              "RelativeToolTip": "src\\pages\\DashboardPage.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-09-09T10:51:25.636Z",
+              "WhenOpened": "2024-09-13T13:56:23.097Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "TeachRPage.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\pages\\TeachRPage.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\TeachRPage.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\pages\\TeachRPage.jsx",
+              "RelativeToolTip": "src\\pages\\TeachRPage.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-09-13T13:56:20.673Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ConfigureSessionPage.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\pages\\ConfigureSessionPage.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\ConfigureSessionPage.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\pages\\ConfigureSessionPage.jsx",
+              "RelativeToolTip": "src\\pages\\ConfigureSessionPage.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-09-13T13:56:18.392Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainPage.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\pages\\MainPage.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\MainPage.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\pages\\MainPage.jsx",
+              "RelativeToolTip": "src\\pages\\MainPage.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-09-13T13:01:38.47Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "PageStepper.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\components\\Stepper\\PageStepper.jsx",
+              "RelativeDocumentMoniker": "src\\components\\Stepper\\PageStepper.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\components\\Stepper\\PageStepper.jsx",
+              "RelativeToolTip": "src\\components\\Stepper\\PageStepper.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-09-13T13:52:46.795Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Stepper.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\components\\Stepper\\Stepper.jsx",
+              "RelativeDocumentMoniker": "src\\components\\Stepper\\Stepper.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\components\\Stepper\\Stepper.jsx",
+              "RelativeToolTip": "src\\components\\Stepper\\Stepper.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-09-13T13:46:08.651Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "StepperStyle.css",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\components\\Stepper\\StepperStyle.css",
+              "RelativeDocumentMoniker": "src\\components\\Stepper\\StepperStyle.css",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\components\\Stepper\\StepperStyle.css",
+              "RelativeToolTip": "src\\components\\Stepper\\StepperStyle.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2024-09-13T13:19:00.237Z",
               "EditorCaption": ""
             }
           ]

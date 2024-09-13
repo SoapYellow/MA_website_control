@@ -40,10 +40,8 @@ const CollapsibleSection = ({ collapsible = false, position, title, size = 140, 
 
     // Load initial card order from localStorage if it exists, otherwise use default order
     const loadCardsFromLocalStorage = () => {
-        // Laden der gespeicherten Karten-IDs aus dem lokalen Speicher
         const savedCardIds = localStorage.getItem(`${title}-cards`);
 
-        // Alle Kinder (FeatureCards) in ein Array umwandeln
         const initialCardsArray = React.Children.toArray(children).map((child, index) => ({
             id: `card-${index}`,
             content: child,
@@ -52,18 +50,15 @@ const CollapsibleSection = ({ collapsible = false, position, title, size = 140, 
         if (savedCardIds) {
             const savedCardIdsArray = JSON.parse(savedCardIds);
 
-            // Erstellen einer Map zur schnelleren Überprüfung von IDs
             const savedCardIdsSet = new Set(savedCardIdsArray);
 
-            // Karten mit fehlendem Inhalt entfernen und neue Karten am Ende hinzufügen
             const updatedCards = initialCardsArray
-                .filter(card => savedCardIdsSet.has(card.id)) // Nur Karten mit vorhandenen IDs behalten
+                .filter(card => savedCardIdsSet.has(card.id))
                 .map(card => ({
                     id: card.id,
                     content: card.content,
                 }));
 
-            // Füge neue Karten hinzu, die nicht in savedCardIds enthalten sind
             const newCards = initialCardsArray
                 .filter(card => !savedCardIdsSet.has(card.id))
                 .map(card => ({
@@ -71,10 +66,8 @@ const CollapsibleSection = ({ collapsible = false, position, title, size = 140, 
                     content: card.content,
                 }));
 
-            // Kombiniere die Karten in der Reihenfolge: gespeicherte Karten + neue Karten
             return [...updatedCards, ...newCards];
         } else {
-            // Falls keine gespeicherten IDs vorhanden sind, die Initialkarten zurückgeben
             return initialCardsArray;
         }
     };
@@ -127,13 +120,17 @@ const CollapsibleSection = ({ collapsible = false, position, title, size = 140, 
     const sectionStyle = {
         ...(position === 'top' || position === 'bottom'
             ? {
-                height: collapsed ? `auto` : '${size}px',
+                height: collapsed ? 'auto' : `${size}px`,
                 width: '100%',
+            //    flexShrink: 0,
             }
             : {
-                width: collapsed ? `$auto` : '${size}px',
+                width: collapsed ? 'auto' : `${size}px`,
                 height: '100%',
+/*                flexShrink: 0,*/
             }),
+        display: 'flex',
+        flexDirection: (position === 'top' || position === 'bottom') ? 'column' : 'column',
     };
 
     // Determine drag & drop direction based on section position
@@ -151,8 +148,7 @@ const CollapsibleSection = ({ collapsible = false, position, title, size = 140, 
                         icon={getIcon()}
                         onClick={toggleCollapse}
                         className="toggle-button"
-                        padding={0}
-                        margin={0}
+                        minimal={false}
                     />
                 )}
             </div>

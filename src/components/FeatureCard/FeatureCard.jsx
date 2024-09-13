@@ -9,7 +9,6 @@ import './FeatureCard.css';
  * @param {object} props - The properties object.
  * @param {string} props.title - The title of the feature card.
  * @param {boolean} props.collapsible - Determines if the card can be collapsed or expanded.
- * @param {string} [props.orientation='vertical'] - Defines the orientation of the card. Can be 'vertical' or 'horizontal'.
  * @param {React.ReactNode} props.children - The content to be displayed inside the card when not collapsed.
  * 
  * @returns {JSX.Element} The rendered `FeatureCard` component.
@@ -19,7 +18,7 @@ import './FeatureCard.css';
  *     <p>This is the content of the card.</p>
  * </FeatureCard>
  */
-const FeatureCard = ({ title, collapsible, children, orientation }) => {
+const FeatureCard = ({ title, collapsible, children }) => {
     const [isCollapsed, setIsCollapsed] = useState(true);
 
     const toggleCollapse = () => {
@@ -27,9 +26,9 @@ const FeatureCard = ({ title, collapsible, children, orientation }) => {
     };
 
     return (
-        <div className={`feature-card ${orientation}`}>
-            <div className="card-header">
-                {title}
+        <div className="feature-card" style={{ flex: 1, width: '100%', height: '100%' }}>
+            <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span>{title}</span>
                 {collapsible && (
                     <Button
                         className="collapse-button"
@@ -39,7 +38,11 @@ const FeatureCard = ({ title, collapsible, children, orientation }) => {
                     />
                 )}
             </div>
-            {!isCollapsed && <div className="card-content">{children}</div>}
+            {!isCollapsed && (
+                <div className="card-content" style={{ flex: 1 }}>
+                    {children}
+                </div>
+            )}
         </div>
     );
 };

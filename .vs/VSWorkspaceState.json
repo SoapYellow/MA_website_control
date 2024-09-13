@@ -3,14 +3,14 @@
     "",
     "\\src",
     "\\src\\components",
-    "\\src\\components\\CollapsibleSection",
-    "\\src\\components\\FeatureCard",
-    "\\src\\constants",
+    "\\src\\components\\PageTabs",
+    "\\src\\components\\Stepper",
     "\\src\\features",
     "\\src\\features\\ConfigurationContent",
+    "\\src\\features\\schoolGong",
     "\\src\\features\\websocket",
     "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\components\\FeatureCard\\FeatureCardList.jsx",
+  "SelectedNode": "\\src\\components\\Stepper\\StepperStyle.css",
   "PreviewInSolutionExplorer": false
 }

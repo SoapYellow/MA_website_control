@@ -2,10 +2,13 @@
 @import '../../constants/ColorCodes.css';
 
 .feature-card {
+    /*flex-grow: 1;*/
+    display: flex;
     width: 100%;
-    padding: 0px;
+    flex-direction: column;
     background-color: var(--background);
     color: var(--textcolor);
+    padding: 2px;
     border-top: 2px solid var(--background);
     border-right: 3px solid var(--gray_1);
     border-bottom: 3px solid var(--gray_1);
@@ -20,20 +23,6 @@
         border-right: 3px solid var(--select);
         border-bottom: 3px solid var(--select);
         border-left: 2px solid var(--select);
-    }
-
-    .feature-card.vertical {
-        width: 100%;
-        padding: 2px;
-        background-color: var(--background);
-        color: var(--textcolor);
-    }
-
-    .feature-card.horizontal {
-        height: 100%;
-        padding: 2px;
-        background-color: var(--background);
-        color: var(--textcolor);
     }
 
 .collapse-button {
@@ -54,15 +43,19 @@
 
 .card-header {
     height: 32px;
+    display: flex;
     font: bold 16px;
     justify-content: space-between;
     align-items: center;
     padding: 2px 5px 2px 5px;
-    background-color: var(--highlight_1);
+    /*background-color: var(--highlight_1);*/
+    background: linear-gradient(.25turn, var(--highlight_1) 15%, var(--background) 100%);
     color: var(--textcolor);
 }
 
 .card-content {
     margin: 2px;
-    background-color: var(--background);
+    overflow: visible;
+    flex-grow: 1;
+    /*background-color: var(--background);*/
 }

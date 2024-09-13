@@ -11,8 +11,6 @@ import heatmapReducer from '../features/heatmap/heatmapSlice'
 import classSelectionReducer from '../features/classSelection/classSlice'
 import presentationReducer from '../features/presentation/presentationSlice'
 import recordSlice from '../features/replay/recordSlice'
-import tabReducer from '../components/PageTabs/tabSlice';
-import configureTabReducer from '../components/ConfigureTabs/configureTabSlice';
 
 export default configureStore({
     reducer: {
@@ -27,8 +25,6 @@ export default configureStore({
         weather: weatherReducer,
         heatmap: heatmapReducer,
         classSelection: classSelectionReducer,
-        presentation: presentationReducer,
-        pageTabs: tabReducer,
-        configureTabs: configureTabReducer
+        presentation: presentationReducer
   },
 });

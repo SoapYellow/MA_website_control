@@ -26,7 +26,7 @@ const DarkModeToggle = () => {
         } else {
             document.documentElement.removeAttribute('data-theme');
         }
-        localStorage.setItem('darkMode', darkMode);
+        localStorage.setItem('darkMode', darkMode); // save
     }, [darkMode]);
 
     return (
