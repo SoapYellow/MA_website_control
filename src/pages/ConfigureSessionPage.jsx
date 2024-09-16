@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import Stepper from '../components/Stepper/Stepper';
+/* sub pages: */
 import ConfigureOptions from '../features/ConfigurationContent/ConfigureOptions';
 import ConfigureScenario from '../features/ConfigurationContent/ConfigureScenario';
 import ConfigurePresentation from '../features/ConfigurationContent/ConfigurePresentation';
 import ConfigureRoomModules from '../features/ConfigurationContent/ConfigureRoomModules';
 import ConfigureDocumentation from '../features/ConfigurationContent/ConfigureDocumentation';
+import '../constants/ColorCodes.css';
 
+// available sub-pages as steps of the configuration process
 const steps = [
     'Options',
     'Scenario',
@@ -14,6 +17,12 @@ const steps = [
     'Documentation'
 ];
 
+/**
+ * Configuration page for a session with a vertical stepper that guides through the steps.
+ * 
+ * @param {function} onNext - Function that is called up when the configuration is completed.
+ * @returns {JSX.Element} The rendered `ConfigureSessionPage` component.
+ */
 const ConfigureSessionPage = ({ onNext }) => {
     const [currentStep, setCurrentStep] = useState(0);
 
@@ -27,6 +36,11 @@ const ConfigureSessionPage = ({ onNext }) => {
 
     const ActiveComponent = tabComponents[currentStep];
 
+    /**
+     * Changes the current step in the stepper.
+     * 
+     * @param {number} stepIndex - The index of the new step.
+     */
     const handleStepChange = (stepIndex) => {
         setCurrentStep(stepIndex);
     };
@@ -34,6 +48,7 @@ const ConfigureSessionPage = ({ onNext }) => {
     return (
         <div style={{ height: '100vh', display: 'flex', margin: '0', padding: '0' }}>
             <div style={{ width: '200px', height: '100%', display: 'flex', flexDirection: 'column' }}>
+                <p style={{ color: 'var(--gray_2)', backgroundColor: 'var(--background)' }}>The options below must be set before connecting to Unity. You can switch between the 5 points at any time by clicking on the number.</p>
                 <Stepper
                     steps={steps}
                     currentStep={currentStep}

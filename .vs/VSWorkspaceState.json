@@ -1,16 +1,7 @@
 {
   "ExpandedNodes": [
     "",
-    "\\src",
-    "\\src\\components",
-    "\\src\\components\\PageTabs",
-    "\\src\\components\\Stepper",
-    "\\src\\features",
-    "\\src\\features\\ConfigurationContent",
-    "\\src\\features\\schoolGong",
-    "\\src\\features\\websocket",
-    "\\src\\pages"
+    "\\src"
   ],
-  "SelectedNode": "\\src\\components\\Stepper\\StepperStyle.css",
   "PreviewInSolutionExplorer": false
 }

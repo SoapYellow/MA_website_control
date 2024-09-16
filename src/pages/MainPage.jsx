@@ -7,6 +7,15 @@ import DashboardPage from '../pages/DashboardPage';
 
 const steps = ['Configure Session', 'Teach-R', 'Dashboard'];
 
+
+/**
+ * Main page of the application with a horizontal stepper that navigates through the different stages of a session.
+ * 1. configuration
+ * 2. actual session 
+ * 3. evaluation of the session
+ * 
+ * @returns {JSX.Element} The rendered `MainPage` component.
+ */
 const MainPage = () => {
     const [currentStep, setCurrentStep] = useState(0);
 
@@ -33,14 +42,10 @@ const MainPage = () => {
     };
 
     return (
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', margin: '0', padding: '0', backgroundColor: 'red' }}>
-            <div>
-                <MenuBar />
-            </div>
-            <div>
-                <Stepper steps={steps} currentStep={currentStep} />
-                <div>{renderPage()}</div>
-            </div>
+        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: 'red' }}>
+            <MenuBar />
+            <Stepper steps={steps} currentStep={currentStep} orientation="horizontal" />
+            <div>{renderPage()}</div>
         </div>
     );
 };
