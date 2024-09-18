@@ -15,12 +15,14 @@
     .collapsible-section.top,
     .collapsible-section.bottom {
         width: 100%;
+        min-height: 30px; /*important when collapsed*/
         flex-grow: 0; /*Prevent shrinking */
     }
 
     .collapsible-section.left,
     .collapsible-section.right {
         height: 100%;
+        min-width: 30px; /*important when collapsed*/
     }
 
     /* CONTENT */
@@ -54,8 +56,7 @@ collapsible-section.right .content {
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    background-color: #f5f5f5;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--gray_1);
     position: relative;
     height: 60px;
     transition: font-size 0.3s, transform 0.3s;
@@ -64,21 +65,59 @@ collapsible-section.right .content {
     color: var(--textcolor);
 }
 
-.collapsible-section.collapsed.left .collapsible-header,
-.collapsible-section.collapsed.right .collapsible-header {
-    transform: rotate(90deg);
+.collapsible-section.collapsed.top .collapsible-header,
+.collapsible-section.collapsed.bottom .collapsible-header {
+    height: 30px;
+    min-height: 30px;
 }
 
-.collapsible-section.left .collapsible-header,
+.collapsible-section.collapsed.right .collapsible-header {
+    transform: rotate(90deg);
+    transform-origin: top left;
+    height: 30px;
+    min-width: 30px;
+    position: absolute;
+    top: 0;
+    left: 30px;
+    padding: 0px;
+    white-space: nowrap;
+    overflow: visible;
+}
+
 .collapsible-section.collapsed.left .collapsible-header {
+    transform: rotate(90deg);
+    transform-origin: top left;
+    height: 30px;
+    position: absolute;
+    top: 0;
+    left: 30px;
+    padding: 0px;
+    white-space: nowrap;
+    overflow: visible;
+}
+
+.collapsible-section.left .collapsible-header {
     padding-left: 14px;
     padding-right: 23px;
 }
 
-.collapsible-section.right .collapsible-header,
-.collapsible-section.collapsed.right .collapsible-header {
+.collapsible-section.collapsed.left .collapsible-header {
+    padding-left: 68px;
+    padding-right: 0px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+
+.collapsible-section.right .collapsible-header {
     padding-right: 14px;
     padding-left: 23px;
+}
+
+.collapsible-section.collapsed.right .collapsible-header {
+    padding-right: 0px;
+    padding-left: 68px;
+    padding-top: 0px;
+    padding-bottom: 0px;
 }
 
 .collapsible-section.collapsed.top .collapsible-header,
@@ -156,11 +195,15 @@ collapsible-section.right .content {
 }
 
 .collapsible-section.left.collapsed .toggle-button {
-    transform: translateY(-150%) translateX(-100%) rotate(270deg);
+    left: 14px;
+    top: -14px;
+    transform: rotate(90deg);
     z-index: 100;
-}
+ }
 
 .collapsible-section.right.collapsed .toggle-button {
-    transform: translateY(50%) translateX(100%) rotate(270deg);
+    left: 14px;
+    top: 24px;
+    transform: rotate(270deg);
     z-index: 100;
 }

@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
+import '../constants/ColorCodes.css';
 import Stepper from "../components/Stepper/Stepper";
 import MenuBar from './MenuBar';
 import ConfigureSessionPage from '../pages/ConfigureSessionPage';
 import TeachRPage from '../pages/TeachRPage';
 import DashboardPage from '../pages/DashboardPage';
 
-const steps = ['Configure Session', 'Teach-R', 'Dashboard'];
+const steps = ['Configure Session', 'Teach-R', 'End Session'];
 
 
 /**
@@ -42,7 +43,7 @@ const MainPage = () => {
     };
 
     return (
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: 'red' }}>
+        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--highlight_2)' }}>
             <MenuBar />
             <Stepper steps={steps} currentStep={currentStep} orientation="horizontal" />
             <div>{renderPage()}</div>

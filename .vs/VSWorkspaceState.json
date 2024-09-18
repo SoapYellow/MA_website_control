@@ -1,7 +1,13 @@
 {
   "ExpandedNodes": [
     "",
-    "\\src"
+    "\\src",
+    "\\src\\components",
+    "\\src\\components\\CollapsibleSection",
+    "\\src\\components\\FeatureCard",
+    "\\src\\components\\Stepper",
+    "\\src\\constants",
+    "\\src\\pages"
   ],
   "PreviewInSolutionExplorer": false
 }

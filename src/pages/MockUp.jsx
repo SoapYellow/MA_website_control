@@ -32,9 +32,9 @@ const MockUp = () => {
             </div>
             {/* Top Section */}
             <div style={{ flexShrink: 0 }}>
-                <CollapsibleSection position="top" title="Top" size={140} collapsible={true}>
-                    <FeatureCard title='Top 1' collapsible={true} >Top content 1</FeatureCard>
-                    <FeatureCard title='Top 2' collapsible={true} >Top content 2</FeatureCard>
+                <CollapsibleSection position="top" title="Settings BEFORE the session" size={140} collapsible={true}>
+                    <FeatureCard title='Select Theme' collapsible={true} >Select Theme</FeatureCard>
+                    <FeatureCard title='Select Scenario' collapsible={true} >Select Scenario</FeatureCard>
                     <FeatureCard title='Top 3' collapsible={true} >Top content 3</FeatureCard>
                 </CollapsibleSection>
             </div>
@@ -42,9 +42,9 @@ const MockUp = () => {
             {/* Main Section */}
             <div style={{ flex: 1, display: 'flex', flexDirection: 'row' }}>
                 {/* Left Section */}
-                <CollapsibleSection position="left" title="Left" size={230} collapsible={true}>
-                    <FeatureCard title='Left 1' collapsible={true} >Left content 1</FeatureCard>
-                    <FeatureCard title='Left 2' collapsible={true} >Left content 2</FeatureCard>
+                <CollapsibleSection position="left" title="Settings DURING the session" size={230} collapsible={true}>
+                    <FeatureCard title='Weather' collapsible={true} >sunny/rain/wind</FeatureCard>
+                    <FeatureCard title='Volume' collapsible={true} >0/1/2/3/4</FeatureCard>
                     <FeatureCard title='Left 3' collapsible={true} >Left content 3</FeatureCard>
                     <FeatureCard title='Left 4' collapsible={true} >Left content 4</FeatureCard>
                     <FeatureCard title='Left 5' collapsible={true} >Left content 5</FeatureCard>
@@ -59,21 +59,21 @@ const MockUp = () => {
 
                     {/* Bottom Section */}
                     <div style={{ flexShrink: 0 }}>
-                        <CollapsibleSection position="bottom" title="Bottom" size={140} collapsible={true}>
-                            <FeatureCard title='Bottom 1' collapsible={true} >Bottom content 1</FeatureCard>
-                            <FeatureCard title='Bottom 2' collapsible={true} >Bottom content 2</FeatureCard>
+                        <CollapsibleSection position="bottom" title="Session control" size={140} collapsible={true}>
+                            <FeatureCard title='Behaviour' collapsible={true} >Select vStudent Behaviour</FeatureCard>
+                            <FeatureCard title='Impulse' collapsible={true} >How does the Immersanti perform?</FeatureCard>
                             <FeatureCard title='Bottom 3' collapsible={true} >Bottom content 3</FeatureCard>
                         </CollapsibleSection>
                     </div>
                 </div>
 
                 {/* Right Section */}
-                <CollapsibleSection position="right" title="Right" size={230} collapsible={true}>
-                    <FeatureCard title='Right 1' collapsible={true} >Right content 1</FeatureCard>
-                    <FeatureCard title='Right 2' collapsible={true} >Right content 2</FeatureCard>
-                    <FeatureCard title='Old Gong' collapsible={true}>
-                        <SchoolGong />
-                    </FeatureCard>
+                <CollapsibleSection position="right" title="Real-time information" size={230} collapsible={true}>
+                    <FeatureCard title='Behaviour' collapsible={true} >Right</FeatureCard>
+                    <FeatureCard title='Impulse' collapsible={true} >Right</FeatureCard>
+                    {/*<FeatureCard title='Old Gong' collapsible={true}>*/}
+                    {/*    <SchoolGong />*/}
+                    {/*</FeatureCard>*/}
                 </CollapsibleSection>
             </div>
         </div>
