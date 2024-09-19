@@ -1,5 +1,5 @@
 /* MenuBar.css */
-@import '../constants/ColorCodes.css';
+@import '../../constants/ColorCodes.css';
 
 .menu-bar.bp5-navbar {
     display: flex;
@@ -14,6 +14,7 @@
     z-index: 10;
     height: 40px;
     overflow: visible;
+    box-shadow: none;
 }
 
 .menu-bar-icon {

@@ -44,7 +44,6 @@ const SidebarMenu = () => {
         { to: "/classSelection", label: "Class Selection", disabled: false },
         { to: "/heatmap", label: "Heatmap", disabled: false },
         { to: "/presentation", label: "Presentation", disabled: !availableHandlers.syncSlide },
-        { to: "/mockup", label: "Mockup", disabled: false },
         { to: "/mainPage", label: "MainPage", disabled: false }
     ];
 
@@ -96,7 +95,6 @@ const Main = () => (
                         <Route path="/heatmap" element={<pages.Heatmap />} />
                         <Route path="/classSelection" element={<pages.ClassSelection />} />
                         <Route path="/presentation" element={<pages.Presentation />} />
-                        <Route path="/mockup" element={<pages.MockUp />} />
                         <Route path="/mainPage" element={<pages.MainPage />} />
                     </Routes>
                 </main>

@@ -2,11 +2,15 @@ import React, { useState } from 'react';
 import '../constants/ColorCodes.css';
 import { Checkbox, InputGroup } from '@blueprintjs/core';
 import ClassArea from './ClassArea';
-//import MenuBar from './MenuBar';
 import CollapsibleSection from '../components/CollapsibleSection/CollapsibleSection';
 import FeatureCard from '../components/FeatureCard/FeatureCard';
+{/* Top */ }
+{/* Left */ }
 import SchoolGong from '../features/schoolGong/SchoolGong';
-//import MockUp from './MockUp';
+import Weather from '../features/WeatherFeature/Weather';
+{/* Bottom */ }
+{/* Right */ }
+
 
 /**
  * This component serves as a layout for the teach - r session page with a menu bar,
@@ -72,7 +76,7 @@ const TeachRPage = ({ onNext }) => {
             <div style={{ flex: 1, display: 'flex', flexDirection: 'row' }}>
                 {/* Left Section */}
                 <CollapsibleSection position="left" title="Settings DURING the session" size={230} collapsible={true}>
-                    <FeatureCard title='Weather' collapsible={true} >sunny/rain/wind</FeatureCard>
+                    <FeatureCard title='Weather' collapsible={true} ><Weather/></FeatureCard>
                     <FeatureCard title='Volume' collapsible={true} >0/1/2/3/4</FeatureCard>
                     <FeatureCard title='School Gong' collapsible={true} >Play Gong</FeatureCard>
                     <FeatureCard title='Presentation' collapsible={true} >Select a presentation to be displayed</FeatureCard>

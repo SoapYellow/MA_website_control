@@ -29,11 +29,4 @@ const WeatherHeader = () => {
     )
 }
 
-
-
-
-
-
 export default WeatherHeader
-
-

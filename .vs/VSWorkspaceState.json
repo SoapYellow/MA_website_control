@@ -3,11 +3,14 @@
     "",
     "\\src",
     "\\src\\components",
-    "\\src\\components\\CollapsibleSection",
-    "\\src\\components\\FeatureCard",
+    "\\src\\components\\DarkModeToggle",
     "\\src\\components\\Stepper",
-    "\\src\\constants",
-    "\\src\\pages"
+    "\\src\\features",
+    "\\src\\features\\ConfigurationContent",
+    "\\src\\features\\weather",
+    "\\src\\features\\WeatherFeature",
+    "\\src\\features\\websocket"
   ],
+  "SelectedNode": "\\src\\features\\websocket\\websocketSlice.js",
   "PreviewInSolutionExplorer": false
 }

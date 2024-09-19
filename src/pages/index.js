@@ -5,9 +5,7 @@ export { default as ClassSelection } from './ClassSelection'
 export { default as Heatmap } from './Heatmap'
 export { default as Weather } from './Weather'
 export { default as Presentation } from './Presentation'
-export { default as MockUp } from './MockUp';
 export { default as ClassArea } from './ClassArea';
-export { default as MenuBar } from './MenuBar'
 export { default as MainPage } from './MainPage'
 export { default as ConfigureSessionPage } from './ConfigureSessionPage'
 export { default as TeachRPage } from './TeachRPage'

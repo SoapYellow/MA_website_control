@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
+import { Divider } from '@blueprintjs/core';
 import '../constants/ColorCodes.css';
 import Stepper from "../components/Stepper/Stepper";
-import MenuBar from './MenuBar';
+import MenuBar from '../components/MenuBar/MenuBar';
 import ConfigureSessionPage from '../pages/ConfigureSessionPage';
 import TeachRPage from '../pages/TeachRPage';
 import DashboardPage from '../pages/DashboardPage';
@@ -43,9 +44,11 @@ const MainPage = () => {
     };
 
     return (
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--highlight_2)' }}>
+        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--background)' }}>
             <MenuBar />
+            <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
             <Stepper steps={steps} currentStep={currentStep} orientation="horizontal" />
+            <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
             <div>{renderPage()}</div>
         </div>
     );

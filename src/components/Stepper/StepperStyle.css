@@ -10,6 +10,16 @@
     background-color: var(--background);
 }
 
+    .stepper.horizontal .stepper-item:last-child {
+        width: 100px;
+        max-width: 120px;
+    }
+
+    .stepper.vertical .stepper-item:last-child {
+        height: 100px;
+        max-height: 100px;
+    }
+
 .stepper-circle {
     width: 32px;
     height: 32px;
@@ -54,6 +64,7 @@
 }
 
     .stepper.horizontal .stepper-circle {
+        border-radius: 32%;
         border: none;
         cursor: not-allowed;
     }
@@ -117,6 +128,10 @@
 
     .stepper.vertical .stepper-item:last-child .stepper-line {
         display: none; /* No line after the last step */
+    }
+
+    .stepper.vertical .stepper-item:nth-last-child(2) .stepper-line { /* second last child */
+        height: 85%;
     }
 
     .stepper.vertical .stepper-line.active {

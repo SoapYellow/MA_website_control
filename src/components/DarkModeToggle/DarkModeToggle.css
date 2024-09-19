@@ -1,5 +1,5 @@
 /* DarkModeToggle.css */
-@import '../constants/ColorCodes.css';
+@import '../../constants/ColorCodes.css';
 
 dark-mode-button {
     background-color: var(--background);

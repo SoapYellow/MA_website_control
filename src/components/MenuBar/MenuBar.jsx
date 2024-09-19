@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import { Navbar, NavbarGroup, NavbarHeading, Button, Menu, MenuItem } from "@blueprintjs/core";
-import DarkModeToggle from "../components/DarkModeToggle";
-import TeachRIcon from '../logos/Teach-R_Icon.png'; /* icon only */
+import DarkModeToggle from "../DarkModeToggle/DarkModeToggle";
+import TeachRIcon from '../../logos/Teach-R_Icon.png'; /* icon only */
 import './MenuBar.css';
 
 /**

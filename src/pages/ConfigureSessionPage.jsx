@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Stepper from '../components/Stepper/Stepper';
+import { Tooltip, Icon, Divider } from '@blueprintjs/core';
 /* sub pages: */
 import ConfigureOptions from '../features/ConfigurationContent/ConfigureOptions';
 import ConfigureScenario from '../features/ConfigurationContent/ConfigureScenario';
@@ -47,8 +48,19 @@ const ConfigureSessionPage = ({ onNext }) => {
 
     return (
         <div style={{ height: '100vh', display: 'flex', margin: '0', padding: '0' }}>
-            <div style={{ width: '200px', height: '100%', display: 'flex', flexDirection: 'column' }}>
-                <p style={{ color: 'var(--gray_2)', backgroundColor: 'var(--background)' }}>The options below must be set before connecting to Unity. You can switch between the 5 points at any time by clicking on the number.</p>
+            <div style={{ width: '200px', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                {/* Tooltip with Info icon */}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Icon icon="arrow-down" style={{ margin: '0 5px' }} />
+                    <p>Configuration progress</p>
+                    <Tooltip
+                        content="The options below must be set before connecting to Unity. You can switch between the 5 points at any time by clicking on the number."
+                        hoverOpenDelay={800}
+                    >
+                        <Icon icon="info-sign" intent="primary" style={{ margin: '0px 5px 0px 5px' }} />
+                    </Tooltip>
+                </div>
+                <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
                 <Stepper
                     steps={steps}
                     currentStep={currentStep}
@@ -56,14 +68,16 @@ const ConfigureSessionPage = ({ onNext }) => {
                     orientation='vertical'
                 />
             </div>
+            <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
             <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0px', borderBottom: '1px solid #ccc' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0px' }}>
                     <p style={{ margin: 5 }}>
                         The configuration can only be carried out if there is <u>no connection to Unity</u>.
                         When you are finished with the configuration, please start Unity and then press the button:
                     </p>
                     <button onClick={onNext}>Config finished</button>
                 </div>
+                <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
                 <div style={{ flexGrow: 1, padding: '0px' }}>
                     {ActiveComponent && <ActiveComponent />}
                 </div>
