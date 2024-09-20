@@ -92,12 +92,12 @@ const messageHandlers = dispatch => ({
     syncTeacher: pos => teacher.setTeacherPos(pos),
     //replay: replayInfoUnity => dispatch(updateReplayFiles(replayInfoUnity.replayNames)),
     setReplayLength: replayInfoUnity => dispatch(setLengthReplay(replayInfoUnity.replayLength)),
-  
+
     submitRecording: json => dispatch(receiveRecording(json)),
     recordingError: json => dispatch(throwError(json)),
     replaySync: payload => dispatch(setTime(parseFloat(payload))),
     replayState: payload => dispatch(setPaused('pause' === payload)),
-    syncSlide: payload =>  dispatch(changeSlide(parseInt(payload))),
+    syncSlide: payload => dispatch(changeSlide(parseInt(payload))),
     setImpulseButtonText: payload => {
         console.log('setImpulseButtonText received with payload:', payload);
         dispatch(setImpulseButtonText(payload))
@@ -109,8 +109,26 @@ const messageHandlers = dispatch => ({
     },
     receiveControllerAvailability: controllers => {
         dispatch(setControllers(controllers));
+    },
+    setWeatherByUnity: (payload) => {
+        console.log('Received weather update from Unity:', payload);
+        const { command } = payload;
+        // Forward the weather event to WeatherSlice.js:
+        switch (command) {
+            case 'sunny':
+                dispatch(setSunny());
+                break;
+            case 'raining':
+                dispatch(setRaining());
+                break;
+            case 'snowing':
+                dispatch(setSnowing());
+                break;
+            default:
+                console.error('Unknown weather command:', command);
+        }
     }
-})
+});
 
 const handleMessage = (action, dispatch) => {
     const handler = messageHandlers(dispatch)[action.type]

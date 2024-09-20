@@ -2,8 +2,8 @@
   "ExpandedNodes": [
     "",
     "\\src",
-    "\\src\\components",
-    "\\src\\components\\DarkModeToggle",
+    "\\src\\app",
+    "\\src\\components\\MenuBar",
     "\\src\\components\\Stepper",
     "\\src\\features",
     "\\src\\features\\ConfigurationContent",

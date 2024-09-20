@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import React, { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Icon } from '@blueprintjs/core';
 import { setSunny, setRaining, setSnowing } from './WeatherSlice';
 import { emit } from '../websocket/websocketSlice'
@@ -7,8 +7,22 @@ import './Weather.css';
 
 const Weather = () => {
     const dispatch = useDispatch();
+    const weatherState = useSelector((state) => state.weather || {});
+    const { isSunny, isRaining, isSnowing } = weatherState;
     const [selectedWeather, setSelectedWeather] = useState('sunny');
 
+    // Set the selected weather depending on the state in the Redux Store
+    useEffect(() => {
+        if (isSunny) {
+            setSelectedWeather('sunny');
+        } else if (isRaining) {
+            setSelectedWeather('raining');
+        } else if (isSnowing) {
+            setSelectedWeather('snowing');
+        }
+    }, [isSunny, isRaining, isSnowing]);
+
+    // change the weather in the store and send the change to Unity if one of the buttons is used
     const handleWeatherChange = (weather) => {
         setSelectedWeather(weather);
         switch (weather) {
