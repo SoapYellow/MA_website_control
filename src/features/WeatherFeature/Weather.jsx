@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { Icon } from '@blueprintjs/core';
 import { setSunny, setRaining, setSnowing } from './WeatherSlice';
+import { emit } from '../websocket/websocketSlice'
 import './Weather.css';
 
 const Weather = () => {
@@ -13,12 +14,15 @@ const Weather = () => {
         switch (weather) {
             case 'sunny':
                 dispatch(setSunny());
+                emit({ type: 'manageWeather', command: 'sunny' })
                 break;
             case 'raining':
                 dispatch(setRaining());
+                emit({ type: 'manageWeather', command: 'raining' })
                 break;
             case 'snowing':
                 dispatch(setSnowing());
+                emit({ type: 'manageWeather', command: 'snowing' })
                 break;
             default:
                 break;
