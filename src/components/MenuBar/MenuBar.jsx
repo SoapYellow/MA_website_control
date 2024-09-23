@@ -1,5 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { Navbar, NavbarGroup, NavbarHeading, Button, Menu, MenuItem } from "@blueprintjs/core";
+import WebsocketStatusManager from '../WebsocketStatus/WebsocketStatusManager';
 import DarkModeToggle from "../DarkModeToggle/DarkModeToggle";
 import TeachRIcon from '../../logos/Teach-R_Icon.png'; /* icon only */
 import './MenuBar.css';
@@ -40,6 +41,8 @@ const MenuBar = () => {
                 <NavbarHeading>Teach-R</NavbarHeading>
             </NavbarGroup>
             <NavbarGroup align="right">
+                {/* WEBSOCKET STATUS */}
+                <WebsocketStatusManager/>
                 {/* DARKMODE */}
                 <DarkModeToggle />
                 {/* LINKS */}

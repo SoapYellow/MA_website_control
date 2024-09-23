@@ -1,0 +1,45 @@
+/* WebsocketStatus.css */
+@import '../../constants/ColorCodes.css';
+
+.btn-status {
+    color: var(--gray_2);
+    background-color: var(--gray_1);
+}
+
+.btn-status:hover {
+    color: var(--gray_1);
+    background-color: var(--gray_2);
+}
+
+/*.bp5-button.btn-status.btn-success {
+    color: var(--background);
+    background-color: mediumpurple;
+}*/
+
+/*.bp5-button.bp5-intent-success {
+    background-color: orangered;
+}*/
+
+/*.bp5-button.btn-status.btn-closed { class="bp5-button bp5-disabled bp5-intent-success btn-status btn-success
+    color: var(--background);
+    background-color: var(--gray_2);
+}*/
+
+    .btn-status .success {
+        background-color: orangered;
+    }
+
+    .bp5-button.btn-status.btn-warning {
+        color: var(--background);
+        background-color: var(--highlight_3);
+    }
+
+.bp5-button.btn-status.btn-error {
+    color: var(--background);
+    background-color: var(--highlight_2);
+}
+
+.bp5-button.btn-status.btn-loading {
+    background-color: var(--highlight_1);
+    cursor: not-allowed;
+}

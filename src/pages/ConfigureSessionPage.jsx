@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useSelector } from 'react-redux';
+import { statusSelector } from '../features/websocket/websocketSlice';
 import Stepper from '../components/Stepper/Stepper';
 import { Tooltip, Icon, Divider } from '@blueprintjs/core';
+//import WebsocketStatusManager from '../components/WebsocketStatus/WebsocketStatusManager';
 /* sub pages: */
 import ConfigureOptions from '../features/ConfigurationContent/ConfigureOptions';
 import ConfigureScenario from '../features/ConfigurationContent/ConfigureScenario';
@@ -26,6 +29,8 @@ const steps = [
  */
 const ConfigureSessionPage = ({ onNext }) => {
     const [currentStep, setCurrentStep] = useState(0);
+    const status = useSelector(statusSelector);  // Retrieve the WebSocket status from Redux
+    //const websocketButtonRef = useRef(null); // Used to access WebsocketStatusManager
 
     const tabComponents = {
         0: ConfigureOptions,
@@ -45,6 +50,20 @@ const ConfigureSessionPage = ({ onNext }) => {
     const handleStepChange = (stepIndex) => {
         setCurrentStep(stepIndex);
     };
+
+    // Monitors the connection status. As soon as the "connected" status is reached, `onNext` is executed.
+    useEffect(() => {
+        if (status === 'connected') {
+            onNext();
+        }
+    }, [status, onNext]);  // Monitors the connection status and `onNext`.
+
+    //// This function is called when the local button is clicked    
+    //const handleConfigFinish = () => {
+    //    if (websocketButtonRef.current) {
+    //        websocketButtonRef.current.initiateConnection();
+    //    }
+    //};
 
     return (
         <div style={{ height: '100vh', display: 'flex', margin: '0', padding: '0' }}>
@@ -76,6 +95,10 @@ const ConfigureSessionPage = ({ onNext }) => {
                         When you are finished with the configuration, please start Unity and then press the button:
                     </p>
                     <button onClick={onNext}>Config finished</button>
+                    {/*<button onClick={handleConfigFinish}>Config finished</button>*/}
+                    {/*<div style={{ display: 'none' }}>*/}
+                    {/*    <WebsocketStatusButton ref={websocketButtonRef} />*/}
+                    {/*</div>*/}
                 </div>
                 <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
                 <div style={{ flexGrow: 1, padding: '0px' }}>
