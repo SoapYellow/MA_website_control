@@ -5,6 +5,7 @@ import { updateReplayFiles, setLengthReplay, throwError, receiveRecording } from
 import { setPaused, setTime } from '../replay/replaySlice'
 import { changeSlide } from '../presentation/presentationSlice'
 import { setImpulseButtonText } from '../behaviourControls/behaviourControlsSlice'
+import { setSunny, setRaining, setSnowing } from '../WeatherFeature/WeatherSlice';
 
 export const websocketSlice = createSlice({
     name: 'websocket',
@@ -115,13 +116,13 @@ const messageHandlers = dispatch => ({
         const { command } = payload;
         // Forward the weather event to WeatherSlice.js:
         switch (command) {
-            case 'sunny':
+            case 'Dry':
                 dispatch(setSunny());
                 break;
-            case 'raining':
+            case 'Rain':
                 dispatch(setRaining());
                 break;
-            case 'snowing':
+            case 'Snow':
                 dispatch(setSnowing());
                 break;
             default:
@@ -136,7 +137,7 @@ const handleMessage = (action, dispatch) => {
     if (handler) {
         handler(action.payload)
     } else {
-        dispatch(socketError('Unbekannter Aktionstyp ' + action.type))
+        dispatch(socketError('Unknown action type ' + action.type))
         dispatch(connectionState('warning'))
     }
 }
@@ -162,8 +163,17 @@ export const initSocket = (retry = false) => dispatch => {
     }
 
     socket.onmessage = e => {
-        console.log("[socket] Received message:", e.data);
+        
         const action = JSON.parse(e.data)
+
+        if (action.type === 'syncTeacher') {
+            console.log("[socket] Received message: syncTeacher [shortened]");
+        }
+        else {
+            console.log("[socket] Received message:", e.data);
+        }
+
+
         handleMessage(action, dispatch)
     }
 

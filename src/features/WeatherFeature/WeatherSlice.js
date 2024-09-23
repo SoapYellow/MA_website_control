@@ -8,6 +8,8 @@ const initialState = {
 };
 
 // Redux slice for managing weather state
+// important: At the moment only the pure weather is processed, 
+// but not the extra data such as wind force etc.
 const weatherSlice = createSlice({
     name: 'weatherManager',
     initialState,
