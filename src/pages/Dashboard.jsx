@@ -13,7 +13,7 @@ const Dashboard = () => {
                         <h1 className="h2">Classroom</h1>
                         <ClassroomAtmosphere />
                         <WebSocketState />
-                        <WebsocketStatusButton/>
+                        <WebsocketStatusManager />
                     </div>
                     <ClassState />
                 </div>

@@ -3,14 +3,14 @@
     "",
     "\\src",
     "\\src\\app",
-    "\\src\\components\\MenuBar",
-    "\\src\\components\\Stepper",
+    "\\src\\components",
+    "\\src\\components\\WebsocketStatus",
     "\\src\\features",
-    "\\src\\features\\ConfigurationContent",
-    "\\src\\features\\weather",
-    "\\src\\features\\WeatherFeature",
-    "\\src\\features\\websocket"
+    "\\src\\features\\behaviourControls\\behaviourGroups",
+    "\\src\\features\\classState",
+    "\\src\\features\\SessionSettings",
+    "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\features\\websocket\\websocketSlice.js",
+  "SelectedNode": "\\src\\components\\WebsocketStatus\\WebsocketStatus.css",
   "PreviewInSolutionExplorer": false
 }

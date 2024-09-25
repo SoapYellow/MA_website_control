@@ -1,0 +1,37 @@
+/* VolumeSlider.css */
+@import '../../constants/ColorCodes.css';
+
+.volume-slider {
+    width: auto;
+    margin: 5px 5px;
+}
+
+    .volume-slider label {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 16px;
+        color: var(--highlight_2);
+    }
+
+span.bp5-slider-label{
+    background-color: red;
+}
+
+.bp5-slider.custom-slider .bp5-slider-track {
+    width: auto;
+    background-color: var(--highlight_2);
+}
+
+.bp5-slider.custom-slider .bp5-slider-progress {
+    background-color: var(--gray_1);
+}
+
+.bp5-slider.custom-slider .bp5-slider-handle {
+    background-color: var(--background);
+    border: 2px outset var(--gray_1);
+}
+
+    .bp5-slider.custom-slider .bp5-slider-handle:hover {
+        background-color: yellow;
+        border-color: var(--highlight_5);
+    }

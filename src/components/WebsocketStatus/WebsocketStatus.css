@@ -11,12 +11,12 @@
     background-color: var(--gray_2);
 }
 
-/*.bp5-button.btn-status.btn-success {
+.bp5-button.btn-status.btn-success {
     color: var(--background);
-    background-color: mediumpurple;
-}*/
+    background-color: mediumpurple !important;
+}
 
-/*.bp5-button.bp5-intent-success {
+/*.bp5-button.bp5-intent-success:disabled {
     background-color: orangered;
 }*/
 
@@ -25,7 +25,7 @@
     background-color: var(--gray_2);
 }*/
 
-    .btn-status .success {
+    .btn-status .btn-success {
         background-color: orangered;
     }
 

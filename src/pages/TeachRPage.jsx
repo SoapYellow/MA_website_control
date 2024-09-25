@@ -7,7 +7,8 @@ import FeatureCard from '../components/FeatureCard/FeatureCard';
 {/* Top */ }
 {/* Left */ }
 import SchoolGong from '../features/schoolGong/SchoolGong';
-import Weather from '../features/WeatherFeature/Weather';
+import Weather from '../features/SessionSettings/Weather';
+import VolumeSlider from '../features/SessionSettings/VolumeSlider';
 {/* Bottom */ }
 {/* Right */ }
 
@@ -76,8 +77,8 @@ const TeachRPage = ({ onNext }) => {
             <div style={{ flex: 1, display: 'flex', flexDirection: 'row' }}>
                 {/* Left Section */}
                 <CollapsibleSection position="left" title="Settings DURING the session" size={230} collapsible={true}>
-                    <FeatureCard title='Weather' collapsible={true} ><Weather/></FeatureCard>
-                    <FeatureCard title='Volume' collapsible={true} >0/1/2/3/4</FeatureCard>
+                    <FeatureCard title='Weather' collapsible={true} ><Weather /></FeatureCard>
+                    <FeatureCard title='Volume' collapsible={true} ><VolumeSlider/></FeatureCard>
                     <FeatureCard title='School Gong' collapsible={true} >Play Gong</FeatureCard>
                     <FeatureCard title='Presentation' collapsible={true} >Select a presentation to be displayed</FeatureCard>
                     <FeatureCard title='Left 5' collapsible={true} >Insert idea for left content here!</FeatureCard>
