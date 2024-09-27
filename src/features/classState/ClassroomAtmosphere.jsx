@@ -1,3 +1,4 @@
+import { useSelector, useDispatch } from 'react-redux'
 import { changeNoiseLevel, selectNoiseLevel } from './studentsSlice'
 
 const ClassroomAtmosphere = () => {

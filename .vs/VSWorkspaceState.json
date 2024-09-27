@@ -2,15 +2,15 @@
   "ExpandedNodes": [
     "",
     "\\src",
-    "\\src\\app",
     "\\src\\components",
-    "\\src\\components\\WebsocketStatus",
+    "\\src\\components\\CollapsibleSection",
+    "\\src\\components\\FeatureCard",
     "\\src\\features",
-    "\\src\\features\\behaviourControls\\behaviourGroups",
     "\\src\\features\\classState",
     "\\src\\features\\SessionSettings",
+    "\\src\\features\\websocket",
     "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\components\\WebsocketStatus\\WebsocketStatus.css",
+  "SelectedNode": "\\src\\features\\SessionSettings\\VolumeSlider.css",
   "PreviewInSolutionExplorer": false
 }

@@ -167,9 +167,10 @@ const CollapsibleSection = ({ collapsible = false, position, title, size = 140, 
                                         <div
                                             ref={provided.innerRef}
                                             {...provided.draggableProps}
-                                            {...provided.dragHandleProps}
                                         >
-                                            {card.content}
+                                            {React.cloneElement(card.content, {
+                                                dragHandleProps: provided.dragHandleProps,
+                                            })}
                                         </div>
                                     )}
                                 </Draggable>

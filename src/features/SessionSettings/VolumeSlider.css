@@ -2,16 +2,11 @@
 @import '../../constants/ColorCodes.css';
 
 .volume-slider {
+    justify-content: center;
+    align-items: center;
     width: auto;
-    margin: 5px 5px;
+    margin: 10px 23px 5px 14px;
 }
-
-    .volume-slider label {
-        display: block;
-        margin-bottom: 10px;
-        font-size: 16px;
-        color: var(--highlight_2);
-    }
 
 span.bp5-slider-label{
     background-color: red;
@@ -31,7 +26,12 @@ span.bp5-slider-label{
     border: 2px outset var(--gray_1);
 }
 
+.bp5-slider.custom-slider .bp5-slider-lable {
+    background-color: red !important;
+    border: 2px outset yellow;
+}
+
     .bp5-slider.custom-slider .bp5-slider-handle:hover {
-        background-color: yellow;
-        border-color: var(--highlight_5);
+        background-color: var(--highlight_1);
+        border-color: var(--select);
     }

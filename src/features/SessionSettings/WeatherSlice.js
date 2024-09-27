@@ -7,9 +7,19 @@ const initialState = {
     isRaining: false
 };
 
-// Redux slice for managing weather state
-// important: At the moment only the pure weather is processed, 
-// but not the extra data such as wind force etc.
+/**
+ * WeatherSlice - Redux Slice for Managing Weather State
+ *
+ * This slice manages the state of weather conditions in the application. It tracks whether 
+ * the current weather is sunny, raining, or snowing, and provides actions to update the state.
+ *
+ * The slice is used to control and synchronize the weather state across the application, 
+ * including sending weather data to Unity via WebSocket.
+ *
+ * Notes:
+ * - At this moment, only basic weather states (sunny, snowing, raining) are tracked. 
+ *   Future implementations could include additional attributes like wind speed, direction, or thunder.
+ */
 const weatherSlice = createSlice({
     name: 'weatherManager',
     initialState,
@@ -30,7 +40,7 @@ const weatherSlice = createSlice({
             state.isRaining = true;
         },
         initWeather: (state, action) => {
-            return { ...state, ...action.payload }; // Initializing with payload
+            return { ...state, ...action.payload };
         },
     }
 });

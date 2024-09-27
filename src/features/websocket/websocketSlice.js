@@ -5,7 +5,7 @@ import { updateReplayFiles, setLengthReplay, throwError, receiveRecording } from
 import { setPaused, setTime } from '../replay/replaySlice'
 import { changeSlide } from '../presentation/presentationSlice'
 import { setImpulseButtonText } from '../behaviourControls/behaviourControlsSlice'
-import { setSunny, setRaining, setSnowing } from '../WeatherFeature/WeatherSlice';
+import { setSunny, setRaining, setSnowing } from '../SessionSettings/WeatherSlice';
 
 export const websocketSlice = createSlice({
     name: 'websocket',

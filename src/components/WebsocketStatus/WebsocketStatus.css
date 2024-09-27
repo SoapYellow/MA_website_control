@@ -12,22 +12,9 @@
 }
 
 .bp5-button.btn-status.btn-success {
-    color: var(--background);
-    background-color: mediumpurple !important;
+    color: var(--gray_2) !important;
+    background-color: var(--highlight_5) !important;
 }
-
-/*.bp5-button.bp5-intent-success:disabled {
-    background-color: orangered;
-}*/
-
-/*.bp5-button.btn-status.btn-closed { class="bp5-button bp5-disabled bp5-intent-success btn-status btn-success
-    color: var(--background);
-    background-color: var(--gray_2);
-}*/
-
-    .btn-status .btn-success {
-        background-color: orangered;
-    }
 
     .bp5-button.btn-status.btn-warning {
         color: var(--background);

@@ -5,6 +5,29 @@ import { setSunny, setRaining, setSnowing } from './WeatherSlice';
 import { emit } from '../websocket/websocketSlice'
 import './Weather.css';
 
+/**
+ * Weather Component
+ *
+ * This component provides an interface for selecting different weather conditions 
+ * (sunny, raining, snowing). The selected weather condition updates both the Redux store 
+ * and sends a command to Unity via a WebSocket to synchronize the state across different systems.
+ *
+ * The component displays three weather icons (sunny, raining, snowing), and users can 
+ * toggle between them by clicking the corresponding icon. The currently selected weather 
+ * is visually highlighted.
+ *
+ * Props:
+ * - None
+ *
+ * Example:
+ * <Weather />
+ *
+ * Notes:
+ * - The component interacts with a WebSocket to send weather commands to Unity 
+ *   (`emit({ type: 'manageWeather', command: 'sunny' })`).
+ * - The weather state only reflects pure weather conditions (sunny, raining, snowing), 
+ *   and additional data such as wind force or temperature is not currently processed.
+ */
 const Weather = () => {
     const dispatch = useDispatch();
     const weatherState = useSelector((state) => state.weather || {});

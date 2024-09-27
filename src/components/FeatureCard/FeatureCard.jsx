@@ -18,7 +18,7 @@ import './FeatureCard.css';
  *     <p>This is the content of the card.</p>
  * </FeatureCard>
  */
-const FeatureCard = ({ title, collapsible, children }) => {
+const FeatureCard = ({ title, collapsible, children, dragHandleProps }) => {
     const [isCollapsed, setIsCollapsed] = useState(true);
 
     const toggleCollapse = () => {
@@ -27,7 +27,11 @@ const FeatureCard = ({ title, collapsible, children }) => {
 
     return (
         <div className="feature-card" style={{ flex: 1, width: '100%', height: '100%' }}>
-            <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div
+                className="card-header"
+                style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+                {...dragHandleProps} // Only the header is used as a drag area
+            >
                 <span>{title}</span>
                 {collapsible && (
                     <Button
