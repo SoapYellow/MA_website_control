@@ -45,7 +45,7 @@ const MainPage = () => {
 
     return (
         <div style={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--background)' }}>
-            <MenuBar />
+            <MenuBar onStepChange={setCurrentStep} /> {/*VERSION WITHOUT DEBUG BUTTONS: <MenuBar />*/}
             <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
             <Stepper steps={steps} currentStep={currentStep} orientation="horizontal" />
             <Divider style={{ backgroundColor: 'var(--gray_1)' }} />

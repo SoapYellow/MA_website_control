@@ -1,0 +1,94 @@
+/* ConfigureOptions.css*/
+@import '../../constants/ColorCodes.css';
+
+.config-options-container {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 14px;
+    background-color: var(--background);
+    color: var(--textcolor);
+}
+
+.label-slider-container,
+.label-checkbox-container,
+.label-switch-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+    .label-slider-container p,
+    .label-checkbox-container p,
+    .label-switch-container span {
+        margin: 0;
+        padding-right: 10px;
+    }
+
+.config-section {
+    margin-bottom: 14px;
+    margin-top: 5px;
+}
+
+.custom-slider {
+    width: 70%;
+    color: var(--textcolor);
+    background-color: var(--background);
+}
+
+.custom-checkbox {
+    color: var(--textcolor);
+    background-color: var(--background);
+}
+
+.bp5-control .bp5-control-indicator {
+    background-color: var(--highlight_1) !important;
+}
+
+.switch-with-labels {
+    display: flex;
+    align-items: center;
+    color: var(--textcolor);
+    background-color: var(--background);
+}
+
+    .switch-with-labels span {
+        align-items: center;
+        margin: 0;
+    }
+
+.custom-switch {
+    margin: 0 10px !important;
+    position: relative;
+}
+
+
+.bp5-control.bp5-switch .bp5-control-indicator {
+    background-color: var(--highlight_1) !important;
+}
+
+.bp5-slider.custom-slider .bp5-slider-track {
+    width: auto;
+    background-color: var(--highlight_2);
+}
+
+.bp5-slider.custom-slider .bp5-slider-progress {
+    background-color: var(--gray_1);
+}
+
+.bp5-slider.custom-slider .bp5-slider-handle {
+    background-color: var(--background);
+    border: 2px outset var(--gray_1);
+}
+
+    .bp5-slider.custom-slider .bp5-slider-handle:hover {
+        background-color: var(--highlight_1);
+        border-color: var(--select);
+    }
+
+.bp5-slider.custom-slider .bp5-slider-label {
+    background-color: var(--background);
+    color: var(--textcolor);
+}

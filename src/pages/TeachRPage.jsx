@@ -78,8 +78,8 @@ const TeachRPage = ({ onNext }) => {
                 {/* Left Section */}
                 <CollapsibleSection position="left" title="Settings DURING the session" size={230} collapsible={true}>
                     <FeatureCard title='Weather' collapsible={true} ><Weather /></FeatureCard>
-                    <FeatureCard title='Volume' collapsible={true} ><VolumeSlider/></FeatureCard>
-                    <FeatureCard title='School Gong' collapsible={true} >Play Gong</FeatureCard>
+                    <FeatureCard title='Volume' collapsible={true} ><VolumeSlider /></FeatureCard>
+                    <FeatureCard title='School Gong' collapsible={true} ><SchoolGong/></FeatureCard>
                     <FeatureCard title='Presentation' collapsible={true} >Select a presentation to be displayed</FeatureCard>
                     <FeatureCard title='Left 5' collapsible={true} >Insert idea for left content here!</FeatureCard>
                 </CollapsibleSection>

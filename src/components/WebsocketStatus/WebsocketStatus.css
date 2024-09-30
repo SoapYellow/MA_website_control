@@ -2,8 +2,15 @@
 @import '../../constants/ColorCodes.css';
 
 .btn-status {
+    width: 140px;
+    height: 30px;
+    margin-top: 5px;
+    margin-bottom: 5px;
     color: var(--gray_2);
     background-color: var(--gray_1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .btn-status:hover {
@@ -11,22 +18,22 @@
     background-color: var(--gray_2);
 }
 
-.bp5-button.btn-status.btn-success {
-    color: var(--gray_2) !important;
-    background-color: var(--highlight_5) !important;
+.btn-status.btn-success {
+    color: var(--gray_2);
+    background-color: var(--highlight_5);
 }
 
-    .bp5-button.btn-status.btn-warning {
+    .btn-status.btn-warning {
         color: var(--background);
         background-color: var(--highlight_3);
     }
 
-.bp5-button.btn-status.btn-error {
+.btn-status.btn-error {
     color: var(--background);
     background-color: var(--highlight_2);
 }
 
-.bp5-button.btn-status.btn-loading {
+.btn-status.btn-loading {
     background-color: var(--highlight_1);
     cursor: not-allowed;
 }

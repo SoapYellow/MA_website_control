@@ -26,11 +26,6 @@ span.bp5-slider-label{
     border: 2px outset var(--gray_1);
 }
 
-.bp5-slider.custom-slider .bp5-slider-lable {
-    background-color: red !important;
-    border: 2px outset yellow;
-}
-
     .bp5-slider.custom-slider .bp5-slider-handle:hover {
         background-color: var(--highlight_1);
         border-color: var(--select);

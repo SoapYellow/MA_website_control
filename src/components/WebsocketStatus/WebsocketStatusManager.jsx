@@ -31,30 +31,41 @@ const WebsocketStatusManager = () => {
         connect();
     }, [dispatch]);
 
-    //// This function allows the connection to be 
-    //// established from 'ConfigureSessionPage'.
-    //React.useImperativeHandle(ref, () => ({
-    //    initiateConnection: () => {
-    //        connect(true);
-    //    }
-    //}));
-
+    //return (
+    //    <Button
+    //        className={`btn-status btn-${status2type[status]} ${connecting ? 'btn-loading' : ''}`}
+    //        onClick={() => connect(true)}
+    //        disabled={connecting || status === 'connected'}
+    //        intent={status2type[status]}
+    //    >
+    //        {connecting ? (
+    //            <Spinner size={20} />
+    //        ) : (
+    //            <span>
+    //                    {msg[status]} {status !== 'connected' && '(retry)'}
+    //            </span>
+    //        )}
+    //    </Button>
+    //);
     return (
-        <Button
-            className={`btn-status btn-${status2type[status]} ${connecting ? 'btn-loading' : ''}`} 
-            onClick={() => connect(true)}
-            disabled={connecting || status === 'connected'}
-            intent={status2type[status]}
+        <div
+            className={`btn-status btn-${status2type[status]} ${connecting ? 'btn-loading' : ''}`}
+            style={{ cursor: 'default' }}
         >
             {connecting ? (
                 <Spinner size={20} />
             ) : (
                 <span>
-                        {msg[status]} {status !== 'connected' && '(retry)'}
+                    {msg[status]}
                 </span>
             )}
-        </Button>
+        </div>
     );
+};
+
+// Function for establishing a connection that is used in ConfigureSessionPage
+export const connectToWebSocket = (dispatch, retry = true) => {
+    dispatch(initSocket(retry));
 };
 
 export default WebsocketStatusManager

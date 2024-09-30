@@ -48,3 +48,9 @@
 .settings-button {
     z-index: 1001;
 }
+
+.debug-button.bp5-button  {
+    margin-right: 14px;
+    color: var(--textcolor) !important;
+    background-color: var(--highlight_3) !important;
+}

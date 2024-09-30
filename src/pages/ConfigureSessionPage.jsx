@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { statusSelector } from '../features/websocket/websocketSlice';
+import { connectToWebSocket } from '../components/WebsocketStatus/WebsocketStatusManager';
 import Stepper from '../components/Stepper/Stepper';
 import { Tooltip, Icon, Divider } from '@blueprintjs/core';
-//import WebsocketStatusManager from '../components/WebsocketStatus/WebsocketStatusManager';
 /* sub pages: */
 import ConfigureOptions from '../features/ConfigurationContent/ConfigureOptions';
 import ConfigureScenario from '../features/ConfigurationContent/ConfigureScenario';
@@ -30,7 +30,7 @@ const steps = [
 const ConfigureSessionPage = ({ onNext }) => {
     const [currentStep, setCurrentStep] = useState(0);
     const status = useSelector(statusSelector);  // Retrieve the WebSocket status from Redux
-    //const websocketButtonRef = useRef(null); // Used to access WebsocketStatusManager
+    const dispatch = useDispatch();
 
     const tabComponents = {
         0: ConfigureOptions,
@@ -58,18 +58,16 @@ const ConfigureSessionPage = ({ onNext }) => {
         }
     }, [status, onNext]);  // Monitors the connection status and `onNext`.
 
-    //// This function is called when the local button is clicked    
-    //const handleConfigFinish = () => {
-    //    if (websocketButtonRef.current) {
-    //        websocketButtonRef.current.initiateConnection();
-    //    }
-    //};
+    const handleConfigFinished = () => {
+        console.log("Try to connect with Unity");
+        connectToWebSocket(dispatch);
+    };
 
     return (
         <div style={{ height: '100vh', display: 'flex', margin: '0', padding: '0' }}>
             <div style={{ width: '200px', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                 {/* Tooltip with Info icon */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--textcolor)', backgroundColor: 'var(--background)' }}>
                     <Icon icon="arrow-down" style={{ margin: '0 5px' }} />
                     <p>Configuration progress</p>
                     <Tooltip
@@ -89,16 +87,12 @@ const ConfigureSessionPage = ({ onNext }) => {
             </div>
             <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
             <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0px', color: 'var(--textcolor)', backgroundColor: 'var(--background)' }}>
                     <p style={{ margin: 5 }}>
                         The configuration can only be carried out if there is <u>no connection to Unity</u>.
                         When you are finished with the configuration, please start Unity and then press the button:
                     </p>
-                    <button onClick={onNext}>Config finished</button>
-                    {/*<button onClick={handleConfigFinish}>Config finished</button>*/}
-                    {/*<div style={{ display: 'none' }}>*/}
-                    {/*    <WebsocketStatusButton ref={websocketButtonRef} />*/}
-                    {/*</div>*/}
+                    <button onClick={handleConfigFinished}>Config finished</button>
                 </div>
                 <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
                 <div style={{ flexGrow: 1, padding: '0px' }}>

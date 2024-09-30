@@ -22,7 +22,7 @@ import './MenuBar.css';
  * );
  * @returns {JSX.Element} The rendered `MenuBar` component.
  */
-const MenuBar = () => {
+const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remove, if done!
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isLinksOpen, setIsLinksOpen] = useState(false);
 
@@ -41,10 +41,32 @@ const MenuBar = () => {
                 <NavbarHeading>Teach-R</NavbarHeading>
             </NavbarGroup>
             <NavbarGroup align="right">
+                {/* DEBUG BUTTONS */}
+                <Button
+                    text="Page 1 DEBUG"
+                    minimal={false}
+                    className="debug-button"
+                    onClick={() => onStepChange(0)} // Switch to ConfigureSessionPage
+                />
+                <Button
+                    text="Page 2 DEBUG"
+                    minimal={false}
+                    className="debug-button"
+                    onClick={() => onStepChange(1)} // Switch to TeachRPage
+                />
+                <Button
+                    text="Page 3 DEBUG"
+                    minimal={false}
+                    className="debug-button"
+                    onClick={() => onStepChange(2)} // Switch to DashboardPage
+                />
+
                 {/* WEBSOCKET STATUS */}
-                <WebsocketStatusManager/>
+                <WebsocketStatusManager />
+
                 {/* DARKMODE */}
                 <DarkModeToggle />
+
                 {/* LINKS */}
                 <div className="menu-container">
                     <Button

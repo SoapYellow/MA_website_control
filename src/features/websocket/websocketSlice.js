@@ -172,12 +172,11 @@ export const initSocket = (retry = false) => dispatch => {
         const action = JSON.parse(e.data)
 
         if (action.type === 'syncTeacher') {
-            console.log("[socket] Received message: syncTeacher [shortened]");
+            console.log("[DEBUG] Received message: syncTeacher [shortened]");
         }
         else {
-            console.log("[socket] Received message:", e.data);
+            console.log("[DEBUG] Received message:", e.data);
         }
-
 
         handleMessage(action, dispatch)
     }
