@@ -31,9 +31,13 @@ const VolumeSlider = () => {
     const level = useSelector(selectNoiseLevel);
     const displayedLevel = level * 10;
 
+    const roundToStep = (value, step) => {
+        return Math.round(value / step) * step;
+    };
+
     const handleSliderChange = (value) => {
-        const scaledValue = value / 10; // Convert the displayed 0-10 value to 0-1 for internal use
-        dispatch(changeNoiseLevel(scaledValue));
+        const scaledValue = roundToStep(value / 10, 0.05);
+        dispatch(changeNoiseLevel(scaledValue.toFixed(2)));
     };
 
     return (

@@ -6,6 +6,8 @@ import { setPaused, setTime } from '../replay/replaySlice'
 import { changeSlide } from '../presentation/presentationSlice'
 import { setImpulseButtonText } from '../behaviourControls/behaviourControlsSlice'
 import { setSunny, setRaining, setSnowing } from '../SessionSettings/WeatherSlice';
+import { setVolume } from '../classState/studentsSlice'; // contains Volume methods?!
+
 
 export const websocketSlice = createSlice({
     name: 'websocket',
@@ -128,6 +130,9 @@ const messageHandlers = dispatch => ({
             default:
                 console.error('Unknown weather command:', command);
         }
+    },
+    setVolumeByUnity: (payload) => {
+        dispatch(setVolume(payload))
     }
 });
 
