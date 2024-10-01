@@ -35,7 +35,7 @@ const ConfigureOptions = () => {
         <div className="config-options-container">
             <div className="config-section">
                 <div className="label-slider-container">
-                    <p>Number of students</p>
+                    <p style={{ fontWeight: "bold" }}>Number of students</p>
                     <Slider
                         min={0}
                         max={30}
@@ -50,7 +50,7 @@ const ConfigureOptions = () => {
             <Divider/>
             <div className="config-section">
                 <div className="label-slider-container">
-                    <p>Unruhelevel / Level of unrest</p>
+                    <p style={{ fontWeight: "bold" }}>Unruhelevel / Level of unrest</p>
                     <Slider
                         min={0}
                         max={10}
@@ -67,8 +67,7 @@ const ConfigureOptions = () => {
                 <div className="label-checkbox-container">
                     <Checkbox
                         checked={isSilentWork}
-                        label="Stillarbeit / Silent work"
-                        onChange={(e) => dispatch(setIsSilentWork(e.target.checked))}
+                        label="Stillarbeit / Silent work"                        onChange={(e) => dispatch(setIsSilentWork(e.target.checked))}
                         className="custom-checkbox"
                     />
                 </div>
@@ -76,7 +75,7 @@ const ConfigureOptions = () => {
             <Divider />
             <div className="config-section">
                 <div className="label-switch-container">
-                    <span>Stoerungsintervention / Disruption intervention</span>
+                    <span style={{ fontWeight: "bold" }}>Stoerungsintervention / Disruption intervention</span>
                     <div className="switch-with-labels">
                         <span>Option A</span>
                         <Switch
@@ -87,6 +86,15 @@ const ConfigureOptions = () => {
                         <span>Option B</span>
                     </div>
                 </div>
+            </div>
+            <Divider />
+            <div className="config-section">
+                Vorschlag: Voreinstellungen fuer Einstellungen, die waehrend der Session vorgenommen werden koennen
+                <p> </p>
+                <p>Wetter-Voreinstellung</p>
+                <p>Lautstaerke-Voreinstellung</p>
+                <p>Logfile name input</p>
+                <p>...</p>
             </div>
             <Divider />
         </div>

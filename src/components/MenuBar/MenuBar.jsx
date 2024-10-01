@@ -115,11 +115,14 @@ const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remov
                     />
                     {isMenuOpen && (
                         <Menu className="settings-menu">
-                            <MenuItem text="Option 1" />
+                            <MenuItem text="Voreinstellungen" >
+                                <MenuItem text="Load Settings" />
+                                <MenuItem text="Save Settings"/>
+                                <MenuItem text="Save Settings As"/>
+                                <MenuItem text="Default Settings"/>
+                            </MenuItem>
                             <MenuItem text="Option 2" />
                             <MenuItem text="Option 3" />
-                            <MenuItem text="Option 4" />
-                            <MenuItem text="Option 5" />
                         </Menu>
                     )}
                 </div>
