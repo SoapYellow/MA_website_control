@@ -1,6 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import { Navbar, NavbarGroup, NavbarHeading, Button, Menu, MenuItem } from "@blueprintjs/core";
 import WebsocketStatusManager from '../WebsocketStatus/WebsocketStatusManager';
+import SessionSettingsManager from '../../features/ConfigurationContent/SessionSettingsManager';
 import DarkModeToggle from "../DarkModeToggle/DarkModeToggle";
 import TeachRIcon from '../../logos/Teach-R_Icon.png'; /* icon only */
 import './MenuBar.css';
@@ -25,6 +26,8 @@ import './MenuBar.css';
 const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remove, if done!
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isLinksOpen, setIsLinksOpen] = useState(false);
+
+    const { saveSettings, triggerLoadFile, resetToDefaultSettings } = SessionSettingsManager();
 
     const toggleMenu = () => {
         setIsMenuOpen(!isMenuOpen);
@@ -116,10 +119,9 @@ const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remov
                     {isMenuOpen && (
                         <Menu className="settings-menu">
                             <MenuItem text="Voreinstellungen" >
-                                <MenuItem text="Load Settings" />
-                                <MenuItem text="Save Settings"/>
-                                <MenuItem text="Save Settings As"/>
-                                <MenuItem text="Default Settings"/>
+                                <MenuItem text="Load Settings" onClick={triggerLoadFile} />
+                                <MenuItem text="Save Settings" onClick={saveSettings} />
+                                <MenuItem text="Default Settings" onClick={resetToDefaultSettings} />
                             </MenuItem>
                             <MenuItem text="Option 2" />
                             <MenuItem text="Option 3" />

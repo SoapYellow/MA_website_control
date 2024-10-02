@@ -1,6 +1,7 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Slider, Checkbox, RadioGroup, Radio, Divider, Switch} from '@blueprintjs/core';
+import { Slider, Checkbox, RadioGroup, Radio, Divider, Switch, InputGroup } from '@blueprintjs/core';
+import TeachRTooltip from "../../components/Tooltip/TeachRTooltip"
 import './ConfigureOptions.css';
 
 import {
@@ -8,12 +9,38 @@ import {
     setUnrestLevel,
     setIsSilentWork,
     setInterventionType,
+    setWeather,
+    setNoiseLevel,
+    setLogFileName,
+    setEventLogging,
+    setIsRecording,
     selectNumStudents,
     selectUnrestLevel,
     selectIsSilentWork,
     selectInterventionType,
+    selectWeather,
+    selectNoiseLevel,
+    selectLogFileName,
+    selectEventLogging,
+    selectIsRecording,
 } from './ConfigurationSlice';
 
+/**
+ * ConfigureOptions is a React component that renders various configuration options 
+ * for managing class settings, atmosphere, event logging, and speech tools.
+ *
+ * It allows users to:
+ * - Set the number of students.
+ * - Adjust the level of unrest.
+ * - Enable or disable silent work.
+ * - Choose an intervention type for disruptions.
+ * - Modify weather conditions.
+ * - Set the noise level.
+ * - Configure event logging options.
+ * - Enable or disable recording functionality.
+ *
+ * @returns {JSX.Element} - A form-like interface with configuration options for the classroom session.
+ */
 const ConfigureOptions = () => {
     const dispatch = useDispatch();
 
@@ -27,15 +54,28 @@ const ConfigureOptions = () => {
     const safeNumStudents = Number.isFinite(numStudents) ? numStudents : 1;
     const safeUnrestLevel = Number.isFinite(unrestLevel) ? unrestLevel : 0;
 
+    const weather = useSelector(selectWeather);
+    const noiseLevel = useSelector(selectNoiseLevel);
+    const logFileName = useSelector(selectLogFileName);
+    const eventLogging = useSelector(selectEventLogging);
+    const isRecording = useSelector(selectIsRecording);
+
     const handleInterventionSwitch = (checked) => {
         dispatch(setInterventionType(checked ? 'B' : 'A'));
     };
 
     return (
         <div className="config-options-container">
+            {/* CLASS SETTINGS */}
+            <h6 className="custom-heading">Class Settings</h6>
             <div className="config-section">
-                <div className="label-slider-container">
-                    <p style={{ fontWeight: "bold" }}>Number of students</p>
+                <div className="label-container">
+                    <label>Number of students</label>
+                    <TeachRTooltip
+                        content="How many students should be there?"
+                        icon="info-sign"
+                        iconColor="var(--highlight_1)"
+                        tooltipDirection="top" />
                     <Slider
                         min={0}
                         max={30}
@@ -47,10 +87,10 @@ const ConfigureOptions = () => {
                     />
                 </div>
             </div>
-            <Divider/>
+
             <div className="config-section">
-                <div className="label-slider-container">
-                    <p style={{ fontWeight: "bold" }}>Unruhelevel / Level of unrest</p>
+                <div className="label-container">
+                    <label>Unruhelevel / Level of unrest</label>
                     <Slider
                         min={0}
                         max={10}
@@ -62,20 +102,21 @@ const ConfigureOptions = () => {
                     />
                 </div>
             </div>
-            <Divider />
+
             <div className="config-section">
-                <div className="label-checkbox-container">
+                <label className="label-container">
                     <Checkbox
                         checked={isSilentWork}
-                        label="Stillarbeit / Silent work"                        onChange={(e) => dispatch(setIsSilentWork(e.target.checked))}
+                        label="Stillarbeit / Silent work"
+                        onChange={(e) => dispatch(setIsSilentWork(e.target.checked))}
                         className="custom-checkbox"
                     />
-                </div>
+                </label>
             </div>
-            <Divider />
+
             <div className="config-section">
-                <div className="label-switch-container">
-                    <span style={{ fontWeight: "bold" }}>Stoerungsintervention / Disruption intervention</span>
+                <div className="label-container">
+                    <label className="custom-label">Disruption intervention:</label>
                     <div className="switch-with-labels">
                         <span>Option A</span>
                         <Switch
@@ -87,15 +128,91 @@ const ConfigureOptions = () => {
                     </div>
                 </div>
             </div>
-            <Divider />
+
+            <Divider/>
+
+            {/* ATMOSPHERE */}
+            <h6 className="custom-heading">Atmosphere</h6>
+
             <div className="config-section">
-                Vorschlag: Voreinstellungen fuer Einstellungen, die waehrend der Session vorgenommen werden koennen
-                <p> </p>
-                <p>Wetter-Voreinstellung</p>
-                <p>Lautstaerke-Voreinstellung</p>
-                <p>Logfile name input</p>
-                <p>...</p>
+                <div className="label-container">
+                    <label className="custom-label">Weather:</label>
+                    <RadioGroup
+                        onChange={(e) => dispatch(setWeather(e.target.value))}
+                        selectedValue={weather}
+                        inline={true}
+                    >
+                        <Radio label="Sunny" value="sunny" />
+                        <Radio label="Raining" value="raining" />
+                        <Radio label="Snowing" value="snowing" />
+                    </RadioGroup>
+                </div>
             </div>
+
+            <div className="config-section">
+                <div className="label-container">
+                    <label className="custom-label">Noise Level:</label>
+                    <div className="volume-slider">
+                        <Slider
+                            min={0}
+                            max={10}
+                            stepSize={0.05}
+                            labelStepSize={10}
+                            value={noiseLevel}
+                            onChange={(value) => dispatch(setNoiseLevel(value))}
+                            className="custom-slider"
+                            labelRenderer={(val) => Math.round(val)}
+                        />
+                    </div>
+                </div>                
+            </div>
+
+            <Divider />
+
+            {/* EVENT LOGGER */}
+            <h6 className="custom-heading">Eventlogging</h6>
+
+            <div className="config-section">
+                <div className="label-container">
+                    <label className="custom-label">Log File Name:</label>
+                    <InputGroup
+                        placeholder="Enter log file name"
+                        value={logFileName}
+                        onChange={(e) => dispatch(setLogFileName(e.target.value))}
+                    />
+                </div>               
+            </div>
+
+            <div className="config-section">
+                <div className="label-container">
+                    <label className="custom-label">Event Logging option:</label>
+                    <RadioGroup
+                        onChange={(e) => dispatch(setEventLogging(e.target.value))}
+                        selectedValue={eventLogging}
+                        inline={true}
+                    >
+                        <Radio label="Select All" value="all" />
+                        <Radio label="Select None" value="none" />
+                    </RadioGroup>
+                </div>                
+            </div>
+
+            <Divider />
+
+            {/* SPEECH TOOLS */}
+            <h6 className="custom-heading">Speechtools</h6>
+
+            <div className="config-section">
+                <div className="label-container">
+                    <label className="custom-label">Use record function:</label>
+                    <Checkbox
+                        checked={isRecording}
+                        label="Start Recording"
+                        onChange={(e) => dispatch(setIsRecording(e.target.checked))}
+                    />
+                </div>
+            </div>
+
             <Divider />
         </div>
     );

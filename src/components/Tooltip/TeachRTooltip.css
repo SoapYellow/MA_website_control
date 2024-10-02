@@ -1,0 +1,39 @@
+/* TeachRTooltip.css */
+@import '../../constants/ColorCodes.css';
+
+.custom-tooltip {
+    max-width: 200px;
+    margin-right: 5px;
+}
+
+.custom-icon {
+    margin: 0 5px;
+}
+
+.bp5-tooltip {
+    border: 2px ridge var(--highlight_1);
+    color: var(--gray_1);
+    padding: 0px;
+    border-radius: 14px;
+}
+
+.bp5-tooltip-top {
+    margin-bottom: 8px;
+}
+
+.bp5-tooltip-bottom {
+    margin-top: 8px;
+}
+
+.bp5-tooltip-left {
+    margin-right: 8px;
+}
+
+.bp5-tooltip-right {
+    margin-left: 8px;
+}
+
+.bp5-popover-content {
+    background-color: var(--background) !important;
+    color: var(--gray_2) !important;
+}

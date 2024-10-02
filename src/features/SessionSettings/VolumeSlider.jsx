@@ -52,10 +52,6 @@ const VolumeSlider = () => {
                 className="custom-slider"
                 labelRenderer={(val) => Math.round(val)} // Round labels to whole numbers
             />
-            {/*<div className="volume-labels" style={{ display: 'flex', justifyContent: 'space-between' }}>*/}
-            {/*    <span>Quiet</span>*/}
-            {/*    <span>Loud</span>*/}
-            {/*</div>*/}
         </div>
     );
 };

@@ -3,14 +3,14 @@
     "",
     "\\src",
     "\\src\\components",
-    "\\src\\components\\CollapsibleSection",
-    "\\src\\components\\FeatureCard",
+    "\\src\\components\\MenuBar",
     "\\src\\features",
     "\\src\\features\\classState",
+    "\\src\\features\\ConfigurationContent",
     "\\src\\features\\SessionSettings",
     "\\src\\features\\websocket",
     "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\features\\SessionSettings\\VolumeSlider.css",
+  "SelectedNode": "\\src\\features\\SessionSettings\\Weather.jsx",
   "PreviewInSolutionExplorer": false
 }

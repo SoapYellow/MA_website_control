@@ -16,9 +16,6 @@ import './Weather.css';
  * toggle between them by clicking the corresponding icon. The currently selected weather 
  * is visually highlighted.
  *
- * Props:
- * - None
- *
  * Example:
  * <Weather />
  *

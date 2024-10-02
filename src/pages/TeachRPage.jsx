@@ -4,6 +4,7 @@ import { Checkbox, InputGroup } from '@blueprintjs/core';
 import ClassArea from './ClassArea';
 import CollapsibleSection from '../components/CollapsibleSection/CollapsibleSection';
 import FeatureCard from '../components/FeatureCard/FeatureCard';
+import TeachRTooltip from "../components/Tooltip/TeachRTooltip"
 {/* Top */ }
 {/* Left */ }
 import SchoolGong from '../features/schoolGong/SchoolGong';

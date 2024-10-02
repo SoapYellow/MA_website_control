@@ -12,18 +12,12 @@
     color: var(--textcolor);
 }
 
-.label-slider-container,
-.label-checkbox-container,
-.label-switch-container {
+.label-container {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    /*font-weight: bold;*/
+    justify-content: flex-start;
 }
-
-    .label-slider-container p,
-    .label-checkbox-container p,
-    .label-switch-container span {
+    .label-container label {
         margin: 0;
         padding-right: 10px;
     }
@@ -31,6 +25,9 @@
 .config-section {
     margin-bottom: 14px;
     margin-top: 5px;
+/*    display: flex;
+    align-items: center;
+    justify-content: flex-start;*/
 }
 
 .custom-slider {
@@ -42,7 +39,6 @@
 .custom-checkbox {
     color: var(--textcolor);
     background-color: var(--background);
-    font-weight: bold;
 }
 
 .bp5-control .bp5-control-indicator {
@@ -62,7 +58,7 @@
     }
 
 .custom-switch {
-    margin: 0 10px !important;
+    margin: 0px 10px 0px 10px !important;
     position: relative;
 }
 
@@ -93,4 +89,15 @@
 .bp5-slider.custom-slider .bp5-slider-label {
     background-color: var(--background);
     color: var(--textcolor);
+}
+
+.custom-heading {
+    font-weight: bold;
+    color: var(--textcolor);
+}
+
+.custom-label {
+    font-style: oblique;
+    color: var(--textcolor);
+    margin-right: 14px;
 }

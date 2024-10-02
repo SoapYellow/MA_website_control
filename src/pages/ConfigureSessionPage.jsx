@@ -3,7 +3,8 @@ import { useSelector, useDispatch } from 'react-redux';
 import { statusSelector } from '../features/websocket/websocketSlice';
 import { connectToWebSocket } from '../components/WebsocketStatus/WebsocketStatusManager';
 import Stepper from '../components/Stepper/Stepper';
-import { Tooltip, Icon, Divider } from '@blueprintjs/core';
+import { Icon, Divider } from '@blueprintjs/core';
+import TeachRTooltip from "../components/Tooltip/TeachRTooltip"
 /* sub pages: */
 import ConfigureOptions from '../features/ConfigurationContent/ConfigureOptions';
 import ConfigureScenario from '../features/ConfigurationContent/ConfigureScenario';
@@ -70,12 +71,11 @@ const ConfigureSessionPage = ({ onNext }) => {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--textcolor)', backgroundColor: 'var(--background)' }}>
                     <Icon icon="arrow-down" style={{ margin: '0 5px' }} />
                     <p>Configuration progress</p>
-                    <Tooltip
+                    <TeachRTooltip
                         content="The options below must be set before connecting to Unity. You can switch between the 5 points at any time by clicking on the number."
-                        hoverOpenDelay={800}
-                    >
-                        <Icon icon="info-sign" intent="primary" style={{ margin: '0px 5px 0px 5px' }} />
-                    </Tooltip>
+                        icon="info-sign"
+                        iconColor="var(--highlight_1)"
+                        tooltipDirection="right"/>
                 </div>
                 <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
                 <Stepper

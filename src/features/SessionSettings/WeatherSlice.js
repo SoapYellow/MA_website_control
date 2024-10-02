@@ -41,9 +41,11 @@ const weatherSlice = createSlice({
         },
         initWeather: (state, action) => {
             return { ...state, ...action.payload };
-        },
+        }
     }
 });
+
+export const selectWeather = (state) => state.weatherManager;
 
 // Exporting the actions
 export const { setSunny, setSnowing, setRaining, initWeather } = weatherSlice.actions;
