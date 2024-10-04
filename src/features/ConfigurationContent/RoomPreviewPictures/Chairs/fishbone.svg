@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="217.24mm" height="116.66mm" version="1.1" viewBox="0 0 217.24 116.66" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(6.3616 4.0893)" fill="#00c0ff" stroke="#000" stroke-width=".37118">
+    <g transform="rotate(90 65.425 105.85)">
+      <rect x="22.333" y="68.827" width="39.629" height="19.629" opacity=".996"/>
+      <g>
+        <rect transform="rotate(90)" x="49.198" y="-22.333" width="39.629" height="19.629" opacity=".996"/>
+        <rect x="22.333" y="49.198" width="39.629" height="19.629" opacity=".996"/>
+      </g>
+    </g>
+    <g transform="translate(3.4745 1.3363)">
+      <g transform="rotate(27.47 46.301 -103.9)">
+        <rect transform="rotate(-90)" x="-44.929" y="71.962" width="39.629" height="19.629" opacity=".996"/>
+        <rect x="91.591" y="5.2999" width="39.629" height="19.629" opacity=".996"/>
+      </g>
+      <g transform="rotate(27.47 -54.845 -79.181)">
+        <rect transform="rotate(-90)" x="-44.929" y="71.962" width="39.629" height="19.629" opacity=".996"/>
+        <rect x="91.591" y="5.2999" width="39.629" height="19.629" opacity=".996"/>
+      </g>
+    </g>
+    <g transform="matrix(-1 0 0 1 201.04 1.6036)">
+      <g transform="rotate(27.47 46.301 -103.9)">
+        <rect transform="rotate(-90)" x="-44.929" y="71.962" width="39.629" height="19.629" opacity=".996"/>
+        <rect x="91.591" y="5.2999" width="39.629" height="19.629" opacity=".996"/>
+      </g>
+      <g transform="rotate(27.47 -54.845 -79.181)">
+        <rect transform="rotate(-90)" x="-44.929" y="71.962" width="39.629" height="19.629" opacity=".996"/>
+        <rect x="91.591" y="5.2999" width="39.629" height="19.629" opacity=".996"/>
+      </g>
+    </g>
+  </g>
+</svg>

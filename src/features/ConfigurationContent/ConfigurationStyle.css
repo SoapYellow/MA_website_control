@@ -101,3 +101,51 @@
     color: var(--textcolor);
     margin-right: 14px;
 }
+
+/* ROOM MODULES SPECIFIC*/
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.radio-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.custom-radio .bp3-control-indicator {
+    background-color: var(--gray_2);
+}
+
+.radio-image {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 4px;
+    transition: transform 0.2s ease-in-out, filter 0.2s ease-in-out;
+}
+
+.tooltip-image {
+    width: 320px; 
+    height: 320px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.disabled-image {
+    filter: grayscale(100%);
+}
+
+.radio-image:hover {
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.picture-label {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--textcolor);
+}

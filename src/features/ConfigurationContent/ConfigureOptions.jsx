@@ -2,7 +2,7 @@ import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Slider, Checkbox, RadioGroup, Radio, Divider, Switch, InputGroup } from '@blueprintjs/core';
 import TeachRTooltip from "../../components/Tooltip/TeachRTooltip"
-import './ConfigureOptions.css';
+import './ConfigurationStyle.css';
 
 import {
     setNumStudents,
@@ -23,7 +23,7 @@ import {
     selectLogFileName,
     selectEventLogging,
     selectIsRecording,
-} from './ConfigurationSlice';
+} from './ConfigurationOptionsSlice';
 
 /**
  * ConfigureOptions is a React component that renders various configuration options 

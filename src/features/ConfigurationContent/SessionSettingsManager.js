@@ -16,7 +16,7 @@ import {
     setEventLogging,
     setIsRecording,
     resetDefaults
-} from './ConfigurationSlice';
+} from './ConfigurationOptionsSlice';
 import { selectNoiseLevel, changeNoiseLevel } from '../classState/studentsSlice';
 import { selectWeather, setSunny, setRaining, setSnowing } from '../SessionSettings/WeatherSlice';
 

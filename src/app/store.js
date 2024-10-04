@@ -11,7 +11,8 @@ import heatmapReducer from '../features/heatmap/heatmapSlice'
 import classSelectionReducer from '../features/classSelection/classSlice'
 import presentationReducer from '../features/presentation/presentationSlice'
 import recordSlice from '../features/replay/recordSlice'
-import configurationReducer from '../features/ConfigurationContent/ConfigurationSlice';
+import configurationReducer from '../features/ConfigurationContent/ConfigurationOptionsSlice';
+import roomModuleReducer from '../features/ConfigurationContent/ConfigureRoomModulesSlice'
 
 export default configureStore({
     reducer: {
@@ -27,6 +28,7 @@ export default configureStore({
         heatmap: heatmapReducer,
         classSelection: classSelectionReducer,
         presentation: presentationReducer,
-        configuration: configurationReducer
+        configuration: configurationReducer,
+        roomModules: roomModuleReducer
   },
 });

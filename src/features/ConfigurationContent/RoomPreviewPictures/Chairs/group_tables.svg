@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="209.17mm" height="110.32mm" version="1.1" viewBox="0 0 209.17 110.32" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(-.0023551 2.9021)" fill="#00c0ff" stroke="#000" stroke-width=".37118">
+    <g transform="translate(-2.0789 .56696)">
+      <g transform="translate(3.6228 2.6727)">
+        <rect x="8.644" y="4.415" width="39.629" height="19.629" opacity=".996"/>
+        <rect x="8.644" y="24.044" width="39.629" height="19.629" opacity=".996"/>
+        <rect transform="rotate(-90)" x="-43.673" y="48.273" width="39.629" height="19.629" opacity=".996"/>
+      </g>
+      <g transform="translate(3.8607 -4.2763)">
+        <rect x="28.035" y="61.311" width="39.629" height="19.629" opacity=".996"/>
+        <rect transform="rotate(90)" x="61.311" y="-28.035" width="39.629" height="19.629" opacity=".996"/>
+        <rect x="28.035" y="80.94" width="39.629" height="19.629" opacity=".996"/>
+      </g>
+    </g>
+    <g transform="translate(-2.0789 .56696)">
+      <g transform="translate(56.928 .69546)">
+        <rect transform="rotate(90)" x="6.0211" y="-104.51" width="39.629" height="19.629" opacity=".996"/>
+        <rect x="104.51" y="6.0211" width="39.629" height="19.629" opacity=".996"/>
+        <rect x="104.51" y="25.65" width="39.629" height="19.629" opacity=".996"/>
+      </g>
+      <g transform="matrix(-1 0 0 1 290.71 -3.9449)">
+        <rect transform="rotate(-90)" x="-100.61" y="90.338" width="39.629" height="19.629" opacity=".996"/>
+        <rect x="109.97" y="60.979" width="39.629" height="19.629" opacity=".996"/>
+        <rect x="109.97" y="80.608" width="39.629" height="19.629" opacity=".996"/>
+      </g>
+    </g>
+    <g transform="translate(-.1838 .56696)">
+      <g transform="translate(.40941 .57037)">
+        <rect x="84.376" y="6.3318" width="39.629" height="19.629" opacity=".996"/>
+        <rect x="84.376" y="25.961" width="39.629" height="19.629" opacity=".996"/>
+      </g>
+      <g transform="translate(144.39 -23.003)">
+        <rect x="-59.602" y="80.223" width="39.629" height="19.629" opacity=".996"/>
+        <rect x="-59.602" y="99.852" width="39.629" height="19.629" opacity=".996"/>
+      </g>
+    </g>
+  </g>
+</svg>
