@@ -1,24 +1,17 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
-    selectNumStudents,
-    selectUnrestLevel,
-    selectIsSilentWork,
-    selectInterventionType,
-    setNumStudents,
-    setUnrestLevel,
-    setIsSilentWork,
-    setInterventionType,
-    selectLogFileName,
-    selectEventLogging,
-    selectIsRecording,
-    setLogFileName,
-    setEventLogging,
-    setIsRecording,
-    resetDefaults
+    selectNumStudents, selectUnrestLevel, selectIsSilentWork,
+    selectInterventionType, setNumStudents, setUnrestLevel, setIsSilentWork,
+    setInterventionType, selectLogFileName, selectEventLogging, selectIsRecording,
+    setLogFileName, setEventLogging, setIsRecording, resetDefaults
 } from './ConfigurationOptionsSlice';
 import { selectNoiseLevel, changeNoiseLevel } from '../classState/studentsSlice';
 import { selectWeather, setSunny, setRaining, setSnowing } from '../SessionSettings/WeatherSlice';
+import {
+    selectChair, selectClassroom, selectFront, selectOutdoor, selectMessiness,
+    selectIsEnabled, loadRoomModuleOptions
+} from './ConfigureRoomModulesSlice';
 
 /**
  * SessionSettingsManager is a React component that handles session settings, allowing the user to:
@@ -31,7 +24,7 @@ import { selectWeather, setSunny, setRaining, setSnowing } from '../SessionSetti
 const SessionSettingsManager = () => {
     const dispatch = useDispatch();
 
-    // Get values from the Redux Store
+    // Get session options from the Redux Store
     const numStudents = useSelector(selectNumStudents);
     const unrestLevel = useSelector(selectUnrestLevel);
     const isSilentWork = useSelector(selectIsSilentWork);
@@ -44,12 +37,29 @@ const SessionSettingsManager = () => {
     const eventLogging = useSelector(selectEventLogging);
     const isRecording = useSelector(selectIsRecording);
 
+    // Get room module options from the Redux Store
+    const isEnabled = useSelector(selectIsEnabled);
+    const selectedChair = useSelector(selectChair);
+    const selectedClassroom = useSelector(selectClassroom);
+    const selectedFront = useSelector(selectFront);
+    const selectedOutdoor = useSelector(selectOutdoor);
+    const messiness = useSelector(selectMessiness);
+
     // Save current settings
     const saveSettings = () => {
         const weather = {
             isSunny: weatherState === 'sunny',
             isRaining: weatherState === 'raining',
             isSnowing: weatherState === 'snowing'
+        };
+
+        const roomModuleOptions = {
+            isEnabled,
+            chair: selectedChair,
+            classroom: selectedClassroom,
+            front: selectedFront,
+            outdoor: selectedOutdoor,
+            messiness,
         };
 
         const settings = {
@@ -62,6 +72,7 @@ const SessionSettingsManager = () => {
             logFileName,
             eventLogging,
             isRecording,
+            roomModuleOptions,
         };
 
         const jsonString = `data:text/json;charset=utf-8,${encodeURIComponent(JSON.stringify(settings))}`;
@@ -92,6 +103,10 @@ const SessionSettingsManager = () => {
                 dispatch(setLogFileName(settings.logFileName));
                 dispatch(setEventLogging(settings.eventLogging));
                 dispatch(setIsRecording(settings.isRecording));
+
+                if (settings.roomModuleOptions) {
+                    dispatch(loadRoomModuleOptions(settings.roomModuleOptions));
+                }
             };
             reader.readAsText(file);
         }

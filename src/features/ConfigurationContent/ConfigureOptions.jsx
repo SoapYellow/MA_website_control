@@ -75,7 +75,7 @@ const ConfigureOptions = () => {
                         content="How many students should be there?"
                         icon="info-sign"
                         iconColor="var(--highlight_1)"
-                        tooltipDirection="top" />
+                        tooltipDirection="right" />
                     <Slider
                         min={0}
                         max={30}
@@ -91,6 +91,11 @@ const ConfigureOptions = () => {
             <div className="config-section">
                 <div className="label-container">
                     <label>Unruhelevel / Level of unrest</label>
+                    <TeachRTooltip
+                        content="How restless should the class be? @Axel"
+                        icon="info-sign"
+                        iconColor="var(--highlight_1)"
+                        tooltipDirection="right" />
                     <Slider
                         min={0}
                         max={10}
@@ -111,12 +116,22 @@ const ConfigureOptions = () => {
                         onChange={(e) => dispatch(setIsSilentWork(e.target.checked))}
                         className="custom-checkbox"
                     />
+                    <TeachRTooltip
+                        content="What should the students do at the beginning?"
+                        icon="info-sign"
+                        iconColor="var(--highlight_1)"
+                        tooltipDirection="right" />
                 </label>
             </div>
 
             <div className="config-section">
                 <div className="label-container">
                     <label className="custom-label">Disruption intervention:</label>
+                    <TeachRTooltip
+                        content="What type of intervention detection should be used? @Axel"
+                        icon="info-sign"
+                        iconColor="var(--highlight_1)"
+                        tooltipDirection="right" />
                     <div className="switch-with-labels">
                         <span>Option A</span>
                         <Switch
@@ -151,7 +166,7 @@ const ConfigureOptions = () => {
 
             <div className="config-section">
                 <div className="label-container">
-                    <label className="custom-label">Noise Level:</label>
+                    <label className="custom-label">Noise Level (Volume?@Axel):</label>
                     <div className="volume-slider">
                         <Slider
                             min={0}
@@ -175,6 +190,11 @@ const ConfigureOptions = () => {
             <div className="config-section">
                 <div className="label-container">
                     <label className="custom-label">Log File Name:</label>
+                    <TeachRTooltip
+                        content="How should the measurement logs be named? Optional field. The date and time of the start of the measurement are always appended to prevent accidental over-saving."
+                        icon="info-sign"
+                        iconColor="var(--highlight_1)"
+                        tooltipDirection="right" />
                     <InputGroup
                         placeholder="Enter log file name"
                         value={logFileName}
@@ -194,7 +214,8 @@ const ConfigureOptions = () => {
                         <Radio label="Select All" value="all" />
                         <Radio label="Select None" value="none" />
                     </RadioGroup>
-                </div>                
+                </div>
+                <p className="custom-explanation">Files will be saved in: vr-klassenzimmer\Assets\StreamingAssets\Measurements\EventLogs</p>
             </div>
 
             <Divider />
@@ -205,9 +226,14 @@ const ConfigureOptions = () => {
             <div className="config-section">
                 <div className="label-container">
                     <label className="custom-label">Use record function:</label>
+                    <TeachRTooltip
+                        content="Some fancy Explanation. @Stephen"
+                        icon="info-sign"
+                        iconColor="var(--highlight_1)"
+                        tooltipDirection="right" />
                     <Checkbox
                         checked={isRecording}
-                        label="Start Recording"
+                        label="Start Recording immediately"
                         onChange={(e) => dispatch(setIsRecording(e.target.checked))}
                     />
                 </div>

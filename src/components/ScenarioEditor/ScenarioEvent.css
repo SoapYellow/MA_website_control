@@ -1,0 +1,41 @@
+/* ScenarioEventStyle.css */
+@import '../../constants/ColorCodes.css';
+
+.scenario-event {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background-color: var(--background);
+    border-radius: 4px;
+    margin-bottom: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.sound-style {
+    background-color: var(--highlight_2);
+}
+
+.animation-style {
+    background-color: var(--highlight_1);
+}
+
+.event-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+    .event-section label {
+        font-size: 12px;
+        color: var(--textcolor);
+        margin-bottom: 5px;
+    }
+
+    .event-section .bp5-button {
+        align-self: flex-end;
+    }
+
+.action-icons {
+    display: flex;
+    align-items: center;
+}

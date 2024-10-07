@@ -2,15 +2,15 @@
   "ExpandedNodes": [
     "",
     "\\src",
-    "\\src\\components",
-    "\\src\\components\\MenuBar",
+    "\\src\\app",
     "\\src\\features",
-    "\\src\\features\\classState",
+    "\\src\\features\\classSelection",
+    "\\src\\features\\classSelection\\thumbnails\\chairs",
+    "\\src\\features\\classSelection\\WeatherSelection\\WeatherCustomize",
     "\\src\\features\\ConfigurationContent",
-    "\\src\\features\\SessionSettings",
-    "\\src\\features\\websocket",
-    "\\src\\pages"
+    "\\src\\features\\ConfigurationContent\\RoomPreviewPictures",
+    "\\src\\features\\presentation"
   ],
-  "SelectedNode": "\\src\\features\\SessionSettings\\Weather.jsx",
+  "SelectedNode": "\\src\\features\\ConfigurationContent\\ConfigureRoomModules.jsx",
   "PreviewInSolutionExplorer": false
 }

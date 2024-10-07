@@ -49,8 +49,8 @@ const ConfigureRoomModules = () => {
 
             <h6 className="custom-heading">Chair Configuration</h6>
             <div className="config-section">
-                <div className="label-container"> {/*remove?*/}
-                    <label className="custom-label">Chair Configuration:</label> {/*remove?*/}
+                {/*<div className="label-container">*/}
+                {/*<label className="custom-label">Chair Configuration:</label>*/}
                     <RadioGroup
                         className="radio-group"
                         selectedValue={selectedChair}
@@ -83,7 +83,7 @@ const ConfigureRoomModules = () => {
                             </Radio>
                         ))}
                     </RadioGroup>
-                </div>
+                    {/*</div>*/}
             </div>
 
             <h6 className="custom-heading">Classroom Configuration</h6>
@@ -195,7 +195,7 @@ const ConfigureRoomModules = () => {
             </div>
 
             <h6 className="custom-heading">Messiness</h6>
-            <div className="config-section">
+            <div className="config-section" style={{ maxWidth: "500px" }}>
                 <Slider
                     className="custom-slider"
                     min={0}
@@ -205,6 +205,10 @@ const ConfigureRoomModules = () => {
                     value={messiness}
                     onChange={(value) => dispatch(setMessiness(value))}
                     disabled={!isEnabled}
+                    labelRenderer={(value) => {
+                        const labels = ['clean', 'low', 'medium', 'high'];
+                        return labels[value];
+                    }}
                 />
             </div>
         </div>

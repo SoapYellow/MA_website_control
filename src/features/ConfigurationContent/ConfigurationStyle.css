@@ -102,6 +102,21 @@
     margin-right: 14px;
 }
 
+.custom-explanation{
+    font-style: italic;
+    font-size: 12px;
+    color: var(--gray_2);
+    margin-top: 5px;
+    margin-bottom: 0px;
+    padding: 0;
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
 /* ROOM MODULES SPECIFIC*/
 .radio-group {
     display: flex;
