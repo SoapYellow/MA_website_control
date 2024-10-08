@@ -115,7 +115,9 @@ const ConfigureScenario = () => {
     return (
         <div className="config-options-container">
             <div className="config-section button-group">
+                {/* NEW */}
                 <Button onClick={handleNewScenario}>New Scenario</Button>
+
                 {/* LOAD */}
                 <input
                     type="file"
@@ -127,6 +129,8 @@ const ConfigureScenario = () => {
                 <Button onClick={() => document.getElementById('file-input').click()}>
                     Load Scenario
                 </Button>
+
+                {/* SAVE */}
                 <Button onClick={handleSaveScenario}>Save Scenario</Button>
             </div>
             <p className="custom-explanation">
@@ -151,6 +155,20 @@ const ConfigureScenario = () => {
             {showScenarioEditor && (
                 <div className="config-section" style={{ justifyContent: "flex-end" }}>
                     <Button onClick={addScenarioEvent}>Add Scenario Event</Button>
+                    <div style={{ display: "flex", flexDirection: "row", justifyContent: "space-between", marginTop: "23px", marginBottom: "0px" }}>
+                        <Divider />
+                        <p>Label 1</p>
+                        <Divider/>
+                        <p>Label 2</p>
+                        <Divider />
+                        <p>Label 3</p>
+                        <Divider />
+                        <p>Label 4</p>
+                        <Divider />
+                        <p>Label 5</p>
+                        <Divider />
+                    </div>
+                    <Divider/>
 
                     <DragDropContext onDragEnd={handleOnDragEnd}>
                         <Droppable droppableId="scenarioEvents">

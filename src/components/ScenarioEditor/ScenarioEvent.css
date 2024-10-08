@@ -1,25 +1,33 @@
 /* ScenarioEventStyle.css */
 @import '../../constants/ColorCodes.css';
 
-.scenario-event {
+.scenario-event.sound, 
+.scenario-event.animation {
     display: flex;
     gap: 10px;
     padding: 10px;
     background-color: var(--background);
+    color: var(--textcolor);
     border-radius: 4px;
     margin-bottom: 10px;
     transition: background-color 0.3s ease;
 }
 
-.sound-style {
-    background-color: var(--highlight_2);
+.scenario-event.sound {
+    background-color: var(--background);
+    /*border: 2px solid var(--highlight_5);*/
+    /*box-shadow: var(--gray_2) 14px 0px 23px inset;*/
+    box-shadow: 5px 5px 3px 3px rgba(#{var(--gray_1)}, .2);
 }
 
-.animation-style {
-    background-color: var(--highlight_1);
+.scenario-event.animation {
+    background-color: var(--background);
+    border: 5px ridge var(--highlight_2);
+    /*box-shadow: var(--gray_2) 5px 23px 14px inset;*/
 }
 
-.event-section {
+
+/*.event-section {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -29,13 +37,34 @@
         font-size: 12px;
         color: var(--textcolor);
         margin-bottom: 5px;
-    }
+    }S
 
     .event-section .bp5-button {
         align-self: flex-end;
-    }
+    }*/
 
 .action-icons {
     display: flex;
     align-items: center;
+    color: var(--gray_2) !important;
+}
+
+.event-item{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0px 5px 0px 0px;
+}
+
+.item-label{
+    font-size: 10px;
+    color: var(--textcolor);
+    margin: 0px 0px 5px 0px;
+}
+
+.delete-event-button,
+delete-event-button  svg{
+    color: var(--gray_1) !important;
+    background-color: var(--background) !important;
+    border: 2px solid var(--highlight_3);
 }
