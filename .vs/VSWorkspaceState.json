@@ -1,16 +1,16 @@
 {
   "ExpandedNodes": [
     "",
+    "\\public",
     "\\src",
-    "\\src\\components",
-    "\\src\\components\\CollapsibleSection",
-    "\\src\\components\\ScenarioEditor",
+    "\\src\\app",
     "\\src\\constants",
     "\\src\\features",
     "\\src\\features\\ConfigurationContent",
     "\\src\\features\\ConfigurationContent\\RoomPreviewPictures",
+    "\\src\\features\\ConfigurationContent\\RoomPreviewPictures\\Chairs",
     "\\src\\features\\presentation"
   ],
-  "SelectedNode": "\\src\\constants\\ColorCodes.css",
+  "SelectedNode": "\\src\\features\\ConfigurationContent\\RoomPreviewPictures\\Chairs\\fishbone.jpg",
   "PreviewInSolutionExplorer": false
 }

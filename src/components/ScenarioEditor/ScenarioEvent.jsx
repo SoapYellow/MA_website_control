@@ -13,6 +13,8 @@ const ScenarioEvent = ({ event, onChange, onDelete }) => {
 
     return (
         <div className={`scenario-event ${actionType}`}>
+            <div className={`event-background ${actionType}`}>
+            </div>
             <div className="event-item">
                 <Icon
                     icon="drag-handle-vertical"

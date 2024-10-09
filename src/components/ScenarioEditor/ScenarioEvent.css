@@ -1,70 +1,68 @@
 /* ScenarioEventStyle.css */
 @import '../../constants/ColorCodes.css';
 
-.scenario-event.sound, 
-.scenario-event.animation {
+.scenario-event {
     display: flex;
     gap: 10px;
     padding: 10px;
-    background-color: var(--background);
+    background-color: transparent;
     color: var(--textcolor);
-    border-radius: 4px;
+    border-radius: 14px;
     margin-bottom: 10px;
     transition: background-color 0.3s ease;
+    box-shadow: 2px 2px 2px 2px var(--gray_1);
+    position: relative;
 }
 
-.scenario-event.sound {
-    background-color: var(--background);
-    /*border: 2px solid var(--highlight_5);*/
-    /*box-shadow: var(--gray_2) 14px 0px 23px inset;*/
-    box-shadow: 5px 5px 3px 3px rgba(#{var(--gray_1)}, .2);
+.event-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    border-radius: 14px;
+    opacity: 0.32;
 }
 
-.scenario-event.animation {
-    background-color: var(--background);
-    border: 5px ridge var(--highlight_2);
-    /*box-shadow: var(--gray_2) 5px 23px 14px inset;*/
+.event-background.sound {
+    background-color: var(--highlight_5);
 }
 
-
-/*.event-section {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-    .event-section label {
-        font-size: 12px;
-        color: var(--textcolor);
-        margin-bottom: 5px;
-    }S
-
-    .event-section .bp5-button {
-        align-self: flex-end;
-    }*/
+    .event-background.animation {
+        background-color: var(--highlight_3);
+    }
 
 .action-icons {
     display: flex;
     align-items: center;
     color: var(--gray_2) !important;
+    z-index: 2;
+    position: relative;
 }
 
-.event-item{
+.event-item {
     display: flex;
     flex-direction: column;
     justify-content: center;
     margin: 0px 5px 0px 0px;
+    z-index: 2;
+    position: relative;
 }
 
-.item-label{
+.item-label {
     font-size: 10px;
     color: var(--textcolor);
     margin: 0px 0px 5px 0px;
+    z-index: 2;
+    position: relative;
 }
 
 .delete-event-button,
-delete-event-button  svg{
+delete-event-button svg {
     color: var(--gray_1) !important;
     background-color: var(--background) !important;
     border: 2px solid var(--highlight_3);
+    z-index: 2;
+    position: relative;
 }

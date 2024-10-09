@@ -157,15 +157,15 @@ const ConfigureScenario = () => {
                     <Button onClick={addScenarioEvent}>Add Scenario Event</Button>
                     <div style={{ display: "flex", flexDirection: "row", justifyContent: "space-between", marginTop: "23px", marginBottom: "0px" }}>
                         <Divider />
-                        <p>Label 1</p>
+                        <p>Starting Time [sec]</p>
                         <Divider/>
-                        <p>Label 2</p>
+                        <p>Target</p>
                         <Divider />
-                        <p>Label 3</p>
+                        <p>Type</p>
                         <Divider />
-                        <p>Label 4</p>
+                        <p>Filename</p>
                         <Divider />
-                        <p>Label 5</p>
+                        <p>Duration [sec]</p>
                         <Divider />
                     </div>
                     <Divider/>
