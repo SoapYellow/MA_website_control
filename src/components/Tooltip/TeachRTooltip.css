@@ -3,11 +3,12 @@
 
 .custom-tooltip {
     max-width: 200px;
-    margin-right: 5px;
+    margin-right: 2px;
+    margin-left: 2px;
 }
 
 .custom-icon {
-    margin: 0 5px;
+    margin: 0 1px;
 }
 
 .bp5-tooltip {

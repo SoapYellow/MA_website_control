@@ -9,13 +9,11 @@ const ScenarioEvent = ({ event, onChange, onDelete }) => {
         onChange({ ...event, [field]: value });
     };
 
-    const backgroundColor = actionType === 'sound' ? '#D1E8FF' : '#F4E1D2';
-
     return (
         <div className={`scenario-event ${actionType}`}>
             <div className={`event-background ${actionType}`}>
             </div>
-            <div className="event-item">
+            <div className="event-item drag">
                 <Icon
                     icon="drag-handle-vertical"
                     intent='none'
@@ -23,17 +21,15 @@ const ScenarioEvent = ({ event, onChange, onDelete }) => {
                 />
             </div>
 
-            <div className="event-item">
-                <label className="item-label">Time [sec]</label>
+            <div className="event-item time">
                 <InputGroup
-                    placeholder="Time"
+                    placeholder="Start"
                     value={time}
                     onChange={(e) => handleFieldChange('time', e.target.value)}
                 />
             </div>
             
-            <div className="event-item">
-                <label className="item-label">Target</label>
+            <div className="event-item target">
                 <InputGroup
                     placeholder="Target"
                     value={target}
@@ -41,8 +37,7 @@ const ScenarioEvent = ({ event, onChange, onDelete }) => {
                 />
             </div>
 
-            <div className="event-item">
-                <label className="item-label">Typ</label>
+            <div className="event-item action-type">
                 <div className="action-icons">
                     <Icon
                         icon="volume-up"
@@ -58,8 +53,7 @@ const ScenarioEvent = ({ event, onChange, onDelete }) => {
                     />
                 </div>
             </div>
-            <div className="event-item">
-                <label className="item-label">Filename</label>
+            <div className="event-item action-value">
                 {actionType === 'sound' ? (
                     <InputGroup
                         placeholder="Sound File"
@@ -75,8 +69,7 @@ const ScenarioEvent = ({ event, onChange, onDelete }) => {
                 )}
             </div>
            
-            <div className="event-item">
-                <label className="item-label">Duration</label>
+            <div className="event-item duration">
                 <InputGroup
                     placeholder="Duration"
                     value={duration}
@@ -84,7 +77,7 @@ const ScenarioEvent = ({ event, onChange, onDelete }) => {
                 />
             </div>
 
-            <div className="event-item">
+            <div className="event-item delete">
                 <Button className="delete-event-button" intent="none" onClick={onDelete} icon="trash"/>
             </div>
         </div>

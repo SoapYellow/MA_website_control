@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { Button, InputGroup, Divider } from '@blueprintjs/core';
+import { Button, InputGroup, Divider, Icon } from '@blueprintjs/core';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
+import TeachRTooltip from "../../components/Tooltip/TeachRTooltip"
 import ScenarioEvent from "../../components/ScenarioEditor/ScenarioEvent";
 import './ConfigurationStyle.css';
 
@@ -45,6 +46,7 @@ const ConfigureScenario = () => {
         setScenarioName("");
         setEvents([]);
         setShowScenarioEditor(true);
+        addScenarioEvent();
     };
 
     const handleLoadScenario = (event) => {
@@ -114,9 +116,27 @@ const ConfigureScenario = () => {
 
     return (
         <div className="config-options-container">
+            <div className="custom-heading">
+                Manage Scenarios
+            </div>
+            <p className="custom-explanation">
+                This page is dedicated to the management of scenarios. You can create new scenarios or edit existing scenarios. Scenarios are always saved locally as *.xml files. During a session, you can then select all scenarios saved in:
+            </p>
+            <p className="custom-explanation">
+                vr-klassenzimmer\Assets\StreamingAssets\Config~\sequence.
+            </p>
+
+            <Divider/>
+
             <div className="config-section button-group">
                 {/* NEW */}
-                <Button onClick={handleNewScenario}>New Scenario</Button>
+                <p className="button-with-left-icon">
+                    <Button onClick={handleNewScenario}>
+                        <Icon icon="new-object" style={{ marginRight: "5px" }} />
+                        New Scenario
+                    </Button>
+                </p>
+                
 
                 {/* LOAD */}
                 <input
@@ -126,19 +146,24 @@ const ConfigureScenario = () => {
                     style={{ display: 'none' }}
                     onChange={handleLoadScenario}
                 />
-                <Button onClick={() => document.getElementById('file-input').click()}>
-                    Load Scenario
-                </Button>
-
+                <p className="button-with-left-icon">
+                    <Button onClick={() => document.getElementById('file-input').click()}>
+                        <Icon icon="import" style={{ marginRight: "5px" }} />
+                        Load Scenario
+                    </Button>
+                </p>
                 {/* SAVE */}
-                <Button onClick={handleSaveScenario}>Save Scenario</Button>
+                <p className="button-with-left-icon">
+                    <Button onClick={handleSaveScenario}>
+                        <Icon icon="floppy-disk" style={{ marginRight: "5px" }} />
+                        Save Scenario
+                    </Button>
+                </p>
             </div>
-            <p className="custom-explanation">
-                Scenarios are usually saved in: vr-klassenzimmer\Assets\StreamingAssets\Config~\sequence
-            </p>
 
             <Divider />
 
+            {/* NAME */}
             {showScenarioEditor && (
                 <div className="config-section">
                     <label className="custom-label">Scenario Name</label>
@@ -147,29 +172,98 @@ const ConfigureScenario = () => {
                         onChange={(e) => setScenarioName(e.target.value)}
                         placeholder="Enter scenario name"
                     />
-                    <Divider />
+                    {/*<Divider />*/}
                 </div>
             )}
 
-            {/* Drag & Drop Context for Scenario Events */}
+            {/* ADD Event */}
             {showScenarioEditor && (
                 <div className="config-section" style={{ justifyContent: "flex-end" }}>
-                    <Button onClick={addScenarioEvent}>Add Scenario Event</Button>
-                    <div style={{ display: "flex", flexDirection: "row", justifyContent: "space-between", marginTop: "23px", marginBottom: "0px" }}>
-                        <Divider />
-                        <p>Starting Time [sec]</p>
-                        <Divider/>
-                        <p>Target</p>
-                        <Divider />
-                        <p>Type</p>
-                        <Divider />
-                        <p>Filename</p>
-                        <Divider />
-                        <p>Duration [sec]</p>
-                        <Divider />
-                    </div>
-                    <Divider/>
+                    <p className="add-button" >
+                        <Button onClick={addScenarioEvent}>
+                            <Icon icon="add" style={{ marginRight: "5px"}} />
+                            Scenario Event
+                        </Button>
+                    </p>
 
+                    {/* HEADLINE */}
+                    <div style={{ display: "flex", flexDirection: "row", justifyContent: "center", alignItems: "center", fontSize: "12px", columnGap: "5px", marginBottom:"14px" }}>
+                        <p className="header-item" style={{ width: "2%", color: "transparent" }}>.</p> {/* Drag Icon space */}
+                        <p className="header-item" style={{ width: "12%" }}>
+                            Start
+                            <TeachRTooltip
+                                content=
+                                <div style={{width: "250px"}}>
+                                    <p>The time t (in seconds) at which the event should start.</p>
+                                    <p>The value is specified as an integer.</p>
+                                    <p>As soon as the scenario is started, the specified action is triggered automatically t seconds later.</p>
+                                    </div>
+                                icon="info-sign"
+                                iconColor="var(--highlight_1)"
+                                tooltipDirection="top" />
+                        </p>
+                        <p className="header-item" style={{ width: "23%" }}>
+                            Target
+                            <TeachRTooltip
+                                content=
+                                    <div>
+                                        <p>The target that should play the <b>audio</b> file (enviroment, students) or the <b>animation</b> (<u>students only</u>).</p>
+                                        <p>Options:</p>
+                                        <ul>
+                                            <li>enviroment: invisible GameObject inside the classroom</li>
+                                            <li>[01L] : A single student</li>
+                                            <li>[01l, 05R, 02R]: A crowd of students</li>
+                                            <li>random: A random student</li>
+                                            <li>all: All students</li>
+                                        </ul>
+                                    </div>
+                                icon="info-sign"
+                                iconColor="var(--highlight_1)"
+                                tooltipDirection="top" />
+                        </p>
+                        <p className="header-item" style={{ width: "12%" }}>
+                            Type
+                            <TeachRTooltip
+                                content=
+                                <div style={{ width: "250px" }}>
+                                    Select whether an audio file or an animation is to be used by clicking on the corresponding icon.
+                                </div>
+                                icon="info-sign"
+                                iconColor="var(--highlight_1)"
+                                tooltipDirection="top" />
+                        </p>
+                        <p className="header-item" style={{ width: "30%"}}>
+                            Filename
+                            <TeachRTooltip
+                                content=
+                                <div style={{ width: "250px" }}>
+                                    <p>Enter the audio file name (without extension) or the name of the animation.</p>
+                                    <p>When saving, the tags <b>sound:</b> or <b>anim:</b> are automatically placed in front of the file name.</p>
+                                    <p>When loading an xml file, the <b>sound:</b> or <b>anim:</b> tags are automatically removed.</p>
+                                </div>
+                                icon="info-sign"
+                                iconColor="var(--highlight_1)"
+                                tooltipDirection="top" />
+                        </p>
+                        <p className="header-item" style={{ width: "15%" }}>
+                            Duration
+                            <TeachRTooltip
+                                content=
+                                <div>
+                                    <p>The Duration t (in seconds) is an optional specification (integer).</p>
+                                    <p>If the value t = 0, the audio file or animation is played until its end.</p>
+                                    <p>If, on the other hand, a value t <span>&gt;</span> 0 is specified, the event is automatically ended after t seconds.</p>
+                                </div>
+                                icon="info-sign"
+                                iconColor="var(--highlight_1)"
+                                tooltipDirection="top" />
+                        </p>
+                        <p className="header-item" style={{ width: "6%", color: "transparent" }}>.</p> {/* Delete Button space */}
+                    </div>
+
+                    {/*<Divider/>*/}
+
+                    {/* Drag & Drop Context for Scenario Events */}
                     <DragDropContext onDragEnd={handleOnDragEnd}>
                         <Droppable droppableId="scenarioEvents">
                             {(provided) => (

@@ -3,8 +3,9 @@
 
 .scenario-event {
     display: flex;
-    gap: 10px;
-    padding: 10px;
+    column-gap: 5px;
+    padding-bottom: 10px;
+    padding-top: 10px;
     background-color: transparent;
     color: var(--textcolor);
     border-radius: 14px;
@@ -43,20 +44,21 @@
 
 .event-item {
     display: flex;
+    /*    flex: 1;*/
     flex-direction: column;
     justify-content: center;
-    margin: 0px 5px 0px 0px;
+    margin: 0px 1px 0px 0px;
     z-index: 2;
     position: relative;
 }
 
-.item-label {
-    font-size: 10px;
-    color: var(--textcolor);
-    margin: 0px 0px 5px 0px;
-    z-index: 2;
-    position: relative;
-}
+    .event-item.drag { width: 2%; }
+    .event-item.time { width: 12%; }
+    .event-item.target { width: 23%; }
+    .event-item.action-type { width: 12%; align-items: center; }
+    .event-item.action-value {width: 30%; }
+    .event-item.duration { width: 15%; }
+    .event-item.delete { width: 6%; }
 
 .delete-event-button,
 delete-event-button svg {
