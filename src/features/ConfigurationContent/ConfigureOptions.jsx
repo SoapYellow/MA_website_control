@@ -9,7 +9,6 @@ import {
     setUnrestLevel,
     setIsSilentWork,
     setInterventionType,
-    setWeather,
     setNoiseLevel,
     setLogFileName,
     setEventLogging,
@@ -18,12 +17,13 @@ import {
     selectUnrestLevel,
     selectIsSilentWork,
     selectInterventionType,
-    selectWeather,
     selectNoiseLevel,
     selectLogFileName,
     selectEventLogging,
     selectIsRecording,
 } from './ConfigurationOptionsSlice';
+
+import { setWeatherPreset, selectWeatherPreset } from '../SessionSettings/WeatherSlice'
 
 /**
  * ConfigureOptions is a React component that renders various configuration options 
@@ -54,7 +54,7 @@ const ConfigureOptions = () => {
     const safeNumStudents = Number.isFinite(numStudents) ? numStudents : 1;
     const safeUnrestLevel = Number.isFinite(unrestLevel) ? unrestLevel : 0;
 
-    const weather = useSelector(selectWeather);
+    const weatherPreset = useSelector(selectWeatherPreset);
     const noiseLevel = useSelector(selectNoiseLevel);
     const logFileName = useSelector(selectLogFileName);
     const eventLogging = useSelector(selectEventLogging);
@@ -153,8 +153,8 @@ const ConfigureOptions = () => {
                 <div className="label-container">
                     <label className="custom-label">Weather:</label>
                     <RadioGroup
-                        onChange={(e) => dispatch(setWeather(e.target.value))}
-                        selectedValue={weather}
+                        onChange={(e) => dispatch(setWeatherPreset(e.target.value))}
+                        selectedValue={weatherPreset}
                         inline={true}
                     >
                         <Radio label="Sunny" value="sunny" />

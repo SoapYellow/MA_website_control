@@ -24,7 +24,7 @@ export default configureStore({
         behaviourControls: behaviourControlsReducer,
         replay: replayReducer,
         record: recordSlice,
-        weather: weatherReducer,
+        weatherManager: weatherReducer,
         heatmap: heatmapReducer,
         classSelection: classSelectionReducer,
         presentation: presentationReducer,

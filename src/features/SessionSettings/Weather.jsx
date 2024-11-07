@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Icon } from '@blueprintjs/core';
-import { setSunny, setRaining, setSnowing } from './WeatherSlice';
+import { setWeather, initWeather } from './WeatherSlice';
 import { emit } from '../websocket/websocketSlice'
 import './Weather.css';
 
@@ -27,58 +27,36 @@ import './Weather.css';
  */
 const Weather = () => {
     const dispatch = useDispatch();
-    const weatherState = useSelector((state) => state.weather || {});
-    const { isSunny, isRaining, isSnowing } = weatherState;
-    const [selectedWeather, setSelectedWeather] = useState('sunny');
+    const weather = useSelector((state) => state.weatherManager.weather);
+    const weatherPreset = useSelector((state) => state.weatherManager.weatherPreset);
 
-    // Set the selected weather depending on the state in the Redux Store
+    // On component mount, initialize the session weather to the preset
     useEffect(() => {
-        if (isSunny) {
-            setSelectedWeather('sunny');
-        } else if (isRaining) {
-            setSelectedWeather('raining');
-        } else if (isSnowing) {
-            setSelectedWeather('snowing');
-        }
-    }, [isSunny, isRaining, isSnowing]);
+        dispatch(initWeather());
+    }, [dispatch]);
 
     // change the weather in the store and send the change to Unity if one of the buttons is used
-    const handleWeatherChange = (weather) => {
-        setSelectedWeather(weather);
-        switch (weather) {
-            case 'sunny':
-                dispatch(setSunny());
-                emit({ type: 'manageWeather', command: 'sunny' })
-                break;
-            case 'raining':
-                dispatch(setRaining());
-                emit({ type: 'manageWeather', command: 'raining' })
-                break;
-            case 'snowing':
-                dispatch(setSnowing());
-                emit({ type: 'manageWeather', command: 'snowing' })
-                break;
-            default:
-                break;
-        }
+    const handleWeatherChange = (newWeather) => {
+        dispatch(setWeather(newWeather));  // Update session weather only
+        emit({ type: 'manageWeather', command: newWeather });
     };
 
     return (
         <div className="weather-container">
             <div
-                className={`weather-icon ${selectedWeather === 'sunny' ? 'active' : ''}`}
+                className={`weather-icon ${weather === 'sunny' ? 'active' : ''}`}
                 onClick={() => handleWeatherChange('sunny')}
             >
                 <Icon icon="flash" iconSize={32} />
             </div>
             <div
-                className={`weather-icon ${selectedWeather === 'raining' ? 'active' : ''}`}
+                className={`weather-icon ${weather === 'raining' ? 'active' : ''}`}
                 onClick={() => handleWeatherChange('raining')}
             >
                 <Icon icon="rain" iconSize={32} />
             </div>
             <div
-                className={`weather-icon ${selectedWeather === 'snowing' ? 'active' : ''}`}
+                className={`weather-icon ${weather === 'snowing' ? 'active' : ''}`}
                 onClick={() => handleWeatherChange('snowing')}
             >
                 <Icon icon="snowflake" iconSize={32} />

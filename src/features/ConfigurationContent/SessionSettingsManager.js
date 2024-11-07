@@ -7,7 +7,7 @@ import {
     setLogFileName, setEventLogging, setIsRecording, resetDefaults
 } from './ConfigurationOptionsSlice';
 import { selectNoiseLevel, changeNoiseLevel } from '../classState/studentsSlice';
-import { selectWeather, setSunny, setRaining, setSnowing } from '../SessionSettings/WeatherSlice';
+import { selectWeatherPreset, setWeatherPreset, setWeather } from '../SessionSettings/WeatherSlice';
 import {
     selectChair, selectClassroom, selectFront, selectOutdoor, selectMessiness,
     selectIsEnabled, loadRoomModuleOptions
@@ -31,7 +31,9 @@ const SessionSettingsManager = () => {
     const interventionType = useSelector(selectInterventionType);
 
     const noiseLevel = useSelector(selectNoiseLevel);
-    const weatherState = useSelector(selectWeather);
+
+    const weatherPreset = useSelector(selectWeatherPreset);
+    const weather = useSelector((state) => state.weatherManager.weather);
 
     const logFileName = useSelector(selectLogFileName);
     const eventLogging = useSelector(selectEventLogging);
@@ -47,12 +49,6 @@ const SessionSettingsManager = () => {
 
     // Save current settings
     const saveSettings = () => {
-        const weather = {
-            isSunny: weatherState === 'sunny',
-            isRaining: weatherState === 'raining',
-            isSnowing: weatherState === 'snowing'
-        };
-
         const roomModuleOptions = {
             isEnabled,
             chair: selectedChair,
@@ -68,7 +64,7 @@ const SessionSettingsManager = () => {
             isSilentWork,
             interventionType,
             noiseLevel,
-            weather,
+            weatherPreset,
             logFileName,
             eventLogging,
             isRecording,
@@ -95,10 +91,7 @@ const SessionSettingsManager = () => {
                 dispatch(setInterventionType(settings.interventionType));
                 dispatch(changeNoiseLevel(settings.noiseLevel));
 
-                const weather = settings.weather;
-                if (weather.isSunny) dispatch(setSunny());
-                if (weather.isRaining) dispatch(setRaining());
-                if (weather.isSnowing) dispatch(setSnowing());
+                dispatch(setWeatherPreset(settings.weatherPreset));
 
                 dispatch(setLogFileName(settings.logFileName));
                 dispatch(setEventLogging(settings.eventLogging));

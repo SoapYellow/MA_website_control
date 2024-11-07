@@ -40,7 +40,7 @@ const SidebarMenu = () => {
     const menuItems = [
         { to: "/scenario", label: "Scenario", disabled: false },
         { to: "/replay", label: "Record/Replay", disabled: !reduceReplay },
-        { to: "/Weather", label: "Weather", disabled: false },
+        { to: "/Weather", label: "Weather", disabled: true },
         { to: "/classSelection", label: "Class Selection", disabled: false },
         { to: "/heatmap", label: "Heatmap", disabled: false },
         { to: "/presentation", label: "Presentation", disabled: !availableHandlers.syncSlide },

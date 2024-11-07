@@ -5,7 +5,7 @@ import { updateReplayFiles, setLengthReplay, throwError, receiveRecording } from
 import { setPaused, setTime } from '../replay/replaySlice'
 import { changeSlide } from '../presentation/presentationSlice'
 import { setImpulseButtonText } from '../behaviourControls/behaviourControlsSlice'
-import { setSunny, setRaining, setSnowing } from '../SessionSettings/WeatherSlice';
+import { setWeather } from '../SessionSettings/WeatherSlice';
 import { setVolume } from '../classState/studentsSlice'; // contains Volume methods?!
 
 
@@ -116,20 +116,12 @@ const messageHandlers = dispatch => ({
     setWeatherByUnity: (payload) => {
         console.log('Received weather update from Unity:', payload);
         const { command } = payload;
-        // Forward the weather event to WeatherSlice.js:
-        switch (command) {
-            case 'Dry':
-                dispatch(setSunny());
-                break;
-            case 'Rain':
-                dispatch(setRaining());
-                break;
-            case 'Snow':
-                dispatch(setSnowing());
-                break;
-            default:
-                console.error('Unknown weather command:', command);
+        
+        if (!['sunny', 'raining', 'snowing'].includes(command)) {
+            console.error('Unknown weather command:', command);
         }
+
+        dispatch(setWeather(command));
     },
     setVolumeByUnity: (payload) => {
         dispatch(setVolume(payload))
