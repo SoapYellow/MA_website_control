@@ -1,11 +1,14 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
-    selectNumStudents, selectUnrestLevel, selectIsSilentWork,
-    selectInterventionType, setNumStudents, setUnrestLevel, setIsSilentWork,
-    setInterventionType, selectLogFileName, selectEventLogging, selectIsRecording,
-    setLogFileName, setEventLogging, setIsRecording, resetDefaults
+    setNumStudentsPreset, setUnrestLevelPreset, setIsSilentWorkPreset, setInterventionTypePreset, setVolumePreset,
+    setLogFileNamePreset, setUseEventLoggingPreset, setEnableAllScriptsPreset, setDisableAllScriptsPreset,
+    setUseSpeechToolsPreset, resetDefaults,
+    selectNumStudentsPreset, selectUnrestLevelPreset, selectIsSilentWorkPreset, selectInterventionTypePreset, selectVolumePreset,
+    selectLogFileNamePreset, selectUseEventLoggingPreset, selectEnableAllScriptsPreset, selectDisableAllScriptsPreset,
+    selectUseSpeechToolsPreset
 } from './ConfigurationOptionsSlice';
+
 import { selectNoiseLevel, changeNoiseLevel } from '../classState/studentsSlice';
 import { selectWeatherPreset, setWeatherPreset, setWeather } from '../SessionSettings/WeatherSlice';
 import {
@@ -25,19 +28,22 @@ const SessionSettingsManager = () => {
     const dispatch = useDispatch();
 
     // Get session options from the Redux Store
-    const numStudents = useSelector(selectNumStudents);
-    const unrestLevel = useSelector(selectUnrestLevel);
-    const isSilentWork = useSelector(selectIsSilentWork);
-    const interventionType = useSelector(selectInterventionType);
+    const numStudents = useSelector(selectNumStudentsPreset);
+    const unrestLevel = useSelector(selectUnrestLevelPreset);
+    const isSilentWork = useSelector(selectIsSilentWorkPreset);
+    const interventionType = useSelector(selectInterventionTypePreset);
 
     const noiseLevel = useSelector(selectNoiseLevel);
+    const volume = useSelector(selectVolumePreset);
 
     const weatherPreset = useSelector(selectWeatherPreset);
     const weather = useSelector((state) => state.weatherManager.weather);
 
-    const logFileName = useSelector(selectLogFileName);
-    const eventLogging = useSelector(selectEventLogging);
-    const isRecording = useSelector(selectIsRecording);
+    const logFileName = useSelector(selectLogFileNamePreset);
+    const useEventLogging = useSelector(selectUseEventLoggingPreset);
+    const enableAllScripts = useSelector(selectEnableAllScriptsPreset);
+    const disableAllScripts = useSelector(selectDisableAllScriptsPreset);
+    const useSpeechTools = useSelector(selectUseSpeechToolsPreset);
 
     // Get room module options from the Redux Store
     const isEnabled = useSelector(selectIsEnabled);
@@ -64,10 +70,13 @@ const SessionSettingsManager = () => {
             isSilentWork,
             interventionType,
             noiseLevel,
+            volume,
             weatherPreset,
+            useEventLogging,
             logFileName,
-            eventLogging,
-            isRecording,
+            enableAllScripts,
+            disableAllScripts,
+            useSpeechTools,
             roomModuleOptions,
         };
 
@@ -85,17 +94,17 @@ const SessionSettingsManager = () => {
             const reader = new FileReader();
             reader.onload = (e) => {
                 const settings = JSON.parse(e.target.result);
-                dispatch(setNumStudents(settings.numStudents));
-                dispatch(setUnrestLevel(settings.unrestLevel));
-                dispatch(setIsSilentWork(settings.isSilentWork));
-                dispatch(setInterventionType(settings.interventionType));
-                dispatch(changeNoiseLevel(settings.noiseLevel));
-
+                dispatch(setNumStudentsPreset(settings.numStudents));
+                dispatch(setUnrestLevelPreset(settings.unrestLevel));
+                dispatch(setIsSilentWorkPreset(settings.isSilentWork));
+                dispatch(setInterventionTypePreset(settings.interventionType));
+                dispatch(setVolumePreset(settings.volume));
                 dispatch(setWeatherPreset(settings.weatherPreset));
-
-                dispatch(setLogFileName(settings.logFileName));
-                dispatch(setEventLogging(settings.eventLogging));
-                dispatch(setIsRecording(settings.isRecording));
+                dispatch(setLogFileNamePreset(settings.logFileName));
+                dispatch(setUseEventLoggingPreset(settings.useEventLogging));
+                dispatch(setEnableAllScriptsPreset(settings.enableAllScripts));
+                dispatch(setDisableAllScriptsPreset(settings.disableAllScripts));
+                dispatch(setUseSpeechToolsPreset(settings.useSpeechTools));
 
                 if (settings.roomModuleOptions) {
                     dispatch(loadRoomModuleOptions(settings.roomModuleOptions));

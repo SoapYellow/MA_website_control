@@ -28,7 +28,7 @@ import './Weather.css';
 const Weather = () => {
     const dispatch = useDispatch();
     const weather = useSelector((state) => state.weatherManager.weather);
-    const weatherPreset = useSelector((state) => state.weatherManager.weatherPreset);
+    //const weatherPreset = useSelector((state) => state.weatherManager.weatherPreset);
 
     // On component mount, initialize the session weather to the preset
     useEffect(() => {

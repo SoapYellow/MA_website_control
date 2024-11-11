@@ -5,22 +5,29 @@ import TeachRTooltip from "../../components/Tooltip/TeachRTooltip"
 import './ConfigurationStyle.css';
 
 import {
-    setNumStudents,
-    setUnrestLevel,
-    setIsSilentWork,
-    setInterventionType,
-    setNoiseLevel,
-    setLogFileName,
-    setEventLogging,
-    setIsRecording,
-    selectNumStudents,
-    selectUnrestLevel,
-    selectIsSilentWork,
-    selectInterventionType,
-    selectNoiseLevel,
-    selectLogFileName,
-    selectEventLogging,
-    selectIsRecording,
+    setNumStudentsPreset,
+    setUnrestLevelPreset,
+    setIsSilentWorkPreset,
+    setInterventionTypePreset,
+    setVolumePreset,
+    setNoiseLevelPreset,
+    setLogFileNamePreset,
+    setUseEventLoggingPreset,
+    setEnableAllScriptsPreset,
+    setDisableAllScriptsPreset,
+    setUseSpeechToolsPreset,
+    resetDefaults,
+    selectNumStudentsPreset,
+    selectUnrestLevelPreset,
+    selectIsSilentWorkPreset,
+    selectInterventionTypePreset,
+    selectVolumePreset,
+    selectNoiseLevelPreset,
+    selectLogFileNamePreset,
+    selectUseEventLoggingPreset,
+    selectEnableAllScriptsPreset,
+    selectDisableAllScriptsPreset,
+    selectUseSpeechToolsPreset
 } from './ConfigurationOptionsSlice';
 
 import { setWeatherPreset, selectWeatherPreset } from '../SessionSettings/WeatherSlice'
@@ -36,6 +43,7 @@ import { setWeatherPreset, selectWeatherPreset } from '../SessionSettings/Weathe
  * - Choose an intervention type for disruptions.
  * - Modify weather conditions.
  * - Set the noise level.
+ * - Set the volume level.
  * - Configure event logging options.
  * - Enable or disable recording functionality.
  *
@@ -45,24 +53,43 @@ const ConfigureOptions = () => {
     const dispatch = useDispatch();
 
     // Select the values from the Redux store
-    const numStudents = useSelector(selectNumStudents);
-    const unrestLevel = useSelector(selectUnrestLevel);
-    const isSilentWork = useSelector(selectIsSilentWork);
-    const interventionType = useSelector(selectInterventionType);
+    const numStudentsPreset = useSelector(selectNumStudentsPreset);
+    const unrestLevelPreset = useSelector(selectUnrestLevelPreset);
+    const isSilentWorkPresest = useSelector(selectIsSilentWorkPreset);
+    const interventionTypePreset = useSelector(selectInterventionTypePreset);
 
     // Fallback for invalid values
-    const safeNumStudents = Number.isFinite(numStudents) ? numStudents : 1;
-    const safeUnrestLevel = Number.isFinite(unrestLevel) ? unrestLevel : 0;
+    const safeNumStudents = Number.isFinite(numStudentsPreset) ? numStudentsPreset : 1;
+    const safeUnrestLevel = Number.isFinite(unrestLevelPreset) ? unrestLevelPreset : 0;
 
     const weatherPreset = useSelector(selectWeatherPreset);
-    const noiseLevel = useSelector(selectNoiseLevel);
-    const logFileName = useSelector(selectLogFileName);
-    const eventLogging = useSelector(selectEventLogging);
-    const isRecording = useSelector(selectIsRecording);
+    const volumePreset = useSelector(selectVolumePreset);
+    const noiseLevelPreset = useSelector(selectNoiseLevelPreset);
+    const logFileNamePreset = useSelector(selectLogFileNamePreset);
+    const eventLoggingPreset = useSelector(selectUseEventLoggingPreset);
+    const enableAllScriptsPreset = useSelector(selectEnableAllScriptsPreset);
+    const disableAllScriptsPreset = useSelector(selectDisableAllScriptsPreset);
+    const useSpeechToolsPreset = useSelector(selectUseSpeechToolsPreset);
 
     const handleInterventionSwitch = (checked) => {
-        dispatch(setInterventionType(checked ? 'B' : 'A'));
+        dispatch(setInterventionTypePreset(checked ? 'B' : 'A'));
     };
+
+    const handleEnableAllScriptsChange = (checked) => {
+        /* ToDO rework logic*/
+        dispatch(setEnableAllScriptsPreset(checked));
+        dispatch(setDisableAllScriptsPreset(!checked));
+    };
+
+    //const handleSelectAllScripts = (checked) => {
+    //    dispatch(setEnableAllScriptsPreset(checked));
+    //    dispatch(setDisbleAllScriptsPreset(!checked));
+    //}
+
+    //const handleDeselectAllScripts = (checked) => {
+    //    dispatch(setDisableAllScriptsPreset(checked));
+    //    dispatch(setEnableAllScriptsPreset(!checked));
+    //}
 
     return (
         <div className="config-options-container">
@@ -82,7 +109,7 @@ const ConfigureOptions = () => {
                         stepSize={1}
                         labelStepSize={5}
                         value={safeNumStudents}
-                        onChange={(value) => dispatch(setNumStudents(value))}
+                        onChange={(value) => dispatch(setNumStudentsPreset(value))}
                         className="custom-slider"
                     />
                 </div>
@@ -102,7 +129,7 @@ const ConfigureOptions = () => {
                         stepSize={1}
                         labelStepSize={2}
                         value={safeUnrestLevel}
-                        onChange={(value) => dispatch(setUnrestLevel(value))}
+                        onChange={(value) => dispatch(setUnrestLevelPreset(value))}
                         className="custom-slider"
                     />
                 </div>
@@ -111,9 +138,9 @@ const ConfigureOptions = () => {
             <div className="config-section">
                 <label className="label-container">
                     <Checkbox
-                        checked={isSilentWork}
+                        checked={isSilentWorkPresest}
                         label="Stillarbeit / Silent work"
-                        onChange={(e) => dispatch(setIsSilentWork(e.target.checked))}
+                        onChange={(e) => dispatch(setIsSilentWorkPreset(e.target.checked))}
                         className="custom-checkbox"
                     />
                     <TeachRTooltip
@@ -135,7 +162,7 @@ const ConfigureOptions = () => {
                     <div className="switch-with-labels">
                         <span>Option A</span>
                         <Switch
-                            checked={interventionType === 'B'}
+                            checked={interventionTypePreset === 'B'}
                             onChange={(e) => handleInterventionSwitch(e.target.checked)}
                             className="custom-switch"
                         />
@@ -166,20 +193,38 @@ const ConfigureOptions = () => {
 
             <div className="config-section">
                 <div className="label-container">
-                    <label className="custom-label">Noise Level (Volume?@Axel):</label>
+                    <label className="custom-label">Noise Level:</label>
                     <div className="volume-slider">
                         <Slider
                             min={0}
                             max={10}
                             stepSize={0.05}
                             labelStepSize={10}
-                            value={noiseLevel}
-                            onChange={(value) => dispatch(setNoiseLevel(value))}
+                            value={noiseLevelPreset}
+                            onChange={(value) => dispatch(setNoiseLevelPreset(value))}
                             className="custom-slider"
                             labelRenderer={(val) => Math.round(val)}
                         />
                     </div>
                 </div>                
+            </div>
+
+            <div className="config-section">
+                <div className="label-container">
+                    <label className="custom-label">Volume:</label>
+                    <div className="volume-slider">
+                        <Slider
+                            min={0}
+                            max={10}
+                            stepSize={0.05}
+                            labelStepSize={10}
+                            value={volumePreset}
+                            onChange={(value) => dispatch(setVolumePreset(value))}
+                            className="custom-slider"
+                            labelRenderer={(val) => Math.round(val)}
+                        />
+                    </div>
+                </div>
             </div>
 
             <Divider />
@@ -197,8 +242,8 @@ const ConfigureOptions = () => {
                         tooltipDirection="right" />
                     <InputGroup
                         placeholder="Enter log file name"
-                        value={logFileName}
-                        onChange={(e) => dispatch(setLogFileName(e.target.value))}
+                        value={logFileNamePreset}
+                        onChange={(e) => dispatch(setLogFileNamePreset(e.target.value))}
                     />
                 </div>               
             </div>
@@ -206,16 +251,42 @@ const ConfigureOptions = () => {
             <div className="config-section">
                 <div className="label-container">
                     <label className="custom-label">Event Logging option:</label>
-                    <RadioGroup
-                        onChange={(e) => dispatch(setEventLogging(e.target.value))}
-                        selectedValue={eventLogging}
-                        inline={true}
-                    >
-                        <Radio label="Select All" value="all" />
-                        <Radio label="Select None" value="none" />
-                    </RadioGroup>
-                </div>
+                    <TeachRTooltip
+                        content="Toggle to enable eventlogging as soon as possible"
+                        icon="info-sign"
+                        iconColor="var(--highlight_1)"
+                        tooltipDirection="right"
+                    />
+                    <Checkbox
+                        checked={eventLoggingPreset}
+                        label="Use Eventlogging immediately"
+                        onChange={(e) => dispatch(setUseEventLoggingPreset(e.target.checked))}
+                    />
+                    </div>
                 <p className="custom-explanation">Files will be saved in: vr-klassenzimmer\Assets\StreamingAssets\Measurements\EventLogs</p>
+            </div>
+
+            <div className="config-section">
+                <div className="label-container">
+                    {/*ToDo: deselect visual options! */}
+                    <label className="custom-label">Script auto select:</label>
+                    <TeachRTooltip
+                        content="Toggle to enable or disable all available scripts when using the eventlogger"
+                        icon="info-sign"
+                        iconColor="var(--highlight_1)"
+                        tooltipDirection="right"
+                    />
+                    <div className="switch-with-labels">
+                        <span>Enable All Scripts</span>
+                        <Switch
+                            disabled={!eventLoggingPreset}
+                            checked={enableAllScriptsPreset}
+                            onChange={(e) => handleEnableAllScriptsChange(e.target.checked)}
+                            className="custom-switch"
+                        />
+                        <span>Disable All Scripts</span>
+                    </div>
+                </div>
             </div>
 
             <Divider />
@@ -232,9 +303,9 @@ const ConfigureOptions = () => {
                         iconColor="var(--highlight_1)"
                         tooltipDirection="right" />
                     <Checkbox
-                        checked={isRecording}
+                        checked={useSpeechToolsPreset}
                         label="Start Recording immediately"
-                        onChange={(e) => dispatch(setIsRecording(e.target.checked))}
+                        onChange={(e) => dispatch(setUseSpeechToolsPreset(e.target.checked))}
                     />
                 </div>
             </div>

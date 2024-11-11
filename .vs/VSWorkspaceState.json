@@ -2,10 +2,10 @@
   "ExpandedNodes": [
     "",
     "\\src",
-    "\\src\\app",
-    "\\src\\constants",
+    "\\src\\components",
+    "\\src\\components\\CollapsibleSection",
     "\\src\\features",
-    "\\src\\features\\ConfigurationContent",
+    "\\src\\features\\classState",
     "\\src\\features\\SessionSettings",
     "\\src\\features\\weather",
     "\\src\\features\\websocket",
