@@ -39,7 +39,6 @@ const initialState = {
  * @property {string} logFileNamePreset - The name of the log file.
  * @property {boolean} useEventLoggingPreset - Whether event logging is enabled or not.
  * @property {boolean} eventLoggingSelectAllPreset - Whether all possible scripts should be enabledor not.
- * @property {boolean} eventLoggingSelectNonePreset - Whether all possible scripts should be disabledor not.
  * @property {boolean} useSpeechToolsPreset - Whether the sppech tools should be used as soon as possible.
  * 
  * @returns {object} - Actions to update each configuration, and selectors to access the current values.
@@ -95,22 +94,16 @@ export const configurationSlice = createSlice({
             localStorage.setItem('enableAllScriptsPreset', JSON.stringify(action.payload));
             console.log("setEnableAllScriptsPreset to", action.payload);
         },
-        setDisableAllScriptsPreset: (state, action) => {
-            state.disableAllScriptsPreset = action.payload;
-            localStorage.setItem('disableAllScriptsPreset', JSON.stringify(action.payload));
-            console.log("setDisableAllScriptsPreset to", action.payload);
-        },
         setUseSpeechToolsPreset: (state, action) => {
             state.useSpeechToolsPreset = action.payload;
             localStorage.setItem('useSpeechToolsPreset', JSON.stringify(action.payload));
             console.log("setUseSpeechToolsPreset to", action.payload);
         },
-        resetDefaults: () => {
+        resetDefaults: (state) => {
             Object.keys(initialState).forEach((key) => {
                 state[key] = initialState[key];
                 localStorage.setItem(key, JSON.stringify(initialState[key]));
             });
-            console.log("State reset to default values");
         }
     },
 });
@@ -125,7 +118,6 @@ export const {
     setLogFileNamePreset,
     setUseEventLoggingPreset,
     setEnableAllScriptsPreset,
-    setDisableAllScriptsPreset,
     setUseSpeechToolsPreset,
     resetDefaults
 } = configurationSlice.actions;
@@ -140,7 +132,6 @@ export const selectNoiseLevelPreset = (state) => state.configuration.noiseLevelP
 export const selectLogFileNamePreset = (state) => state.configuration.logFileNamePreset;
 export const selectUseEventLoggingPreset = (state) => state.configuration.useEventLoggingPreset;
 export const selectEnableAllScriptsPreset = (state) => state.configuration.enableAllScriptsPreset;
-export const selectDisableAllScriptsPreset = (state) => state.configuration.disableAllScriptsPreset;
 export const selectUseSpeechToolsPreset = (state) => state.configuration.useSpeechToolsPreset;
 
 export default configurationSlice.reducer;

@@ -2,19 +2,19 @@ import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
     setNumStudentsPreset, setUnrestLevelPreset, setIsSilentWorkPreset, setInterventionTypePreset, setVolumePreset,
-    setLogFileNamePreset, setUseEventLoggingPreset, setEnableAllScriptsPreset, setDisableAllScriptsPreset,
-    setUseSpeechToolsPreset, resetDefaults,
+    setLogFileNamePreset, setUseEventLoggingPreset, setEnableAllScriptsPreset,
+    setUseSpeechToolsPreset,
     selectNumStudentsPreset, selectUnrestLevelPreset, selectIsSilentWorkPreset, selectInterventionTypePreset, selectVolumePreset,
-    selectLogFileNamePreset, selectUseEventLoggingPreset, selectEnableAllScriptsPreset, selectDisableAllScriptsPreset,
+    selectLogFileNamePreset, selectUseEventLoggingPreset, selectEnableAllScriptsPreset,
     selectUseSpeechToolsPreset
 } from './ConfigurationOptionsSlice';
-
-import { selectNoiseLevel, changeNoiseLevel } from '../classState/studentsSlice';
-import { selectWeatherPreset, setWeatherPreset, setWeather } from '../SessionSettings/WeatherSlice';
 import {
-    selectChair, selectClassroom, selectFront, selectOutdoor, selectMessiness,
-    selectIsEnabled, loadRoomModuleOptions
-} from './ConfigureRoomModulesSlice';
+    selectClassroom, selectChair, selectFront, selectOutdoor, selectMessiness,
+    setClassroom, setChair, setFront, setOutdoor, setMessiness
+} from './ConfigureRoomModulesSlice'
+import { selectNoiseLevel, changeNoiseLevel } from '../classState/studentsSlice';
+import { selectWeatherPreset, setWeatherPreset } from '../SessionSettings/WeatherSlice';
+
 
 /**
  * SessionSettingsManager is a React component that handles session settings, allowing the user to:
@@ -37,16 +37,12 @@ const SessionSettingsManager = () => {
     const volume = useSelector(selectVolumePreset);
 
     const weatherPreset = useSelector(selectWeatherPreset);
-    const weather = useSelector((state) => state.weatherManager.weather);
 
     const logFileName = useSelector(selectLogFileNamePreset);
     const useEventLogging = useSelector(selectUseEventLoggingPreset);
     const enableAllScripts = useSelector(selectEnableAllScriptsPreset);
-    const disableAllScripts = useSelector(selectDisableAllScriptsPreset);
     const useSpeechTools = useSelector(selectUseSpeechToolsPreset);
 
-    // Get room module options from the Redux Store
-    const isEnabled = useSelector(selectIsEnabled);
     const selectedChair = useSelector(selectChair);
     const selectedClassroom = useSelector(selectClassroom);
     const selectedFront = useSelector(selectFront);
@@ -55,15 +51,7 @@ const SessionSettingsManager = () => {
 
     // Save current settings
     const saveSettings = () => {
-        const roomModuleOptions = {
-            isEnabled,
-            chair: selectedChair,
-            classroom: selectedClassroom,
-            front: selectedFront,
-            outdoor: selectedOutdoor,
-            messiness,
-        };
-
+        console.log("save settings")
         const settings = {
             numStudents,
             unrestLevel,
@@ -75,9 +63,15 @@ const SessionSettingsManager = () => {
             useEventLogging,
             logFileName,
             enableAllScripts,
-            disableAllScripts,
             useSpeechTools,
-            roomModuleOptions,
+
+            roomModuleOptions: {
+                chair: selectedChair,
+                classroom: selectedClassroom,
+                front: selectedFront,
+                outdoor: selectedOutdoor,
+                messiness: messiness
+            }
         };
 
         const jsonString = `data:text/json;charset=utf-8,${encodeURIComponent(JSON.stringify(settings))}`;
@@ -103,11 +97,14 @@ const SessionSettingsManager = () => {
                 dispatch(setLogFileNamePreset(settings.logFileName));
                 dispatch(setUseEventLoggingPreset(settings.useEventLogging));
                 dispatch(setEnableAllScriptsPreset(settings.enableAllScripts));
-                dispatch(setDisableAllScriptsPreset(settings.disableAllScripts));
                 dispatch(setUseSpeechToolsPreset(settings.useSpeechTools));
 
                 if (settings.roomModuleOptions) {
-                    dispatch(loadRoomModuleOptions(settings.roomModuleOptions));
+                    dispatch(setChair(settings.roomModuleOptions.chair));
+                    dispatch(setClassroom(settings.roomModuleOptions.classroom));
+                    dispatch(setFront(settings.roomModuleOptions.front));
+                    dispatch(setOutdoor(settings.roomModuleOptions.outdoor));
+                    dispatch(setMessiness(settings.roomModuleOptions.messiness));
                 }
             };
             reader.readAsText(file);
@@ -125,7 +122,8 @@ const SessionSettingsManager = () => {
 
     // Reset to default settings
     const resetToDefaultSettings = () => {
-        dispatch(resetDefaults());
+        dispatch({ type: 'configuration/resetDefaults' });
+        dispatch({ type: 'roomModules/resetDefaults' });
     };
 
     return { saveSettings, triggerLoadFile, resetToDefaultSettings };

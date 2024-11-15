@@ -1,10 +1,10 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-    chair: 'fishbone',
-    classroom: 'default_class',
-    front: 'whiteboard',
-    outdoor: 'plastered_court',
+    chair: 'Fishbone',
+    classroom: 'DefaultClass',
+    front: 'whiteboardFront',
+    outdoor: 'PlasteredCourt',
     messiness: 0,
     isEnabled: false,
 };
@@ -27,6 +27,11 @@ const configureRoomModulesSlice = createSlice({
             state.messiness = action.payload.messiness;
             state.isEnabled = action.payload.isEnabled;
         },
+        resetDefaults: (state) => {
+            Object.keys(initialState).forEach((key) => {
+                state[key] = initialState[key];
+            });
+        },
     },
 });
 
@@ -38,6 +43,6 @@ export const selectOutdoor = (state) => state.roomModules.outdoor;
 export const selectMessiness = (state) => state.roomModules.messiness;
 export const selectIsEnabled = (state) => state.roomModules.isEnabled;
 
-export const { setChair, setClassroom, setFront, setOutdoor, setMessiness, setIsEnabled, loadRoomModuleOptions } = configureRoomModulesSlice.actions;
+export const { setChair, setClassroom, setFront, setOutdoor, setMessiness, setIsEnabled, loadRoomModuleOptions, resetDefaults } = configureRoomModulesSlice.actions;
 
 export default configureRoomModulesSlice.reducer;

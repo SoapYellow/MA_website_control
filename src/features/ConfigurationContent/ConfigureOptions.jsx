@@ -14,9 +14,7 @@ import {
     setLogFileNamePreset,
     setUseEventLoggingPreset,
     setEnableAllScriptsPreset,
-    setDisableAllScriptsPreset,
     setUseSpeechToolsPreset,
-    resetDefaults,
     selectNumStudentsPreset,
     selectUnrestLevelPreset,
     selectIsSilentWorkPreset,
@@ -26,7 +24,6 @@ import {
     selectLogFileNamePreset,
     selectUseEventLoggingPreset,
     selectEnableAllScriptsPreset,
-    selectDisableAllScriptsPreset,
     selectUseSpeechToolsPreset
 } from './ConfigurationOptionsSlice';
 
@@ -68,28 +65,11 @@ const ConfigureOptions = () => {
     const logFileNamePreset = useSelector(selectLogFileNamePreset);
     const eventLoggingPreset = useSelector(selectUseEventLoggingPreset);
     const enableAllScriptsPreset = useSelector(selectEnableAllScriptsPreset);
-    const disableAllScriptsPreset = useSelector(selectDisableAllScriptsPreset);
     const useSpeechToolsPreset = useSelector(selectUseSpeechToolsPreset);
 
     const handleInterventionSwitch = (checked) => {
         dispatch(setInterventionTypePreset(checked ? 'B' : 'A'));
     };
-
-    const handleEnableAllScriptsChange = (checked) => {
-        /* ToDO rework logic*/
-        dispatch(setEnableAllScriptsPreset(checked));
-        dispatch(setDisableAllScriptsPreset(!checked));
-    };
-
-    //const handleSelectAllScripts = (checked) => {
-    //    dispatch(setEnableAllScriptsPreset(checked));
-    //    dispatch(setDisbleAllScriptsPreset(!checked));
-    //}
-
-    //const handleDeselectAllScripts = (checked) => {
-    //    dispatch(setDisableAllScriptsPreset(checked));
-    //    dispatch(setEnableAllScriptsPreset(!checked));
-    //}
 
     return (
         <div className="config-options-container">
@@ -277,14 +257,14 @@ const ConfigureOptions = () => {
                         tooltipDirection="right"
                     />
                     <div className="switch-with-labels">
-                        <span>Enable All Scripts</span>
+                        <span>Disable All Scripts</span>
                         <Switch
                             disabled={!eventLoggingPreset}
                             checked={enableAllScriptsPreset}
-                            onChange={(e) => handleEnableAllScriptsChange(e.target.checked)}
+                            onChange={() => dispatch(setEnableAllScriptsPreset(!enableAllScriptsPreset))}
                             className="custom-switch"
                         />
-                        <span>Disable All Scripts</span>
+                        <span>Enable All Scripts</span>
                     </div>
                 </div>
             </div>

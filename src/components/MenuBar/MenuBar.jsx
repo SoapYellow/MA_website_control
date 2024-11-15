@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { Navbar, NavbarGroup, NavbarHeading, Button, Menu, MenuItem } from "@blueprintjs/core";
 import WebsocketStatusManager from '../WebsocketStatus/WebsocketStatusManager';
 import SessionSettingsManager from '../../features/ConfigurationContent/SessionSettingsManager';
@@ -29,12 +29,45 @@ const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remov
 
     const { saveSettings, triggerLoadFile, resetToDefaultSettings } = SessionSettingsManager();
 
-    const toggleMenu = () => {
+    const menuRef = useRef(null);
+    const linksRef = useRef(null);
+
+    // close menus if clicked somewhere outside
+    const handleClickOutside = useCallback((event) => {
+        if (menuRef.current && !menuRef.current.contains(event.target)) {
+            setIsMenuOpen(false);
+        }
+        if (linksRef.current && !linksRef.current.contains(event.target)) {
+            setIsLinksOpen(false);
+        }
+    }, []);
+
+    useEffect(() => {
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [handleClickOutside]);
+
+    const toggleMenu = (event) => {
+        event.stopPropagation();
         setIsMenuOpen(!isMenuOpen);
     };
 
-    const toggleLinks = () => {
+    const toggleLinks = (event) => {
+        event.stopPropagation();
         setIsLinksOpen(!isLinksOpen);
+    };
+
+    // execute selected action and close menu
+    const closeMenuAndExecuteAction = (action) => {
+        action();
+        setIsMenuOpen(false);
+    };
+
+    const closeLinkMenuAndExecuteAction = (action) => {
+        action();
+        setIsLinksOpen(false);
     };
 
     return (
@@ -71,7 +104,7 @@ const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remov
                 <DarkModeToggle />
 
                 {/* LINKS */}
-                <div className="menu-container">
+                <div className="menu-container" ref={linksRef}>
                     <Button
                         icon="document-share"
                         minimal={true}
@@ -83,33 +116,33 @@ const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remov
                             <MenuItem
                                 text="Documentation 1"
                                 icon="share"
-                                onClick={() => window.open('https://example.com/doc1', '_blank')}
+                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://example.com/doc1', '_blank'))}
                             />
                             <MenuItem
                                 text="Documentation 2"
                                 icon="share"
-                                onClick={() => window.open('https://example.com/doc2', '_blank')}
+                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://example.com/doc2', '_blank'))}
                             />
                             <MenuItem
                                 text="Documentation 3"
                                 icon="share"
-                                onClick={() => window.open('https://example.com/doc3', '_blank')}
+                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://example.com/doc3', '_blank'))}
                             />
                             <MenuItem
                                 text="Documentation 4"
                                 icon="share"
-                                onClick={() => window.open('https://example.com/doc4', '_blank')}
+                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://example.com/doc4', '_blank'))}
                             />
                             <MenuItem
                                 text="Documentation 5"
                                 icon="share"
-                                onClick={() => window.open('https://example.com/doc5', '_blank')}
+                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://example.com/doc5', '_blank'))}
                             />
                         </Menu>
                     )}
                 </div>
                 {/* SETTINGS */}
-                <div className="menu-container">
+                <div className="menu-container" ref={menuRef}>
                     <Button
                         icon="cog"
                         minimal={true}
@@ -119,12 +152,27 @@ const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remov
                     {isMenuOpen && (
                         <Menu className="settings-menu">
                             <MenuItem text="Voreinstellungen" >
-                                <MenuItem text="Load Settings" onClick={triggerLoadFile} />
-                                <MenuItem text="Save Settings" onClick={saveSettings} />
-                                <MenuItem text="Default Settings" onClick={resetToDefaultSettings} />
+                                <MenuItem
+                                    text="Load Settings"
+                                    onClick={() => closeMenuAndExecuteAction(triggerLoadFile)}
+                                />
+                                <MenuItem
+                                    text="Save Settings"
+                                    onClick={() => closeMenuAndExecuteAction(saveSettings)}
+                                />
+                                <MenuItem
+                                    text="Default Settings"
+                                    onClick={() => closeMenuAndExecuteAction(resetToDefaultSettings)}
+                                />
                             </MenuItem>
-                            <MenuItem text="Option 2" />
-                            <MenuItem text="Option 3" />
+                            <MenuItem
+                                text="Option 2"
+                                onClick={() => closeMenuAndExecuteAction(() => console.log('Option 2 clicked'))}
+                            />
+                            <MenuItem
+                                text="Option 3"
+                                onClick={() => closeMenuAndExecuteAction(() => console.log('Option 3 clicked'))}
+                            />
                         </Menu>
                     )}
                 </div>

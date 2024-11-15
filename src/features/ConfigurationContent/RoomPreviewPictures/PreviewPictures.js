@@ -1,45 +1,57 @@
 import Fishbone from './Chairs/fishbone.jpg';
-import GroupTables from './Chairs/group_tables.jpg';
+import GroupLecture from './Chairs/group_tables.jpg';
 import Horseshoe from './Chairs/horseshoe.jpg';
-import PairTables from './Chairs/pair_tables.jpg';
+import FrontalLecture from './Chairs/pair_tables.jpg';
 
-import DefaultClass from './Classroom/default_class.jpg';
+import DefaultClassroom from './Classroom/default_class.jpg';
 import LabRoom from './Classroom/labroom.jpg';
-import WoodenClass from './Classroom/wooden_class.jpg';
+import SimpleRoom from './Classroom/wooden_class.jpg';
 
-import Beamer from './Front/beamer.jpg';
+import BeamerFront from './Front/beamer.jpg';
 import BigBlackboard from './Front/bigblackboard.jpg';
 import BigBlackboardSimple from './Front/bigblackboard_simple.jpg';
 import LabFront from './Front/labfront.jpg';
-import Whiteboard from './Front/whiteboard.jpg';
-import WoodenFront from './Front/wooden_front.jpg';
+import WhiteboardFront from './Front/whiteboard.jpg';
+import SimpleFront from './Front/wooden_front.jpg';
 
 import PlasteredCourt from './Outdoors/plastered_court.jpg';
-import TreeCourt from './Outdoors/tree_court.jpg';
+import CourtWithTrees from './Outdoors/tree_court.jpg';
 
-export const ChairImages = {
-    fishbone: Fishbone,
-    group_tables: GroupTables,
-    horseshoe: Horseshoe,
-    pair_tables: PairTables,
+export const ClassroomImages = { DefaultClassroom, LabRoom, SimpleRoom };
+
+/*send value : display value*/
+export const ClassroomLabels = {
+    DefaultClassroom: 'Default Class',
+    LabRoom: 'Lab Room',
+    SimpleRoom: 'Wood Floor Class',
 };
 
-export const ClassroomImages = {
-    default_class: DefaultClass,
-    labroom: LabRoom,
-    wooden_class: WoodenClass,
+export const ChairImages = { Fishbone, GroupLecture, Horseshoe, FrontalLecture };
+
+/*send value : display value*/
+export const ChairLabels = {
+    Fishbone: 'Fishbone Desks',
+    GroupLecture: 'Desk Groups',
+    Horseshoe: 'Horseshoe Setup',
+    FrontalLecture: 'Pair Tables',
 };
 
-export const FrontImages = {
-    beamer: Beamer,
-    bigblackboard: BigBlackboard,
-    bigblackboard_simple: BigBlackboardSimple,
-    labfront: LabFront,
-    whiteboard: Whiteboard,
-    wooden_front: WoodenFront,
+export const FrontImages = { BeamerFront, BigBlackboard, BigBlackboardSimple, LabFront, WhiteboardFront, SimpleFront };
+
+/*send value : display value*/
+export const FrontLabels = {
+    BeamerFront: 'Beamer',
+    BigBlackboard: 'Big Blackboard',
+    BigBlackboardSimple: 'Big Blackboard Simple',
+    LabFront: 'LabFront',
+    WhiteboardFront: 'Whiteboard',
+    SimpleFront: 'Simple Front',
 };
 
-export const OutdoorsImages = {
-    plastered_court: PlasteredCourt,
-    tree_court: TreeCourt,
+export const OutdoorsImages = { PlasteredCourt, CourtWithTrees };
+
+/*send value : display value*/
+export const OutdoorsLabels = {
+    PlasteredCourt: 'Plastered Court',
+    CourtWithTrees: 'Meadow',
 };
