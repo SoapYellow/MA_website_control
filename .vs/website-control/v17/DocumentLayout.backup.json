@@ -3,64 +3,100 @@
   "WorkspaceRootPath": "D:\\Git-Projekte\\website-control\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigureOptions.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\ConfigurationContent\\ConfigureOptions.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\SessionSettings\\PresentationControlPanel.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\SessionSettings\\PresentationControlPanel.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigurationOptionsSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\ConfigurationContent\\ConfigurationOptionsSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\SessionSettings\\PresentationControlPanel.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\SessionSettings\\PresentationControlPanel.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\SessionSettings\\WeatherSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\SessionSettings\\WeatherSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigurePresentation.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\ConfigurationContent\\ConfigurePresentation.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\SessionSettings\\Weather.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\SessionSettings\\Weather.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\pages\\Weather.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\Weather.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\Main.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\Main.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\weather\\WeatherHeader.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\weather\\WeatherHeader.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\weather\\weatherSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\weather\\weatherSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigureRoomModulesSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\ConfigurationContent\\ConfigureRoomModulesSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigurePresentationSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\ConfigurationContent\\ConfigurePresentationSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\app\\store.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\store.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\SessionSettingsManager.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\ConfigurationContent\\SessionSettingsManager.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigurationStyle.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\ConfigurationContent\\ConfigurationStyle.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\presentation\\PresentationUploader.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\presentation\\PresentationUploader.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\websocket\\websocketSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\websocket\\websocketSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\components\\CollapsibleSection\\CollapsibleSection.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\CollapsibleSection\\CollapsibleSection.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigureRoomModulesSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\ConfigurationContent\\ConfigureRoomModulesSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\pages\\ConfigureSessionPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\ConfigureSessionPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\classSelection\\LoadClassButton.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\classSelection\\LoadClassButton.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigureScenario.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\ConfigurationContent\\ConfigureScenario.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\classSelection\\classes.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\classSelection\\classes.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\classSelection\\classSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\classSelection\\classSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\RoomModuleUtils.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\ConfigurationContent\\RoomModuleUtils.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\presentation\\utils.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\presentation\\utils.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\presentation\\presentationSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\presentation\\presentationSlice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\presentation\\SlideControls.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\presentation\\SlideControls.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\presentation\\PresentationHeader.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\presentation\\PresentationHeader.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\presentation\\ListPresentationFiles.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\presentation\\ListPresentationFiles.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\presentation\\ImportPresentation.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\presentation\\ImportPresentation.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\features\\SessionSettings\\Weather.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\features\\SessionSettings\\Weather.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\pages\\TeachRPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\TeachRPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\components\\FeatureCard\\ContentIsActiveContext.js||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\FeatureCard\\ContentIsActiveContext.js||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\components\\FeatureCard\\FeatureCard.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\FeatureCard\\FeatureCard.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Git-Projekte\\website-control\\src\\components\\FeatureCard\\FeatureCard.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\FeatureCard\\FeatureCard.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     }
   ],
   "DocumentGroupContainers": [
@@ -70,144 +106,72 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 10,
+          "SelectedChildIndex": 19,
           "Children": [
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
-            },
-            {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Main.jsx",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\Main.jsx",
-              "RelativeDocumentMoniker": "src\\Main.jsx",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\Main.jsx",
-              "RelativeToolTip": "src\\Main.jsx",
-              "ViewState": "AQIAAAkAAAAAAAAAAAAAABYAAAAJAAAA",
+              "DocumentIndex": 9,
+              "Title": "LoadClassButton.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\classSelection\\LoadClassButton.jsx",
+              "RelativeDocumentMoniker": "src\\features\\classSelection\\LoadClassButton.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\classSelection\\LoadClassButton.jsx",
+              "RelativeToolTip": "src\\features\\classSelection\\LoadClassButton.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-11-06T14:17:57.34Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Weather.jsx",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\pages\\Weather.jsx",
-              "RelativeDocumentMoniker": "src\\pages\\Weather.jsx",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\pages\\Weather.jsx",
-              "RelativeToolTip": "src\\pages\\Weather.jsx",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABIAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-11-06T14:14:57.519Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "WeatherHeader.jsx",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\weather\\WeatherHeader.jsx",
-              "RelativeDocumentMoniker": "src\\features\\weather\\WeatherHeader.jsx",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\weather\\WeatherHeader.jsx",
-              "RelativeToolTip": "src\\features\\weather\\WeatherHeader.jsx",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABcAAAAQAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-11-06T13:35:46.818Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "weatherSlice.js",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\weather\\weatherSlice.js",
-              "RelativeDocumentMoniker": "src\\features\\weather\\weatherSlice.js",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\weather\\weatherSlice.js",
-              "RelativeToolTip": "src\\features\\weather\\weatherSlice.js",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAACkAAAAlAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-06T13:35:30.604Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "websocketSlice.js",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\websocket\\websocketSlice.js",
-              "RelativeDocumentMoniker": "src\\features\\websocket\\websocketSlice.js",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\websocket\\websocketSlice.js",
-              "RelativeToolTip": "src\\features\\websocket\\websocketSlice.js",
-              "ViewState": "AQIAAJEAAAAAAAAAAAAuwM4AAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-06T10:21:14.025Z"
+              "WhenOpened": "2024-11-18T17:27:51.013Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 10,
-              "Title": "SessionSettingsManager.js",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\SessionSettingsManager.js",
-              "RelativeDocumentMoniker": "src\\features\\ConfigurationContent\\SessionSettingsManager.js",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\SessionSettingsManager.js",
-              "RelativeToolTip": "src\\features\\ConfigurationContent\\SessionSettingsManager.js",
-              "ViewState": "AQIAAEAAAAAAAAAAAAAuwFwAAAAAAAAA",
+              "Title": "classes.js",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\classSelection\\classes.js",
+              "RelativeDocumentMoniker": "src\\features\\classSelection\\classes.js",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\classSelection\\classes.js",
+              "RelativeToolTip": "src\\features\\classSelection\\classes.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-06T10:14:09.884Z"
+              "WhenOpened": "2024-11-18T17:27:47.908Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Weather.jsx",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\SessionSettings\\Weather.jsx",
-              "RelativeDocumentMoniker": "src\\features\\SessionSettings\\Weather.jsx",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\SessionSettings\\Weather.jsx",
-              "RelativeToolTip": "src\\features\\SessionSettings\\Weather.jsx",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABEAAAACAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-11-06T10:08:41.856Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "WeatherSlice.js",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\SessionSettings\\WeatherSlice.js",
-              "RelativeDocumentMoniker": "src\\features\\SessionSettings\\WeatherSlice.js",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\SessionSettings\\WeatherSlice.js",
-              "RelativeToolTip": "src\\features\\SessionSettings\\WeatherSlice.js",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAADEAAAAAAAAA",
+              "DocumentIndex": 11,
+              "Title": "classSlice.js",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\classSelection\\classSlice.js",
+              "RelativeDocumentMoniker": "src\\features\\classSelection\\classSlice.js",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\classSelection\\classSlice.js",
+              "RelativeToolTip": "src\\features\\classSelection\\classSlice.js",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-05T15:39:33.321Z"
+              "WhenOpened": "2024-11-18T17:27:41.142Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 12,
-              "Title": "CollapsibleSection.jsx",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\components\\CollapsibleSection\\CollapsibleSection.jsx",
-              "RelativeDocumentMoniker": "src\\components\\CollapsibleSection\\CollapsibleSection.jsx",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\components\\CollapsibleSection\\CollapsibleSection.jsx",
-              "RelativeToolTip": "src\\components\\CollapsibleSection\\CollapsibleSection.jsx",
-              "ViewState": "AQIAABsAAAAAAAAAAIBJwCoAAAApAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-11-05T15:42:38.001Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "ConfigureOptions.jsx",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigureOptions.jsx",
-              "RelativeDocumentMoniker": "src\\features\\ConfigurationContent\\ConfigureOptions.jsx",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigureOptions.jsx",
-              "RelativeToolTip": "src\\features\\ConfigurationContent\\ConfigureOptions.jsx",
-              "ViewState": "AgIAAIEAAAAAAAAAAAAAAJ4AAAAVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-11-05T15:41:26.562Z",
+              "Title": "RoomModuleUtils.js",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\RoomModuleUtils.js",
+              "RelativeDocumentMoniker": "src\\features\\ConfigurationContent\\RoomModuleUtils.js",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\RoomModuleUtils.js",
+              "RelativeToolTip": "src\\features\\ConfigurationContent\\RoomModuleUtils.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2024-11-18T17:15:50.259Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 13,
-              "Title": "ConfigureSessionPage.jsx",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\pages\\ConfigureSessionPage.jsx",
-              "RelativeDocumentMoniker": "src\\pages\\ConfigureSessionPage.jsx",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\pages\\ConfigureSessionPage.jsx",
-              "RelativeToolTip": "src\\pages\\ConfigureSessionPage.jsx",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAAASAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-11-05T15:40:54.81Z"
+              "Title": "utils.js",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\utils.js",
+              "RelativeDocumentMoniker": "src\\features\\presentation\\utils.js",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\utils.js",
+              "RelativeToolTip": "src\\features\\presentation\\utils.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2024-11-18T17:15:19.965Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -217,45 +181,248 @@
               "RelativeDocumentMoniker": "src\\features\\ConfigurationContent\\ConfigureRoomModulesSlice.js",
               "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigureRoomModulesSlice.js",
               "RelativeToolTip": "src\\features\\ConfigurationContent\\ConfigureRoomModulesSlice.js",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "ViewState": "AgIAADcAAAAAAAAAAAAwwFIAAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-05T15:38:39.966Z"
+              "WhenOpened": "2024-11-18T16:33:41.094Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ConfigurationOptionsSlice.js",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigurationOptionsSlice.js",
-              "RelativeDocumentMoniker": "src\\features\\ConfigurationContent\\ConfigurationOptionsSlice.js",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigurationOptionsSlice.js",
-              "RelativeToolTip": "src\\features\\ConfigurationContent\\ConfigurationOptionsSlice.js",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAD8AAAATAAAA",
+              "DocumentIndex": 7,
+              "Title": "websocketSlice.js",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\websocket\\websocketSlice.js",
+              "RelativeDocumentMoniker": "src\\features\\websocket\\websocketSlice.js",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\websocket\\websocketSlice.js",
+              "RelativeToolTip": "src\\features\\websocket\\websocketSlice.js",
+              "ViewState": "AgIAAIQAAAAAAAAAAAAQwJ0AAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-05T15:38:37.522Z"
+              "WhenOpened": "2024-11-18T16:28:14.308Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 4,
               "Title": "store.js",
               "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\app\\store.js",
               "RelativeDocumentMoniker": "src\\app\\store.js",
               "ToolTip": "D:\\Git-Projekte\\website-control\\src\\app\\store.js",
               "RelativeToolTip": "src\\app\\store.js",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAB8AAAAmAAAA",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-05T15:37:11.7Z"
+              "WhenOpened": "2024-11-18T16:19:40.783Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PresentationUploader.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\PresentationUploader.jsx",
+              "RelativeDocumentMoniker": "src\\features\\presentation\\PresentationUploader.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\PresentationUploader.jsx",
+              "RelativeToolTip": "src\\features\\presentation\\PresentationUploader.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-11-18T16:01:34.909Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 14,
-              "Title": "ConfigureScenario.jsx",
-              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigureScenario.jsx",
-              "RelativeDocumentMoniker": "src\\features\\ConfigurationContent\\ConfigureScenario.jsx",
-              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigureScenario.jsx",
-              "RelativeToolTip": "src\\features\\ConfigurationContent\\ConfigureScenario.jsx",
-              "ViewState": "AQIAAHoAAAAAAAAAAAAAwKcAAAAoAAAA",
+              "Title": "presentationSlice.js",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\presentationSlice.js",
+              "RelativeDocumentMoniker": "src\\features\\presentation\\presentationSlice.js",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\presentationSlice.js",
+              "RelativeToolTip": "src\\features\\presentation\\presentationSlice.js",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAACsAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2024-11-18T15:56:20.415Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "PresentationHeader.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\PresentationHeader.jsx",
+              "RelativeDocumentMoniker": "src\\features\\presentation\\PresentationHeader.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\PresentationHeader.jsx",
+              "RelativeToolTip": "src\\features\\presentation\\PresentationHeader.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-10-07T13:50:28.804Z"
+              "WhenOpened": "2024-11-18T16:01:24.935Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "ListPresentationFiles.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\ListPresentationFiles.jsx",
+              "RelativeDocumentMoniker": "src\\features\\presentation\\ListPresentationFiles.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\ListPresentationFiles.jsx",
+              "RelativeToolTip": "src\\features\\presentation\\ListPresentationFiles.jsx",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-11-18T16:01:20.903Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ImportPresentation.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\ImportPresentation.jsx",
+              "RelativeDocumentMoniker": "src\\features\\presentation\\ImportPresentation.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\ImportPresentation.jsx",
+              "RelativeToolTip": "src\\features\\presentation\\ImportPresentation.jsx",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-11-18T16:01:07.831Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "SlideControls.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\SlideControls.jsx",
+              "RelativeDocumentMoniker": "src\\features\\presentation\\SlideControls.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\presentation\\SlideControls.jsx",
+              "RelativeToolTip": "src\\features\\presentation\\SlideControls.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-11-18T15:57:07.683Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Weather.css",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\SessionSettings\\Weather.css",
+              "RelativeDocumentMoniker": "src\\features\\SessionSettings\\Weather.css",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\SessionSettings\\Weather.css",
+              "RelativeToolTip": "src\\features\\SessionSettings\\Weather.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2024-11-18T15:29:49.818Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "ContentIsActiveContext.js",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\components\\FeatureCard\\ContentIsActiveContext.js",
+              "RelativeDocumentMoniker": "src\\components\\FeatureCard\\ContentIsActiveContext.js",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\components\\FeatureCard\\ContentIsActiveContext.js",
+              "RelativeToolTip": "src\\components\\FeatureCard\\ContentIsActiveContext.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2024-11-18T14:37:14.317Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "FeatureCard.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\components\\FeatureCard\\FeatureCard.jsx",
+              "RelativeDocumentMoniker": "src\\components\\FeatureCard\\FeatureCard.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\components\\FeatureCard\\FeatureCard.jsx",
+              "RelativeToolTip": "src\\components\\FeatureCard\\FeatureCard.jsx",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAADYAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-11-18T14:32:34.426Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "FeatureCard.css",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\components\\FeatureCard\\FeatureCard.css",
+              "RelativeDocumentMoniker": "src\\components\\FeatureCard\\FeatureCard.css",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\components\\FeatureCard\\FeatureCard.css",
+              "RelativeToolTip": "src\\components\\FeatureCard\\FeatureCard.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2024-11-18T14:33:03.821Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PresentationControlPanel.css",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\SessionSettings\\PresentationControlPanel.css",
+              "RelativeDocumentMoniker": "src\\features\\SessionSettings\\PresentationControlPanel.css",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\SessionSettings\\PresentationControlPanel.css",
+              "RelativeToolTip": "src\\features\\SessionSettings\\PresentationControlPanel.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2024-11-18T13:58:27.524Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PresentationControlPanel.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\SessionSettings\\PresentationControlPanel.jsx",
+              "RelativeDocumentMoniker": "src\\features\\SessionSettings\\PresentationControlPanel.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\SessionSettings\\PresentationControlPanel.jsx",
+              "RelativeToolTip": "src\\features\\SessionSettings\\PresentationControlPanel.jsx",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAAEYAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-11-18T13:52:23.116Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "TeachRPage.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\pages\\TeachRPage.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\TeachRPage.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\pages\\TeachRPage.jsx",
+              "RelativeToolTip": "src\\pages\\TeachRPage.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-11-18T13:53:15.081Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ConfigurationStyle.css",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigurationStyle.css",
+              "RelativeDocumentMoniker": "src\\features\\ConfigurationContent\\ConfigurationStyle.css",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigurationStyle.css",
+              "RelativeToolTip": "src\\features\\ConfigurationContent\\ConfigurationStyle.css",
+              "ViewState": "AgIAAAkBAAAAAAAAAAArwBwBAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2024-11-18T11:40:24.843Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ConfigurePresentation.jsx",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigurePresentation.jsx",
+              "RelativeDocumentMoniker": "src\\features\\ConfigurationContent\\ConfigurePresentation.jsx",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigurePresentation.jsx",
+              "RelativeToolTip": "src\\features\\ConfigurationContent\\ConfigurePresentation.jsx",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAAAJ0AAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2024-11-18T11:26:46.328Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ConfigurePresentationSlice.js",
+              "DocumentMoniker": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigurePresentationSlice.js",
+              "RelativeDocumentMoniker": "src\\features\\ConfigurationContent\\ConfigurePresentationSlice.js",
+              "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\ConfigurationContent\\ConfigurePresentationSlice.js",
+              "RelativeToolTip": "src\\features\\ConfigurationContent\\ConfigurePresentationSlice.js",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAB4AAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2024-11-18T11:35:17.395Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
             }
           ]
         }

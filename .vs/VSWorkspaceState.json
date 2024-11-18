@@ -2,15 +2,15 @@
   "ExpandedNodes": [
     "",
     "\\src",
+    "\\src\\app",
     "\\src\\components",
-    "\\src\\components\\CollapsibleSection",
+    "\\src\\components\\FeatureCard",
     "\\src\\features",
-    "\\src\\features\\classState",
-    "\\src\\features\\SessionSettings",
-    "\\src\\features\\weather",
-    "\\src\\features\\websocket",
-    "\\src\\pages"
+    "\\src\\features\\classSelection",
+    "\\src\\features\\ConfigurationContent",
+    "\\src\\features\\presentation",
+    "\\src\\features\\schoolGong"
   ],
-  "SelectedNode": "\\src\\features\\ConfigurationContent\\ConfigureOptions.jsx",
+  "SelectedNode": "\\src\\features\\SessionSettings\\PresentationControlPanel.jsx",
   "PreviewInSolutionExplorer": false
 }

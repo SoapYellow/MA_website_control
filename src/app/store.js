@@ -9,10 +9,11 @@ import replayReducer from '../features/replay/replaySlice'
 import weatherReducer from '../features/SessionSettings/WeatherSlice'
 import heatmapReducer from '../features/heatmap/heatmapSlice'
 import classSelectionReducer from '../features/classSelection/classSlice'
-import presentationReducer from '../features/presentation/presentationSlice'
+//import presentationReducer from '../features/presentation/presentationSlice'
 import recordSlice from '../features/replay/recordSlice'
-import configurationReducer from '../features/ConfigurationContent/ConfigurationOptionsSlice';
+import configurationReducer from '../features/ConfigurationContent/ConfigurationOptionsSlice'
 import roomModuleReducer from '../features/ConfigurationContent/ConfigureRoomModulesSlice'
+import presentationReducer from '../features/ConfigurationContent/ConfigurePresentationSlice'
 
 export default configureStore({
     reducer: {
@@ -29,6 +30,6 @@ export default configureStore({
         classSelection: classSelectionReducer,
         presentation: presentationReducer,
         configuration: configurationReducer,
-        roomModules: roomModuleReducer
+        roomModules: roomModuleReducer,
   },
 });

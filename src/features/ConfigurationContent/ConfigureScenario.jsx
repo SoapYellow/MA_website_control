@@ -10,7 +10,7 @@ const ConfigureScenario = () => {
     const [scenarioName, setScenarioName] = useState("");
     const [showScenarioEditor, setShowScenarioEditor] = useState(false);
     const [events, setEvents] = useState([]);
-    const dispatch = useDispatch();
+    //const dispatch = useDispatch();
 
     // Drag and Drop functionality
     const handleOnDragEnd = (result) => {
@@ -260,8 +260,6 @@ const ConfigureScenario = () => {
                         </p>
                         <p className="header-item" style={{ width: "6%", color: "transparent" }}>.</p> {/* Delete Button space */}
                     </div>
-
-                    {/*<Divider/>*/}
 
                     {/* Drag & Drop Context for Scenario Events */}
                     <DragDropContext onDragEnd={handleOnDragEnd}>

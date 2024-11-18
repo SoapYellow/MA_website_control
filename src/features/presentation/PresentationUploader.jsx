@@ -19,6 +19,7 @@ const UploadButton = () => {
     const callback = async () => {
         data.slides = await convertUrls(data.slides)
         data.slides = data.slides.map(s => s.replace(/^.+,/, ""))
+        console.log("loadPresentation data:", data)
         emitJson('loadPresentation', data)
     }
 

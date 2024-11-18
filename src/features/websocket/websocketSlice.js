@@ -1,4 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
+import { useSelector } from 'react-redux';
+
 import { init, syncBehaviour } from '../classState/studentsSlice'
 import { init as canvasInit } from '../classCanvas/canvasSlice'
 import { updateReplayFiles, setLengthReplay, throwError, receiveRecording } from '../replay/recordSlice'
@@ -7,8 +9,9 @@ import { changeSlide } from '../presentation/presentationSlice'
 import { setImpulseButtonText } from '../behaviourControls/behaviourControlsSlice'
 import { setWeather } from '../SessionSettings/WeatherSlice';
 import { setVolume } from '../classState/studentsSlice'; // contains Volume methods?!
-
-
+import { getIsEnabledGlobal } from '../ConfigurationContent/RoomModuleUtils'
+import { sendRoomModuleParameters } from '../ConfigurationContent/ConfigureRoomModulesSlice'
+ 
 export const websocketSlice = createSlice({
     name: 'websocket',
     initialState: {
@@ -148,7 +151,15 @@ export const initSocket = (retry = false) => dispatch => {
     socket.onopen = e => {
         console.log("[socket] Connection established!")
         dispatch(connectionState('connected'))
-        requestBootstrapping()
+
+        const isEnabled = getIsEnabledGlobal();
+        console.log("Room Module Enabled:", isEnabled);
+        if (isEnabled) {
+            dispatch(sendRoomModuleParameters());
+        }
+        else {
+            requestBootstrapping()
+        }
 
         // Check available handlers after connection
         const availableHandlers = checkFunctionsExist(Object.keys(messageHandlers(dispatch)))

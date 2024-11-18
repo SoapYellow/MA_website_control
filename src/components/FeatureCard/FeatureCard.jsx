@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Button } from '@blueprintjs/core';
+import { ContentIsActiveProvider } from './ContentIsActiveContext';
 import './FeatureCard.css';
 
 /**
@@ -26,28 +27,30 @@ const FeatureCard = ({ title, collapsible, children, dragHandleProps }) => {
     };
 
     return (
-        <div className="feature-card" style={{ flex: 1, width: '100%', height: '100%' }}>
-            <div
-                className="card-header"
-                style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
-                {...dragHandleProps} // Only the header is used as a drag area
-            >
-                <span>{title}</span>
-                {collapsible && (
-                    <Button
-                        className="collapse-button"
-                        minimal
-                        icon={isCollapsed ? 'chevron-down' : 'chevron-up'}
-                        onClick={toggleCollapse}
-                    />
+        <ContentIsActiveProvider>
+            <div className="feature-card" style={{ flex: 1, width: '100%', height: '100%' }}>
+                <div
+                    className="card-header"
+                    style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+                    {...dragHandleProps} // Only the header is used as a drag area
+                >
+                    <span>{title}</span>
+                    {collapsible && (
+                        <Button
+                            className="collapse-button"
+                            minimal
+                            icon={isCollapsed ? 'chevron-down' : 'chevron-up'}
+                            onClick={toggleCollapse}
+                        />
+                    )}
+                </div>
+                {!isCollapsed && (
+                    <div className="card-content" style={{ flex: 1 }}>
+                        {children}
+                    </div>
                 )}
             </div>
-            {!isCollapsed && (
-                <div className="card-content" style={{ flex: 1 }}>
-                    {children}
-                </div>
-            )}
-        </div>
+        </ContentIsActiveProvider>
     );
 };
 

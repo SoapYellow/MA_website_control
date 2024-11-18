@@ -6,7 +6,11 @@ import { emit } from '../websocket/websocketSlice'
 
 const LoadClassButton = () => {
     const parameters = useSelector(selectRoomParameters)
-    const onClick = () => emit({ type: "classChange", ...parameters })
+    const onClick = () => {
+        emit(
+            { type: "classChange", ...parameters })
+        console.log("selectRoomParameters payload: ", parameters)
+    }
 
     return (
         <button className="btn btn-lg btn-success mt-4" onClick={onClick}>

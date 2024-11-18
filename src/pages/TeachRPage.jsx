@@ -10,6 +10,7 @@ import TeachRTooltip from "../components/Tooltip/TeachRTooltip"
 import SchoolGong from '../features/schoolGong/SchoolGong';
 import Weather from '../features/SessionSettings/Weather';
 import VolumeSlider from '../features/SessionSettings/VolumeSlider';
+import PresentationControlPanel from '../features/SessionSettings/PresentationControlPanel';
 {/* Bottom */ }
 {/* Right */ }
 
@@ -81,7 +82,7 @@ const TeachRPage = ({ onNext }) => {
                     <FeatureCard title='Weather' collapsible={true} ><Weather /></FeatureCard>
                     <FeatureCard title='Volume' collapsible={true} ><VolumeSlider /></FeatureCard>
                     <FeatureCard title='School Gong' collapsible={true} ><SchoolGong/></FeatureCard>
-                    <FeatureCard title='Presentation' collapsible={true} >Select a presentation to be displayed</FeatureCard>
+                    <FeatureCard title='Presentation' collapsible={true} ><PresentationControlPanel/></FeatureCard>
                     <FeatureCard title='Left 5' collapsible={true} >Insert idea for left content here!</FeatureCard>
                 </CollapsibleSection>
 
