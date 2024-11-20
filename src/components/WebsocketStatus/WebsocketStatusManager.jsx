@@ -31,22 +31,6 @@ const WebsocketStatusManager = () => {
         connect();
     }, [dispatch]);
 
-    //return (
-    //    <Button
-    //        className={`btn-status btn-${status2type[status]} ${connecting ? 'btn-loading' : ''}`}
-    //        onClick={() => connect(true)}
-    //        disabled={connecting || status === 'connected'}
-    //        intent={status2type[status]}
-    //    >
-    //        {connecting ? (
-    //            <Spinner size={20} />
-    //        ) : (
-    //            <span>
-    //                    {msg[status]} {status !== 'connected' && '(retry)'}
-    //            </span>
-    //        )}
-    //    </Button>
-    //);
     return (
         <div
             className={`btn-status btn-${status2type[status]} ${connecting ? 'btn-loading' : ''}`}

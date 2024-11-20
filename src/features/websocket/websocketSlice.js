@@ -11,6 +11,8 @@ import { setWeather } from '../SessionSettings/WeatherSlice';
 import { setVolume } from '../classState/studentsSlice'; // contains Volume methods?!
 import { getIsEnabledGlobal } from '../ConfigurationContent/RoomModuleUtils'
 import { sendRoomModuleParameters } from '../ConfigurationContent/ConfigureRoomModulesSlice'
+import { setThemes } from '../SessionSettings/ThemeSlice'
+import { requestThemes } from '../SessionSettings/ThemeSelectionPanel'
  
 export const websocketSlice = createSlice({
     name: 'websocket',
@@ -46,17 +48,19 @@ let socket
  * @param {string} message payload
  */
 export const emitMsg = (type, message) => {
-    console.log(`[socket] emit message of type ${type}`)
-    socket.send(`${type};${message}`)
-}
+    console.log(`[socket] emit message of type ${type} with payload:`, message);
+    socket.send(`${type};${message}`);
+};
 
 /**
  * Stringifies the payload object before sending it.
  * @param {string} type 
  * @param {object} payload
  */
-export const emitJson = (type, payload) => emitMsg(type, JSON.stringify(payload))
-
+export const emitJson = (type, payload) => {
+    console.log(`[socket] emit JSON of type ${type} with payload:`, payload);
+    emitMsg(type, JSON.stringify(payload));
+}
 /**
  * Stringifies a redux action before sending it.
  * @param {object} action 
@@ -128,7 +132,11 @@ const messageHandlers = dispatch => ({
     },
     setVolumeByUnity: (payload) => {
         dispatch(setVolume(payload))
-    }
+    },
+    setThemeNamesByUnity: (payload) => {
+        console.log("Received themes from Unity:", payload); // Debug
+        dispatch(setThemes(payload));
+    },
 });
 
 const handleMessage = (action, dispatch) => {
@@ -158,20 +166,21 @@ export const initSocket = (retry = false) => dispatch => {
             dispatch(sendRoomModuleParameters());
         }
         else {
-            requestBootstrapping()
+            requestBootstrapping();
+            requestThemes();
         }
 
         // Check available handlers after connection
         const availableHandlers = checkFunctionsExist(Object.keys(messageHandlers(dispatch)))
         dispatch(setAvailableHandlers(availableHandlers))
 
-        // Ask unity for controllers (non-existent or deactivated controllers lead 
+        // Ask unity for controllers (non-existent or deactivated controllers lead
         // to a deactivation of the functionality)
         requestControllerAvailability()
     }
 
     socket.onmessage = e => {
-        
+
         const action = JSON.parse(e.data)
 
         if (action.type === 'syncTeacher') {

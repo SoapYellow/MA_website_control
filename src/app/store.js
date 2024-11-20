@@ -14,6 +14,7 @@ import recordSlice from '../features/replay/recordSlice'
 import configurationReducer from '../features/ConfigurationContent/ConfigurationOptionsSlice'
 import roomModuleReducer from '../features/ConfigurationContent/ConfigureRoomModulesSlice'
 import presentationReducer from '../features/ConfigurationContent/ConfigurePresentationSlice'
+import ThemeSliceReducer from '../features/SessionSettings/ThemeSlice'
 
 export default configureStore({
     reducer: {
@@ -31,5 +32,6 @@ export default configureStore({
         presentation: presentationReducer,
         configuration: configurationReducer,
         roomModules: roomModuleReducer,
+        themes: ThemeSliceReducer,
   },
 });

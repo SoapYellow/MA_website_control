@@ -11,6 +11,7 @@ import SchoolGong from '../features/schoolGong/SchoolGong';
 import Weather from '../features/SessionSettings/Weather';
 import VolumeSlider from '../features/SessionSettings/VolumeSlider';
 import PresentationControlPanel from '../features/SessionSettings/PresentationControlPanel';
+import ThemeSelectionPanel from '../features/SessionSettings/ThemeSelectionPanel';
 {/* Bottom */ }
 {/* Right */ }
 
@@ -69,7 +70,7 @@ const TeachRPage = ({ onNext }) => {
             {/* Top Section */}
             <div style={{ flexShrink: 0 }}>
                 <CollapsibleSection position="top" title="Settings BEFORE the session" size={140} collapsible={true}>
-                    <FeatureCard title='Select Theme' collapsible={true} >Select Theme</FeatureCard>
+                    <FeatureCard title='Select Theme' collapsible={true} ><ThemeSelectionPanel/></FeatureCard>
                     <FeatureCard title='Select Scenario' collapsible={true} >Select Scenario</FeatureCard>
                     <FeatureCard title='Top 3' collapsible={true} >Insert idea for top content here!</FeatureCard>
                 </CollapsibleSection>
