@@ -7,7 +7,7 @@
     border-radius: 10px;
     width: 100%;
     max-width: 600px;
-    margin: 10px auto;
+    margin: 5px auto;
     text-align: center;
     color: var(--textcolor);
     background-color: var(--background);
@@ -16,38 +16,41 @@
 .slides-preview {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 10px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.slide-counter{
+    justify-content: center;
+    align-content: center;
 }
 
 .current-slide-preview {
-    width: 50%;
+    width: 60%;
 }
 
     .current-slide-preview img {
         border: 2px solid red;
-        width: 90%;
-        height: 90%
+        border-radius: 5px;
+        width: 95%;
+        height: 95%
     }
 
 .next-slide-preview {
-    width: 50%;
+    width: 40%;
+    height: 40%;
 }
 
     .next-slide-preview img {
         border: 2px solid green;
-        width: 80%;
-        height: 80%
+        width: 85%;
+        height: 85%
     }
-
-/* DEBUG */
-.presentation-view {
-    margin-top: 20px;
-}
 
 .button-group {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 14px;
+    align-content: center;
     margin-top: 5px;
 }
 

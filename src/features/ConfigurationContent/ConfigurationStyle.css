@@ -141,9 +141,9 @@
 }
 
 .tooltip-image {
-    width: 320px; 
-    height: 320px;
-    object-fit: cover;
+    width: 410px; 
+    height: 410px;
+    object-fit: contain;
     border-radius: 5px;
 }
 
@@ -266,7 +266,7 @@
     .slide-tile img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
         border-radius: 2px;
     }
 

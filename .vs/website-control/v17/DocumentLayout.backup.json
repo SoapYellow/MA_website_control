@@ -106,8 +106,12 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 19,
+          "SelectedChildIndex": 20,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 9,
@@ -118,8 +122,7 @@
               "RelativeToolTip": "src\\features\\classSelection\\LoadClassButton.jsx",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-11-18T17:27:51.013Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T17:27:51.013Z"
             },
             {
               "$type": "Document",
@@ -131,8 +134,7 @@
               "RelativeToolTip": "src\\features\\classSelection\\classes.js",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-18T17:27:47.908Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T17:27:47.908Z"
             },
             {
               "$type": "Document",
@@ -144,8 +146,7 @@
               "RelativeToolTip": "src\\features\\classSelection\\classSlice.js",
               "ViewState": "AgIAADYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-18T17:27:41.142Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T17:27:41.142Z"
             },
             {
               "$type": "Document",
@@ -157,8 +158,7 @@
               "RelativeToolTip": "src\\features\\ConfigurationContent\\RoomModuleUtils.js",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-18T17:15:50.259Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T17:15:50.259Z"
             },
             {
               "$type": "Document",
@@ -170,8 +170,7 @@
               "RelativeToolTip": "src\\features\\presentation\\utils.js",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-18T17:15:19.965Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T17:15:19.965Z"
             },
             {
               "$type": "Document",
@@ -183,8 +182,7 @@
               "RelativeToolTip": "src\\features\\ConfigurationContent\\ConfigureRoomModulesSlice.js",
               "ViewState": "AgIAADcAAAAAAAAAAAAwwFIAAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-18T16:33:41.094Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T16:33:41.094Z"
             },
             {
               "$type": "Document",
@@ -196,8 +194,7 @@
               "RelativeToolTip": "src\\features\\websocket\\websocketSlice.js",
               "ViewState": "AgIAAIQAAAAAAAAAAAAQwJ0AAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-18T16:28:14.308Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T16:28:14.308Z"
             },
             {
               "$type": "Document",
@@ -209,8 +206,7 @@
               "RelativeToolTip": "src\\app\\store.js",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-18T16:19:40.783Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T16:19:40.783Z"
             },
             {
               "$type": "Document",
@@ -222,8 +218,7 @@
               "RelativeToolTip": "src\\features\\presentation\\PresentationUploader.jsx",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-11-18T16:01:34.909Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T16:01:34.909Z"
             },
             {
               "$type": "Document",
@@ -235,8 +230,7 @@
               "RelativeToolTip": "src\\features\\presentation\\presentationSlice.js",
               "ViewState": "AgIAABsAAAAAAAAAAAAAACsAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-18T15:56:20.415Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T15:56:20.415Z"
             },
             {
               "$type": "Document",
@@ -248,8 +242,7 @@
               "RelativeToolTip": "src\\features\\presentation\\PresentationHeader.jsx",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-11-18T16:01:24.935Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T16:01:24.935Z"
             },
             {
               "$type": "Document",
@@ -261,8 +254,7 @@
               "RelativeToolTip": "src\\features\\presentation\\ListPresentationFiles.jsx",
               "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-11-18T16:01:20.903Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T16:01:20.903Z"
             },
             {
               "$type": "Document",
@@ -274,8 +266,7 @@
               "RelativeToolTip": "src\\features\\presentation\\ImportPresentation.jsx",
               "ViewState": "AgIAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-11-18T16:01:07.831Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T16:01:07.831Z"
             },
             {
               "$type": "Document",
@@ -287,8 +278,7 @@
               "RelativeToolTip": "src\\features\\presentation\\SlideControls.jsx",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-11-18T15:57:07.683Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T15:57:07.683Z"
             },
             {
               "$type": "Document",
@@ -300,8 +290,7 @@
               "RelativeToolTip": "src\\features\\SessionSettings\\Weather.css",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2024-11-18T15:29:49.818Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T15:29:49.818Z"
             },
             {
               "$type": "Document",
@@ -313,8 +302,7 @@
               "RelativeToolTip": "src\\components\\FeatureCard\\ContentIsActiveContext.js",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-18T14:37:14.317Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T14:37:14.317Z"
             },
             {
               "$type": "Document",
@@ -326,8 +314,7 @@
               "RelativeToolTip": "src\\components\\FeatureCard\\FeatureCard.jsx",
               "ViewState": "AgIAAAMAAAAAAAAAAAAAADYAAAACAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-11-18T14:32:34.426Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T14:32:34.426Z"
             },
             {
               "$type": "Document",
@@ -339,8 +326,7 @@
               "RelativeToolTip": "src\\components\\FeatureCard\\FeatureCard.css",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2024-11-18T14:33:03.821Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T14:33:03.821Z"
             },
             {
               "$type": "Document",
@@ -352,8 +338,7 @@
               "RelativeToolTip": "src\\features\\SessionSettings\\PresentationControlPanel.css",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2024-11-18T13:58:27.524Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T13:58:27.524Z"
             },
             {
               "$type": "Document",
@@ -363,7 +348,7 @@
               "RelativeDocumentMoniker": "src\\features\\SessionSettings\\PresentationControlPanel.jsx",
               "ToolTip": "D:\\Git-Projekte\\website-control\\src\\features\\SessionSettings\\PresentationControlPanel.jsx",
               "RelativeToolTip": "src\\features\\SessionSettings\\PresentationControlPanel.jsx",
-              "ViewState": "AgIAADMAAAAAAAAAAAAAAEYAAAArAAAAAAAAAA==",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABwAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
               "WhenOpened": "2024-11-18T13:52:23.116Z",
               "EditorCaption": ""
@@ -378,8 +363,7 @@
               "RelativeToolTip": "src\\pages\\TeachRPage.jsx",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-11-18T13:53:15.081Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T13:53:15.081Z"
             },
             {
               "$type": "Document",
@@ -391,8 +375,7 @@
               "RelativeToolTip": "src\\features\\ConfigurationContent\\ConfigurationStyle.css",
               "ViewState": "AgIAAAkBAAAAAAAAAAArwBwBAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2024-11-18T11:40:24.843Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T11:40:24.843Z"
             },
             {
               "$type": "Document",
@@ -404,8 +387,7 @@
               "RelativeToolTip": "src\\features\\ConfigurationContent\\ConfigurePresentation.jsx",
               "ViewState": "AgIAAD8AAAAAAAAAAAAAAJ0AAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2024-11-18T11:26:46.328Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-18T11:26:46.328Z"
             },
             {
               "$type": "Document",
@@ -417,12 +399,7 @@
               "RelativeToolTip": "src\\features\\ConfigurationContent\\ConfigurePresentationSlice.js",
               "ViewState": "AgIAAAkAAAAAAAAAAAAAAB4AAABCAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2024-11-18T11:35:17.395Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+              "WhenOpened": "2024-11-18T11:35:17.395Z"
             }
           ]
         }

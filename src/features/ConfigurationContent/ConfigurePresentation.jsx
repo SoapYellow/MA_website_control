@@ -1,8 +1,6 @@
-import Presentation from "../../pages/Presentation" /* OLD */
-
 import React, { useRef } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { Button, Divider, Icon } from '@blueprintjs/core';
+import { Button, Divider, Icon, Tooltip, Position } from '@blueprintjs/core';
 import { selectImages, selectCurrentSlideIndex, addImages, reorderImages, resetImages, removeImage, setCurrentSlide } from './ConfigurePresentationSlice';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import './ConfigurationStyle.css';
@@ -18,17 +16,33 @@ const ConfigurePresentation = () => {
     // Upload images
     const handleFileUpload = (event) => {
         const files = Array.from(event.target.files);
-        const imagePaths = files.map((file) => URL.createObjectURL(file)); // Erzeugt Blob-URLs für die Vorschau
-        dispatch(addImages(imagePaths));
+
+        const newImages = files.map(file => ({
+            name: file.name,
+            size: file.size,
+            url: URL.createObjectURL(file),
+        }));
+
+        dispatch(addImages(newImages));
     };
 
     // Upload folder
     const handleFolderUpload = (event) => {
-        const files = Array.from(event.target.files);
-        const imagePaths = files
-            .filter(file => file.type.startsWith('image/')) // image files only
-            .map(file => URL.createObjectURL(file)); // blob URLs for images
-        dispatch(addImages(imagePaths));
+        const files = Array.from(event.target.files).filter(file => file.type.startsWith('image/'));
+
+        const newImages = files.map(file => ({
+            name: file.name,
+            size: file.size,
+            url: URL.createObjectURL(file),
+        }));
+
+        dispatch(addImages(newImages));
+    };
+
+    const isDuplicateFile = (file, existingFiles) => {
+        return existingFiles.some(existingFile =>
+            existingFile.name === file.name && existingFile.size === file.size
+        );
     };
 
     // Delete all slides
@@ -119,7 +133,7 @@ const ConfigurePresentation = () => {
                     {(provided) => (
                         <div className="slide-list" {...provided.droppableProps} ref={provided.innerRef}>
                             {images.map((image, index) => (
-                                <Draggable key={image} draggableId={image} index={index}>
+                                <Draggable key={image.url} draggableId={image.url} index={index}>
                                     {(provided) => (
                                         <div
                                             className={`slide-tile ${index === currentSlideIndex ? 'active' : ''}`}
@@ -128,7 +142,16 @@ const ConfigurePresentation = () => {
                                             {...provided.dragHandleProps}
                                             onClick={() => goToSlide(index)}
                                         >
-                                            <img src={image} alt={`Slide ${index + 1}`} />
+                                            <Tooltip
+                                                content={<img src={image.url} alt={`Slide ${index + 1}`} className="tooltip-image" />}
+                                                position={Position.TOP}
+                                            >
+                                                <img
+                                                    src={image.url}
+                                                    alt={`Slide ${index + 1}`}
+                                                />
+                                            </Tooltip>
+                                            {/*<img src={image.url} alt={`Slide ${index + 1}`} />*/}
 
                                             <div className="slide-number">{index + 1}</div>
 
@@ -151,26 +174,6 @@ const ConfigurePresentation = () => {
                     )}
                 </Droppable>
             </DragDropContext>
-
-            {/* NAVIGATION DEBUG */}
-            {images.length > 0 && (
-                <div className="navigation-section">
-                Debug: 
-                    <button
-                        disabled={currentSlideIndex === 0}
-                        onClick={() => goToSlide(currentSlideIndex - 1)}
-                    >
-                        Previous
-                    </button>
-                    <span>Slide {currentSlideIndex + 1} / {images.length}</span>
-                    <button
-                        disabled={currentSlideIndex === images.length - 1}
-                        onClick={() => goToSlide(currentSlideIndex + 1)}
-                    >
-                        Next
-                    </button>
-                </div>
-            )}
         </div>
     );
 };

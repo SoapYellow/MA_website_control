@@ -1,16 +1,28 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-    images: [],
+    images: [], // Each image is an object: { name, size, url }
     currentSlideIndex: 0,
 };
 
+/**
+ * In this slice, presentations are managed in the form of 
+ * individual images that serve as slides. 
+ * They can be added or removed. The sequence can be defined. 
+ * The images can be displayed in the web app and sent to Unity.
+ */
 const presentationSlice = createSlice({
     name: 'presentation',
     initialState,
     reducers: {
         addImages: (state, action) => {
-            state.images = [...state.images, ...action.payload];
+            const newImages = action.payload.filter(newImage =>
+                !state.images.some(existingImage =>
+                    existingImage.name === newImage.name &&
+                    existingImage.size === newImage.size
+                )
+            );
+            state.images = [...state.images, ...newImages];
         },
         reorderImages: (state, action) => {
             state.images = action.payload;

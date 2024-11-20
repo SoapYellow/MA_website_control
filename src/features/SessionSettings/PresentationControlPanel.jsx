@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { selectImages, selectCurrentSlideIndex, setCurrentSlide } from '../ConfigurationContent/ConfigurePresentationSlice';
 import { useContentIsActive } from '../../components/FeatureCard/ContentIsActiveContext';
 import { Button, Divider, Icon } from '@blueprintjs/core';
-import { emitMsg } from '../websocket/websocketSlice'
+import { emit, emitJson, emitMsg } from '../websocket/websocketSlice'
 import './PresentationControlPanel.css';
 
 /**
@@ -16,47 +16,88 @@ const PresentationControlPanel = () => {
     const images = useSelector(selectImages);
     const currentSlideIndex = useSelector(selectCurrentSlideIndex);
     const { contentIsActive, setContentIsActive } = useContentIsActive(); // tell FeatureCard if content is active or not
-    const [isPresentationVisible, setPresentationVisible] = useState(false);
+    const [isPresentationVisible, setPresentationVisible] = useState(true);
+    const [hasSentSlides, setHasSentSlides] = useState(false);
+
+    // detect if slides are uploaded or not, inform FeatureCard
+    useEffect(() => {
+        setContentIsActive(images.length > 0);
+    }, [images, setContentIsActive]);
+
+    // initial send slides if available
+    useEffect(() => {
+        if (isPresentationVisible && !hasSentSlides) {
+            sendSlidesToUnity();
+        }
+    }, [isPresentationVisible, hasSentSlides]);
 
     // Function for switching the presentation (Show/Hide)
     const togglePresentationVisibility = () => {
         setPresentationVisible(!isPresentationVisible);
-        // EMIT
+
+        if (isPresentationVisible) {
+            emitJson("clearPresentation", {});
+            setHasSentSlides(false);
+        }
     };
 
-    // tell Feature cards about the activity state
-    const setContentVisibility = () => {
-        setContentIsActive((images.length > 0));
+    // Get the base64images and send them to Unity
+    const sendSlidesToUnity = () => {
+        if (hasSentSlides) return;
+
+        Promise.all(
+            images.map((imageObj) => {
+                const url = imageObj.url;
+
+                return fetch(url)
+                    .then((res) => res.blob()) // Convert to blob
+                    .then((blob) => {
+                        return new Promise((resolve) => {
+                            const reader = new FileReader();
+                            reader.onloadend = () => resolve(reader.result.split(",")[1]); // Extract the Base64 string
+                            reader.readAsDataURL(blob); // Convert Blob to Base64
+                        });
+                    });
+            })
+        ).then((base64Images) => {
+            const presentationData = {
+                slides: base64Images,  // Die Base64-Encoded Images
+                command: "loadPresentation",
+                aspectRatio: 4 / 3,
+            };
+
+            emitJson("loadPresentation", presentationData);
+            console.log("sendSlidesToUnity, data: ", presentationData);
+
+            setHasSentSlides(true);
+        }).catch((error) => {
+            console.error("Error when sending images to Unity: ", error);
+        });
     };
 
     // Navigation to the next slide
     const goToNextSlide = () => {
         if (currentSlideIndex < images.length - 1) {
-            dispatch(setCurrentSlide(currentSlideIndex + 1));
-            sendSlideIndexToUnity(currentSlideIndex);
+            const nextIndex = currentSlideIndex + 1;
+            dispatch(setCurrentSlide(nextIndex));
+            emitMsg("changeSlide", nextIndex);
         }
     };
 
     // Navigation to the previous slide
     const goToPreviousSlide = () => {
         if (currentSlideIndex > 0) {
-            dispatch(setCurrentSlide(currentSlideIndex - 1));
-            sendSlideIndexToUnity(currentSlideIndex);
+            const prevIndex = currentSlideIndex - 1;
+            dispatch(setCurrentSlide(prevIndex));
+            emitMsg("changeSlide", prevIndex);
         }
     };
-
-    const sendSlideIndexToUnity = (index) => {
-        emitMsg("changeSlide", index)
-    }
-
-    // check if presentation was uploaded or not
-    setContentVisibility()
 
     /* No presentation was uploaded: */
     if (!contentIsActive) {
         return (
             <div className="presentation-control-panel">
-                <h2>No presentation uploaded</h2>
+                <h6>No presentation uploaded</h6>
             </div>
         );
     }
@@ -76,12 +117,12 @@ const PresentationControlPanel = () => {
             <div className="slides-preview">
                 <div className="current-slide-preview">
                     <h6>Current</h6>
-                    <img src={images[currentSlideIndex]} alt={`Slide ${currentSlideIndex + 1}`} />
+                    <img src={images[currentSlideIndex].url} alt={`Slide ${currentSlideIndex + 1}`} />
                 </div>
                 <div className="next-slide-preview">
                     <h6>Next</h6>
                     {currentSlideIndex < images.length - 1 && (
-                        <img src={images[currentSlideIndex + 1]} alt={`Slide ${currentSlideIndex + 2}`} />
+                        <img src={images[currentSlideIndex + 1].url} alt={`Slide ${currentSlideIndex + 2}`} />
                     )}
                 </div>
             </div>
@@ -98,7 +139,7 @@ const PresentationControlPanel = () => {
                     </Button>
                 </p>
                 {/* INFO */}
-                <span>Slide {currentSlideIndex + 1} / {images.length}</span>
+                <span className="slide-counter">Slide {currentSlideIndex + 1} / {images.length}</span>
                 {/* NEXT */}
                 <p className="button-with-icon">
                     <Button
@@ -109,13 +150,6 @@ const PresentationControlPanel = () => {
                     </Button>
                 </p>
             </div>
-
-            {/* DEBUG */ }
-            {isPresentationVisible && (
-                <div className="presentation-view">
-                    <h7>Presentation visible in Unity!</h7>
-                </div>
-            )}
         </div>
     );
 };

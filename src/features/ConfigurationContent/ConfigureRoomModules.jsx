@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { RadioGroup, Radio, Slider, Switch, Tooltip, Position, Divider } from '@blueprintjs/core';
 import { useDispatch, useSelector } from 'react-redux';
-import TeachRTooltip from "../../components/Tooltip/TeachRTooltip"
 import { setWeatherPreset, selectWeatherPreset } from '../SessionSettings/WeatherSlice'
 import { setNumStudentsPreset, selectNumStudentsPreset } from './ConfigurationOptionsSlice';
 import { setChair, setClassroom, setFront, setOutdoor, setMessiness, setIsEnabled } from './ConfigureRoomModulesSlice';
@@ -32,6 +31,8 @@ const roomToFrontOptions = {
  * - set a front layout.
  * - Set an outdoor option.
  * - Modify the classrooms messiness factor.
+ * - Select the number of students.
+ * - Choose the weather.
  * 
  * The use of RoomModules can be activated and deactivated, with “deactivated” being the default setting.
  *
@@ -113,7 +114,7 @@ const ConfigureRoomModules = () => {
                                 {isEnabled ? (
                                     <Tooltip
                                         content={<img src={ClassroomImages[key]} alt={key} className="tooltip-image" />}
-                                        position={Position.TOP}
+                                        position={Position.BOTTOM}
                                     >
                                         <img
                                             src={ClassroomImages[key]}
