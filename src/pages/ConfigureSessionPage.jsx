@@ -11,6 +11,7 @@ import ConfigureScenario from '../features/ConfigurationContent/ConfigureScenari
 import ConfigurePresentation from '../features/ConfigurationContent/ConfigurePresentation';
 import ConfigureRoomModules from '../features/ConfigurationContent/ConfigureRoomModules';
 import ConfigureDocumentation from '../features/ConfigurationContent/ConfigureDocumentation';
+import Heatmap from './Heatmap'
 import '../constants/ColorCodes.css';
 
 // available sub-pages as steps of the configuration process
@@ -19,7 +20,8 @@ const steps = [
     'Scenario',
     'Presentation',
     'Room Modules',
-    'Documentation'
+    'Documentation',
+    'Heatmap'
 ];
 
 /**
@@ -38,7 +40,8 @@ const ConfigureSessionPage = ({ onNext }) => {
         1: ConfigureScenario,
         2: ConfigurePresentation,
         3: ConfigureRoomModules,
-        4: ConfigureDocumentation
+        4: ConfigureDocumentation,
+        5: Heatmap
     };
 
     const ActiveComponent = tabComponents[currentStep];

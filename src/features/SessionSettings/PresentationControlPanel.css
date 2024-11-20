@@ -54,11 +54,20 @@
     margin-top: 5px;
 }
 
+.button-with-left-icon .bp5-button {
+    background-color: var(--background) !important;
+    color: var(--textcolor) !important;
+}
+
 .button-with-icon {
     margin: 0;
     padding: 0;
 }
 
-    .button-with-icon .bp5-button svg {
-        color: var(--select) !important;
+    .button-with-icon .bp5-button{
+        background-color: var(--background) !important;
     }
+
+        .button-with-icon .bp5-button svg {
+            color: var(--select) !important;
+        }

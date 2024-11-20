@@ -78,27 +78,39 @@ const Main = () => (
         <Hotkeys />
 
         {/* Pages */}
-        <NavBar />
-        <div className='container-fluid'>
-            <div className='row'>
-                {/* Sidebar, contains Dropdown, SchoolGong and Events (Scenarios with Timer).*/}
-                <div className='col-md-2'>
-                    <SidebarMenu />
-                </div>
-                {/* Main content that starts after the sidebar */}
-                <main className='col-md-10 ml-sm-auto px-md-4' role='main'>
-                    <Routes>
-                        <Route path="/" element={<pages.Dashboard />} />
-                        <Route path="/scenario" element={<pages.Scenario />} />
-                        <Route path="/Weather" element={<pages.Weather />} />
-                        <Route path="/replay" element={<pages.Replay />} />
-                        <Route path="/heatmap" element={<pages.Heatmap />} />
-                        <Route path="/classSelection" element={<pages.ClassSelection />} />
-                        <Route path="/presentation" element={<pages.Presentation />} />
-                        <Route path="/mainPage" element={<pages.MainPage />} />
-                    </Routes>
-                </main>
-            </div>
+        {/*<NavBar />*/}
+        <div className='container-fluid' style={{ backgroundColor: "gray" }}>
+            <main className='ml-sm-auto' role='main'>
+                <Routes>
+                    <Route path="/" element={<pages.Dashboard />} />
+                    <Route path="/scenario" element={<pages.Scenario />} />
+                    <Route path="/Weather" element={<pages.Weather />} />
+                    <Route path="/replay" element={<pages.Replay />} />
+                    <Route path="/heatmap" element={<pages.Heatmap />} />
+                    <Route path="/classSelection" element={<pages.ClassSelection />} />
+                    <Route path="/presentation" element={<pages.Presentation />} />
+                    <Route path="/mainPage" element={<pages.MainPage />} />
+                </Routes>
+            </main>
+            {/*<div className='row'>*/}
+            {/*    */}{/* Sidebar, contains Dropdown, SchoolGong and Events (Scenarios with Timer).*/}
+            {/*    */}{/*<div className='col-md-2'>*/}
+            {/*    */}{/*    <SidebarMenu />*/}
+            {/*    */}{/*</div>*/}
+            {/*    */}{/* Main content that starts after the sidebar */}
+            {/*    <main className='ml-sm-auto' role='main'>*/}
+            {/*        <Routes>*/}
+            {/*            <Route path="/" element={<pages.Dashboard />} />*/}
+            {/*            <Route path="/scenario" element={<pages.Scenario />} />*/}
+            {/*            <Route path="/Weather" element={<pages.Weather />} />*/}
+            {/*            <Route path="/replay" element={<pages.Replay />} />*/}
+            {/*            <Route path="/heatmap" element={<pages.Heatmap />} />*/}
+            {/*            <Route path="/classSelection" element={<pages.ClassSelection />} />*/}
+            {/*            <Route path="/presentation" element={<pages.Presentation />} />*/}
+            {/*            <Route path="/mainPage" element={<pages.MainPage />} />*/}
+            {/*        </Routes>*/}
+            {/*    </main>*/}
+            {/*</div>*/}
         </div>
     </Router>
 )

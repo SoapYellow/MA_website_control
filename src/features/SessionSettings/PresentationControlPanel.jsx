@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { selectImages, selectCurrentSlideIndex, setCurrentSlide } from '../ConfigurationContent/ConfigurePresentationSlice';
 import { useContentIsActive } from '../../components/FeatureCard/ContentIsActiveContext';
-import { Button, Divider, Icon } from '@blueprintjs/core';
-import { emit, emitJson, emitMsg } from '../websocket/websocketSlice'
+import { Button, Icon } from '@blueprintjs/core';
+import { emitJson, emitMsg } from '../websocket/websocketSlice'
 import './PresentationControlPanel.css';
 
 /**
@@ -61,7 +61,7 @@ const PresentationControlPanel = () => {
             })
         ).then((base64Images) => {
             const presentationData = {
-                slides: base64Images,  // Die Base64-Encoded Images
+                slides: base64Images,  // Base64-Encoded Images
                 command: "loadPresentation",
                 aspectRatio: 4 / 3,
             };

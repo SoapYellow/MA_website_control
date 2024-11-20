@@ -6,6 +6,7 @@ import MenuBar from '../components/MenuBar/MenuBar';
 import ConfigureSessionPage from '../pages/ConfigureSessionPage';
 import TeachRPage from '../pages/TeachRPage';
 import DashboardPage from '../pages/DashboardPage';
+import Dashboard from './Dashboard'
 
 const steps = ['Configure Session', 'Teach-R', 'End Session'];
 
@@ -38,6 +39,8 @@ const MainPage = () => {
                 return <TeachRPage onNext={handleNextStep} />;
             case 2:
                 return <DashboardPage onNext={handleNextStep} />;
+            case 3:
+                return <Dashboard/>;
             default:
                 return <div>Unknown Step</div>;
         }
