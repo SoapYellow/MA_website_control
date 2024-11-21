@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useContentIsActive } from '../../components/FeatureCard/ContentIsActiveContext';
 import { Button } from '@blueprintjs/core';
 
-import { emitJson } from '../websocket/websocketSlice'
+import { emit, emitJson } from '../websocket/websocketSlice'
 import { selectThemeList, selectCurrentTheme, selectTheme } from './ThemeSlice'
 import './ThemeSelectionPanel.css';
 
@@ -13,9 +13,15 @@ const ThemeSelectionPanel = () => {
     const selectedTheme = useSelector(selectCurrentTheme);
 
     // Function to handle theme selection
-    const handleThemeChange = (theme) => {
-        dispatch(selectTheme(theme));
-        emitJson('themeChange', { selectedTheme: theme });
+    const handleThemeChange = (themeChange) => {
+        dispatch(selectTheme(themeChange));
+        emit({
+            type: 'themeChange',
+            theme: themeChange,
+            skip: true, // ToDo
+            globalKnowledge: false // ToDo
+        })
+        
     };
 
     return (

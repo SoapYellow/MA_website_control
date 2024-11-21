@@ -140,13 +140,13 @@ const ConfigureOptions = () => {
                         iconColor="var(--highlight_1)"
                         tooltipDirection="right" />
                     <div className="switch-with-labels">
-                        <span>Option A</span>
+                        <span>manually</span>
                         <Switch
                             checked={interventionTypePreset === 'B'}
                             onChange={(e) => handleInterventionSwitch(e.target.checked)}
                             className="custom-switch"
                         />
-                        <span>Option B</span>
+                        <span>automatically</span>
                     </div>
                 </div>
             </div>
