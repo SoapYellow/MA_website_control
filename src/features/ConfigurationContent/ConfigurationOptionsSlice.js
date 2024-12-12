@@ -1,13 +1,13 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { act } from 'react';
 
 const initialState = {
     numStudentsPreset: Number(localStorage.getItem('numStudentsPreset')) || 30,
-    unrestLevelPreset: Number(localStorage.getItem('unrestLevelPreset')) || 5,
-    isSilentWorkPreset: JSON.parse(localStorage.getItem('isSilentWorkPreset')) || false,
-    interventionTypePreset: localStorage.getItem('interventionTypePreset') || 'A',
-    volumePreset: Number(localStorage.getItem('volumePreset')) || 5,
+    disorderLevel: Number(localStorage.getItem('disorderLevelPreset')) || 5,
+    startingSituationPreset: JSON.parse(localStorage.getItem('startingSituation')) || 'seatwork',
+    interventionControlPreset: localStorage.getItem('interventionControlPreset') || 'manually',
     NoiseLevelPreset: Number(localStorage.getItem('volumePreset')) || 5,
-    logFileNamePreset: localStorage.getItem('logFileNamePreset') || 'logfile',
+    logFileNamePreset: localStorage.getItem('logFileNamePreset') || ' ',
     useEventLoggingPreset: JSON.parse(localStorage.getItem('useEventLoggingPreset')) || false,
     eventLoggingSelectAllPreset: JSON.parse(localStorage.getItem('eventLoggingSelectAllPreset')) || false,
     eventLoggingSelectNonePreset: JSON.parse(localStorage.getItem('eventLoggingSelectNonePreset')) || false,
@@ -19,10 +19,9 @@ const initialState = {
  * 
  * It handles the following configurations:
  * - Number of students.
- * - Level of unrest.
- * - Silent work mode.
+ * - Level of disorder.
+ * - Starting situation.
  * - Disruption intervention type.
- * - Volume level.
  * - Noise level.
  * - Log file name.
  * - use Event logging.
@@ -31,10 +30,9 @@ const initialState = {
  * - use SpeechTools.
  * 
  * @property {number} numStudentsPreset - Number of students in the class.
- * @property {number} unrestLevelPreset - The level of unrest in the classroom.
- * @property {boolean} isSilentWorkPreset - Whether silent work is enabled or not.
- * @property {string} interventionTypePreset - The type of intervention ('A' or 'B') for disruptions.
- * @property {number} volumePreset - The volume level in the classroom.
+ * @property {number} disorderLevel - The level of disorder in the classroom.
+ * @property {boolean} startingSituationPreset -  Seatwork vs. attention forward.
+ * @property {string} interventionControlPreset - The type of intervention (manually vs. hybrid) for disruptions.
  * @property {number} noiseLevelPreset - The noise level in the classroom.
  * @property {string} logFileNamePreset - The name of the log file.
  * @property {boolean} useEventLoggingPreset - Whether event logging is enabled or not.
@@ -49,55 +47,48 @@ export const configurationSlice = createSlice({
     reducers: {
         setNumStudentsPreset: (state, action) => {
             state.numStudentsPreset = action.payload;
-            localStorage.setItem('numStudentsPreset', action.payload.toString());
-            console.log("setNumStudentsPreset to", action.payload);
+        //    localStorage.setItem('numStudentsPreset', action.payload.toString());
         },
-        setUnrestLevelPreset: (state, action) => {
-            state.unrestLevelPreset = action.payload;
-            localStorage.setItem('unrestLevelPreset', action.payload.toString());
-            console.log("setUnrestLevelPreset to", action.payload);
+        setDisorderLevelPreset: (state, action) => {
+            state.disorderLevelPreset = action.payload;
+            //    localStorage.setItem('disorderLevelPreset', action.payload.toString());
+            console.log("set disorder level to ", action.payload);
         },
-        setIsSilentWorkPreset: (state, action) => {
-            state.isSilentWorkPreset = action.payload;
-            localStorage.setItem('isSilentWorkPreset', JSON.stringify(action.payload));
-            console.log("setIsSilentWorkPreset to", action.payload);
+        setStartingSituationPreset: (state, action) => {
+            state.startingSituationPreset = action.payload;
+            //    localStorage.setItem('startingSituationPreset', JSON.stringify(action.payload));
+            console.log("set starting situation to ", action.payload);
         },
-        setInterventionTypePreset: (state, action) => {
-            state.interventionTypePreset = action.payload;
-            localStorage.setItem('interventionTypePreset', action.payload);
-            console.log("setInterventionTypePreset to", action.payload);
+        setInterventionControlPreset: (state, action) => {
+            state.interventionControlPreset = action.payload;
+            //    localStorage.setItem('interventionControlPreset', action.payload);
+            console.log("set intervention to ", action.payload);
         },
         setVolumePreset: (state, action) => {
             const roundedValue = parseFloat(action.payload.toFixed(2));
             state.volumePreset = roundedValue;
-            localStorage.setItem('volumePreset', roundedValue.toString());
-            console.log("setVolumePreset to", roundedValue);
+        //    localStorage.setItem('volumePreset', roundedValue.toString());
         },
         setNoiseLevelPreset: (state, action) => {
             const roundedValue = parseFloat(action.payload.toFixed(2));
             state.noiseLevelPreset = roundedValue;
-            localStorage.setItem('noiseLevelPreset', roundedValue.toString());
-            console.log("setNoiseLevelPreset to", roundedValue);
+        //    localStorage.setItem('noiseLevelPreset', roundedValue.toString());
         },
         setLogFileNamePreset: (state, action) => {
             state.logFileNamePreset = action.payload;
-            localStorage.setItem('logFileNamePreset', action.payload);
-            console.log("setLogFileNamePreset to", action.payload);
+        //    localStorage.setItem('logFileNamePreset', action.payload);
         },
         setUseEventLoggingPreset: (state, action) => {
             state.useEventLoggingPreset = action.payload;
-            localStorage.setItem('useEventLoggingPreset', JSON.stringify(action.payload));
-            console.log("setUseEventLoggingPreset to", action.payload);
+        //    localStorage.setItem('useEventLoggingPreset', JSON.stringify(action.payload));
         },
         setEnableAllScriptsPreset: (state, action) => {
             state.enableAllScriptsPreset = action.payload;
-            localStorage.setItem('enableAllScriptsPreset', JSON.stringify(action.payload));
-            console.log("setEnableAllScriptsPreset to", action.payload);
+        //    localStorage.setItem('enableAllScriptsPreset', JSON.stringify(action.payload));
         },
         setUseSpeechToolsPreset: (state, action) => {
             state.useSpeechToolsPreset = action.payload;
-            localStorage.setItem('useSpeechToolsPreset', JSON.stringify(action.payload));
-            console.log("setUseSpeechToolsPreset to", action.payload);
+        //    localStorage.setItem('useSpeechToolsPreset', JSON.stringify(action.payload));
         },
         resetDefaults: (state) => {
             Object.keys(initialState).forEach((key) => {
@@ -110,11 +101,10 @@ export const configurationSlice = createSlice({
 
 export const {
     setNumStudentsPreset,
-    setUnrestLevelPreset,
-    setIsSilentWorkPreset,
-    setInterventionTypePreset,
+    setDisorderLevelPreset,
+    setStartingSituationPreset,
+    setInterventionControlPreset,
     setNoiseLevelPreset,
-    setVolumePreset,
     setLogFileNamePreset,
     setUseEventLoggingPreset,
     setEnableAllScriptsPreset,
@@ -124,10 +114,9 @@ export const {
 
 // Selectors to get the states from the Redux Store
 export const selectNumStudentsPreset = (state) => state.configuration.numStudentsPreset;
-export const selectUnrestLevelPreset = (state) => state.configuration.unrestLevelPreset;
-export const selectIsSilentWorkPreset = (state) => state.configuration.isSilentWorkPreset;
-export const selectInterventionTypePreset = (state) => state.configuration.interventionTypePreset;
-export const selectVolumePreset = (state) => state.configuration.volumePreset;
+export const selectDisorderLevelPreset = (state) => state.configuration.disorderLevelPreset;
+export const selectStartingSituationPreset = (state) => state.configuration.startingSituationPreset;
+export const selectInterventionControlPreset = (state) => state.configuration.interventionControlPreset;
 export const selectNoiseLevelPreset = (state) => state.configuration.noiseLevelPreset;
 export const selectLogFileNamePreset = (state) => state.configuration.logFileNamePreset;
 export const selectUseEventLoggingPreset = (state) => state.configuration.useEventLoggingPreset;

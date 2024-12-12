@@ -6,20 +6,18 @@ import './ConfigurationStyle.css';
 
 import {
     setNumStudentsPreset,
-    setUnrestLevelPreset,
-    setIsSilentWorkPreset,
-    setInterventionTypePreset,
-    setVolumePreset,
+    setDisorderLevelPreset,
+    setStartingSituationPreset,
+    setInterventionControlPreset,
     setNoiseLevelPreset,
     setLogFileNamePreset,
     setUseEventLoggingPreset,
     setEnableAllScriptsPreset,
     setUseSpeechToolsPreset,
     selectNumStudentsPreset,
-    selectUnrestLevelPreset,
-    selectIsSilentWorkPreset,
-    selectInterventionTypePreset,
-    selectVolumePreset,
+    selectDisorderLevelPreset,
+    selectStartingSituationPreset,
+    selectInterventionControlPreset,
     selectNoiseLevelPreset,
     selectLogFileNamePreset,
     selectUseEventLoggingPreset,
@@ -35,12 +33,11 @@ import { setWeatherPreset, selectWeatherPreset } from '../SessionSettings/Weathe
  *
  * It allows users to:
  * - Set the number of students.
- * - Adjust the level of unrest.
- * - Enable or disable silent work.
+ * - Adjust the level of disorder.
+ * - Choose the starting situation.
  * - Choose an intervention type for disruptions.
  * - Modify weather conditions.
  * - Set the noise level.
- * - Set the volume level.
  * - Configure event logging options.
  * - Enable or disable recording functionality.
  *
@@ -51,16 +48,15 @@ const ConfigureOptions = () => {
 
     // Select the values from the Redux store
     const numStudentsPreset = useSelector(selectNumStudentsPreset);
-    const unrestLevelPreset = useSelector(selectUnrestLevelPreset);
-    const isSilentWorkPresest = useSelector(selectIsSilentWorkPreset);
-    const interventionTypePreset = useSelector(selectInterventionTypePreset);
+    const disorderLevelPreset = useSelector(selectDisorderLevelPreset);
+    const startingSituationPresest = useSelector(selectStartingSituationPreset);
+    const interventionControlPreset = useSelector(selectInterventionControlPreset);
 
     // Fallback for invalid values
     const safeNumStudents = Number.isFinite(numStudentsPreset) ? numStudentsPreset : 1;
-    const safeUnrestLevel = Number.isFinite(unrestLevelPreset) ? unrestLevelPreset : 0;
+    const safeDisorderLevel = Number.isFinite(disorderLevelPreset) ? disorderLevelPreset : 0;
 
     const weatherPreset = useSelector(selectWeatherPreset);
-    const volumePreset = useSelector(selectVolumePreset);
     const noiseLevelPreset = useSelector(selectNoiseLevelPreset);
     const logFileNamePreset = useSelector(selectLogFileNamePreset);
     const eventLoggingPreset = useSelector(selectUseEventLoggingPreset);
@@ -68,7 +64,11 @@ const ConfigureOptions = () => {
     const useSpeechToolsPreset = useSelector(selectUseSpeechToolsPreset);
 
     const handleInterventionSwitch = (checked) => {
-        dispatch(setInterventionTypePreset(checked ? 'B' : 'A'));
+        dispatch(setInterventionControlPreset(checked ? 'hybrid' : 'manually'));
+    };
+
+    const handleStartingSituationSwitch = (checked) => {
+        dispatch(setStartingSituationPreset(checked ? 'attentionForward' : 'seatwork'));
     };
 
     return (
@@ -79,7 +79,7 @@ const ConfigureOptions = () => {
                 <div className="label-container">
                     <label>Number of students</label>
                     <TeachRTooltip
-                        content="How many students should be there?"
+                        content="Amount of students in the classroom"
                         icon="info-sign"
                         iconColor="var(--highlight_1)"
                         tooltipDirection="right" />
@@ -97,19 +97,28 @@ const ConfigureOptions = () => {
 
             <div className="config-section">
                 <div className="label-container">
-                    <label>Unruhelevel / Level of unrest</label>
+                    <label>Level of disorder</label>
                     <TeachRTooltip
-                        content="How restless should the class be? @Axel"
+                        content=
+                        <div>
+                            <p>An increasing level represents a raising chance to missbehave on each student.</p>
+                            <ul>
+                                <li>0: absolute disciplin, class behaviour soleley derived by coach</li>
+                                <li>1: rare automatic occurence of misbehavior</li>
+                                <li>2: occasional automatic occurence of misbehavior</li>
+                                <li>3: chaotic class</li>
+                            </ul>
+                        </div>
                         icon="info-sign"
                         iconColor="var(--highlight_1)"
                         tooltipDirection="right" />
                     <Slider
                         min={0}
-                        max={10}
+                        max={3}
                         stepSize={1}
-                        labelStepSize={2}
-                        value={safeUnrestLevel}
-                        onChange={(value) => dispatch(setUnrestLevelPreset(value))}
+                        labelStepSize={1}
+                        value={safeDisorderLevel}
+                        onChange={(value) => dispatch(setDisorderLevelPreset(value))}
                         className="custom-slider"
                     />
                 </div>
@@ -117,36 +126,39 @@ const ConfigureOptions = () => {
 
             <div className="config-section">
                 <label className="label-container">
-                    <Checkbox
-                        checked={isSilentWorkPresest}
-                        label="Stillarbeit / Silent work"
-                        onChange={(e) => dispatch(setIsSilentWorkPreset(e.target.checked))}
-                        className="custom-checkbox"
-                    />
-                    <TeachRTooltip
-                        content="What should the students do at the beginning?"
-                        icon="info-sign"
-                        iconColor="var(--highlight_1)"
-                        tooltipDirection="right" />
+                    <label className="custom-label">Starting situation:</label>
+                    <div className="switch-with-labels">
+                        <TeachRTooltip
+                            content="Seatwork vs. attention forward"
+                            icon="info-sign"
+                            iconColor="var(--highlight_1)"
+                            tooltipDirection="right" />
+                    <span>Seatwork</span>
+                    <Switch
+                        checked={startingSituationPresest === 'attentionForward'}
+                            onChange={(e) => handleStartingSituationSwitch(e.target.checked)}
+                        className="custom-switch"/>
+                    <span style={{ alignItems: "flex-start" }}>Attention forward</span>
+                    </div>
                 </label>
             </div>
 
             <div className="config-section">
                 <div className="label-container">
-                    <label className="custom-label">Disruption intervention:</label>
+                    <label className="custom-label">Intervention control:</label>
                     <TeachRTooltip
-                        content="What type of intervention detection should be used? @Axel"
+                        content="Just coach can change behavior vs. proximity of teacher intervents misbehavior"
                         icon="info-sign"
                         iconColor="var(--highlight_1)"
                         tooltipDirection="right" />
                     <div className="switch-with-labels">
                         <span>manually</span>
                         <Switch
-                            checked={interventionTypePreset === 'B'}
+                            checked={interventionControlPreset === 'hybrid'}
                             onChange={(e) => handleInterventionSwitch(e.target.checked)}
                             className="custom-switch"
                         />
-                        <span>automatically</span>
+                        <span>hybrid</span>
                     </div>
                 </div>
             </div>
@@ -189,32 +201,14 @@ const ConfigureOptions = () => {
                 </div>                
             </div>
 
-            <div className="config-section">
-                <div className="label-container">
-                    <label className="custom-label">Volume:</label>
-                    <div className="volume-slider">
-                        <Slider
-                            min={0}
-                            max={10}
-                            stepSize={0.05}
-                            labelStepSize={10}
-                            value={volumePreset}
-                            onChange={(value) => dispatch(setVolumePreset(value))}
-                            className="custom-slider"
-                            labelRenderer={(val) => Math.round(val)}
-                        />
-                    </div>
-                </div>
-            </div>
-
             <Divider />
 
             {/* EVENT LOGGER */}
-            <h6 className="custom-heading">Eventlogging</h6>
+            <h6 className="custom-heading">Data collection</h6>
 
             <div className="config-section">
                 <div className="label-container">
-                    <label className="custom-label">Log File Name:</label>
+                    <label className="custom-label">Directory name:</label>
                     <TeachRTooltip
                         content="How should the measurement logs be named? Optional field. The date and time of the start of the measurement are always appended to prevent accidental over-saving."
                         icon="info-sign"

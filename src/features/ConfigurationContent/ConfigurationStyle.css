@@ -55,10 +55,14 @@
     }
 
 .custom-switch {
-    margin: 0px 10px 0px 10px !important;
+    margin: 0px 5px 0px 10px !important;
     position: relative;
 }
 
+.bp5-control.bp5-switch:not(.bp5-align-right) {
+    padding-left: 38px !important;
+    padding-right: 0px !important;
+}
 
 .bp5-control.bp5-switch .bp5-control-indicator {
     background-color: var(--highlight_1) !important;

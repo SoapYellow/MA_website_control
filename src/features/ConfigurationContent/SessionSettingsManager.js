@@ -1,10 +1,10 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
-    setNumStudentsPreset, setUnrestLevelPreset, setIsSilentWorkPreset, setInterventionTypePreset, setVolumePreset,
+    setNumStudentsPreset, setDisorderLevelPreset, setStartingSituationPreset, setInterventionControlPreset,
     setLogFileNamePreset, setUseEventLoggingPreset, setEnableAllScriptsPreset,
     setUseSpeechToolsPreset,
-    selectNumStudentsPreset, selectUnrestLevelPreset, selectIsSilentWorkPreset, selectInterventionTypePreset, selectVolumePreset,
+    selectNumStudentsPreset, selectDisorderLevelPreset, selectStartingSituationPreset, selectInterventionControlPreset,
     selectLogFileNamePreset, selectUseEventLoggingPreset, selectEnableAllScriptsPreset,
     selectUseSpeechToolsPreset
 } from './ConfigurationOptionsSlice';
@@ -29,13 +29,11 @@ const SessionSettingsManager = () => {
 
     // Get session options from the Redux Store
     const numStudents = useSelector(selectNumStudentsPreset);
-    const unrestLevel = useSelector(selectUnrestLevelPreset);
-    const isSilentWork = useSelector(selectIsSilentWorkPreset);
-    const interventionType = useSelector(selectInterventionTypePreset);
+    const disorderLevel = useSelector(selectDisorderLevelPreset);
+    const startingSituation = useSelector(selectStartingSituationPreset);
+    const interventionControl = useSelector(selectInterventionControlPreset);
 
     const noiseLevel = useSelector(selectNoiseLevel);
-    const volume = useSelector(selectVolumePreset);
-
     const weatherPreset = useSelector(selectWeatherPreset);
 
     const logFileName = useSelector(selectLogFileNamePreset);
@@ -54,11 +52,10 @@ const SessionSettingsManager = () => {
         console.log("save settings")
         const settings = {
             numStudents,
-            unrestLevel,
-            isSilentWork,
-            interventionType,
+            disorderLevel,
+            startingSituation,
+            interventionControl,
             noiseLevel,
-            volume,
             weatherPreset,
             useEventLogging,
             logFileName,
@@ -89,10 +86,9 @@ const SessionSettingsManager = () => {
             reader.onload = (e) => {
                 const settings = JSON.parse(e.target.result);
                 dispatch(setNumStudentsPreset(settings.numStudents));
-                dispatch(setUnrestLevelPreset(settings.unrestLevel));
-                dispatch(setIsSilentWorkPreset(settings.isSilentWork));
-                dispatch(setInterventionTypePreset(settings.interventionType));
-                dispatch(setVolumePreset(settings.volume));
+                dispatch(setDisorderLevelPreset(settings.disorderLevel));
+                dispatch(setStartingSituationPreset(settings.startingSituation));
+                dispatch(setInterventionControlPreset(settings.interventionControl));
                 dispatch(setWeatherPreset(settings.weatherPreset));
                 dispatch(setLogFileNamePreset(settings.logFileName));
                 dispatch(setUseEventLoggingPreset(settings.useEventLogging));
