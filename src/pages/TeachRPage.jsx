@@ -70,8 +70,8 @@ const TeachRPage = ({ onNext }) => {
             {/* Top Section */}
             <div style={{ flexShrink: 0 }}>
                 <CollapsibleSection position="top" title="Settings BEFORE the session" size={140} collapsible={true}>
-                    <FeatureCard title='Select Theme' collapsible={true} ><ThemeSelectionPanel/></FeatureCard>
-                    <FeatureCard title='Select Scenario' collapsible={true} >Select Scenario</FeatureCard>
+                    <FeatureCard title='Theme' collapsible={false} ><ThemeSelectionPanel /></FeatureCard>
+                    <FeatureCard title='Scenario' collapsible={false} >Select Scenario</FeatureCard>
                     <FeatureCard title='Top 3' collapsible={true} >Insert idea for top content here!</FeatureCard>
                 </CollapsibleSection>
             </div>

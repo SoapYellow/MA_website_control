@@ -63,6 +63,7 @@ const ConfigureOptions = () => {
     const enableAllScriptsPreset = useSelector(selectEnableAllScriptsPreset);
     const useSpeechToolsPreset = useSelector(selectUseSpeechToolsPreset);
 
+    // helper functions to convert boolean into strings:
     const handleInterventionSwitch = (checked) => {
         dispatch(setInterventionControlPreset(checked ? 'hybrid' : 'manually'));
     };
@@ -205,61 +206,77 @@ const ConfigureOptions = () => {
 
             {/* EVENT LOGGER */}
             <h6 className="custom-heading">Data collection</h6>
+            <p className="custom-explanation">Data can be found in: StreamingAssets/Measurements/</p>
+            <div className="config-section">
+                <div className="label-container">
+                    <label className="custom-label">Start of data collection:</label>
+                    <TeachRTooltip
+                        content="Collecting data can be started after connecting to VR or will be started immediatly with connection."
+                        icon="info-sign"
+                        iconColor="var(--highlight_1)"
+                        tooltipDirection="right"
+                    />
+                    <span>Manually</span>
+                    <Switch
+                        checked={eventLoggingPreset}
+                        onChange={(e) => dispatch(setUseEventLoggingPreset(e.target.checked))}
+                        className="custom-switch"
+                    />
+                    <span>On connection</span>
+                    </div>
+               
+            </div>
+
+            <div className="config-section">
+                <div className="label-container">
+                    {/*ToDo: deselect visual options! */}
+                    <label className="custom-label">Data:</label>
+                    <TeachRTooltip
+                        content=
+                        <div>
+                            <p>You can track </p>
+                            <ul>
+                                <li>student behavior</li>
+                                <li>students in field of view</li>
+                                <li>students focused (eye tracking necessary)</li>
+                                <li>heartbeat (Polar H10 necessary)</li>
+                                <li>teacher movement (tracked by HMD)</li>
+                                <li>hand movement (tracked by controller position)</li>
+                                <li>nodes in theme tree</li>
+                                <li>weather</li>
+                            </ul>
+                        </div>
+                        icon="info-sign"
+                        iconColor="var(--highlight_1)"
+                        tooltipDirection="right"
+                    />
+                    <div className="switch-with-labels">
+                        <span>Selective</span>
+                        <Switch
+                            disabled={!eventLoggingPreset}
+                            checked={enableAllScriptsPreset}
+                            onChange={(e) => dispatch(setEnableAllScriptsPreset(e.target.checked))}
+                            className="custom-switch"
+                        />
+                        <span>All</span>
+                    </div>
+                </div>
+            </div>
 
             <div className="config-section">
                 <div className="label-container">
                     <label className="custom-label">Directory name:</label>
                     <TeachRTooltip
-                        content="How should the measurement logs be named? Optional field. The date and time of the start of the measurement are always appended to prevent accidental over-saving."
+                        content="Directory name will be extended by date and time to prevent accidental overwriting."
                         icon="info-sign"
                         iconColor="var(--highlight_1)"
                         tooltipDirection="right" />
                     <InputGroup
                         placeholder="Enter log file name"
                         value={logFileNamePreset}
+                        disabled={!eventLoggingPreset}
                         onChange={(e) => dispatch(setLogFileNamePreset(e.target.value))}
                     />
-                </div>               
-            </div>
-
-            <div className="config-section">
-                <div className="label-container">
-                    <label className="custom-label">Event Logging option:</label>
-                    <TeachRTooltip
-                        content="Toggle to enable eventlogging as soon as possible"
-                        icon="info-sign"
-                        iconColor="var(--highlight_1)"
-                        tooltipDirection="right"
-                    />
-                    <Checkbox
-                        checked={eventLoggingPreset}
-                        label="Use Eventlogging immediately"
-                        onChange={(e) => dispatch(setUseEventLoggingPreset(e.target.checked))}
-                    />
-                    </div>
-                <p className="custom-explanation">Files will be saved in: vr-klassenzimmer\Assets\StreamingAssets\Measurements\EventLogs</p>
-            </div>
-
-            <div className="config-section">
-                <div className="label-container">
-                    {/*ToDo: deselect visual options! */}
-                    <label className="custom-label">Script auto select:</label>
-                    <TeachRTooltip
-                        content="Toggle to enable or disable all available scripts when using the eventlogger"
-                        icon="info-sign"
-                        iconColor="var(--highlight_1)"
-                        tooltipDirection="right"
-                    />
-                    <div className="switch-with-labels">
-                        <span>Disable All Scripts</span>
-                        <Switch
-                            disabled={!eventLoggingPreset}
-                            checked={enableAllScriptsPreset}
-                            onChange={() => dispatch(setEnableAllScriptsPreset(!enableAllScriptsPreset))}
-                            className="custom-switch"
-                        />
-                        <span>Enable All Scripts</span>
-                    </div>
                 </div>
             </div>
 
@@ -270,17 +287,19 @@ const ConfigureOptions = () => {
 
             <div className="config-section">
                 <div className="label-container">
-                    <label className="custom-label">Use record function:</label>
+                    <label className="custom-label">Speech analysis:</label>
                     <TeachRTooltip
-                        content="Some fancy Explanation. @Stephen"
+                        content="Collecting speech data can be started after connecting to VR or will be started immediatly with connection."
                         icon="info-sign"
                         iconColor="var(--highlight_1)"
                         tooltipDirection="right" />
-                    <Checkbox
+                    <span>Manually</span>
+                    <Switch
                         checked={useSpeechToolsPreset}
-                        label="Start Recording immediately"
                         onChange={(e) => dispatch(setUseSpeechToolsPreset(e.target.checked))}
+                        className="custom-switch"
                     />
+                    <span>On connection</span>
                 </div>
             </div>
 

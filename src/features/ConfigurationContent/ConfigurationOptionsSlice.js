@@ -47,48 +47,41 @@ export const configurationSlice = createSlice({
     reducers: {
         setNumStudentsPreset: (state, action) => {
             state.numStudentsPreset = action.payload;
-        //    localStorage.setItem('numStudentsPreset', action.payload.toString());
         },
         setDisorderLevelPreset: (state, action) => {
             state.disorderLevelPreset = action.payload;
-            //    localStorage.setItem('disorderLevelPreset', action.payload.toString());
             console.log("set disorder level to ", action.payload);
         },
         setStartingSituationPreset: (state, action) => {
             state.startingSituationPreset = action.payload;
-            //    localStorage.setItem('startingSituationPreset', JSON.stringify(action.payload));
             console.log("set starting situation to ", action.payload);
         },
         setInterventionControlPreset: (state, action) => {
             state.interventionControlPreset = action.payload;
-            //    localStorage.setItem('interventionControlPreset', action.payload);
             console.log("set intervention to ", action.payload);
         },
         setVolumePreset: (state, action) => {
             const roundedValue = parseFloat(action.payload.toFixed(2));
             state.volumePreset = roundedValue;
-        //    localStorage.setItem('volumePreset', roundedValue.toString());
         },
         setNoiseLevelPreset: (state, action) => {
             const roundedValue = parseFloat(action.payload.toFixed(2));
             state.noiseLevelPreset = roundedValue;
-        //    localStorage.setItem('noiseLevelPreset', roundedValue.toString());
         },
         setLogFileNamePreset: (state, action) => {
             state.logFileNamePreset = action.payload;
-        //    localStorage.setItem('logFileNamePreset', action.payload);
+            console.log("set log file name to ", action.payload);
         },
         setUseEventLoggingPreset: (state, action) => {
             state.useEventLoggingPreset = action.payload;
-        //    localStorage.setItem('useEventLoggingPreset', JSON.stringify(action.payload));
+            console.log("set use event logging to ", action.payload);
         },
         setEnableAllScriptsPreset: (state, action) => {
             state.enableAllScriptsPreset = action.payload;
-        //    localStorage.setItem('enableAllScriptsPreset', JSON.stringify(action.payload));
+            console.log("set enableAllScripts to ", action.payload);
         },
         setUseSpeechToolsPreset: (state, action) => {
             state.useSpeechToolsPreset = action.payload;
-        //    localStorage.setItem('useSpeechToolsPreset', JSON.stringify(action.payload));
         },
         resetDefaults: (state) => {
             Object.keys(initialState).forEach((key) => {
