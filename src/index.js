@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import Main from './Main';
+import MainPage from './pages/MainPage';
 import store from './app/store';
 import { Provider } from 'react-redux';
 import * as serviceWorker from './serviceWorker';
@@ -10,7 +11,8 @@ import "@blueprintjs/icons/lib/css/blueprint-icons.css";
 ReactDOM.render(
     <React.StrictMode>
         <Provider store={store}>
-            <Main />
+            {/*<Main />*/}
+            <MainPage/>
         </Provider>
     </React.StrictMode>,
   document.getElementById('root')

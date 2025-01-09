@@ -2,10 +2,10 @@ import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
     setNumStudentsPreset, setDisorderLevelPreset, setStartingSituationPreset, setInterventionControlPreset,
-    setLogFileNamePreset, setUseEventLoggingPreset, setEnableAllScriptsPreset,
+    setLogFileNamePreset, setEnableAllScriptsPreset,
     setUseSpeechToolsPreset,
     selectNumStudentsPreset, selectDisorderLevelPreset, selectStartingSituationPreset, selectInterventionControlPreset,
-    selectLogFileNamePreset, selectUseEventLoggingPreset, selectEnableAllScriptsPreset,
+    selectLogFileNamePreset, selectEnableAllScriptsPreset,
     selectUseSpeechToolsPreset
 } from './ConfigurationOptionsSlice';
 import {
@@ -37,7 +37,6 @@ const SessionSettingsManager = () => {
     const weatherPreset = useSelector(selectWeatherPreset);
 
     const logFileName = useSelector(selectLogFileNamePreset);
-    const useEventLogging = useSelector(selectUseEventLoggingPreset);
     const enableAllScripts = useSelector(selectEnableAllScriptsPreset);
     const useSpeechTools = useSelector(selectUseSpeechToolsPreset);
 

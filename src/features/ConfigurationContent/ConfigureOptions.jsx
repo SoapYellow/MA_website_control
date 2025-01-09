@@ -11,7 +11,6 @@ import {
     setInterventionControlPreset,
     setNoiseLevelPreset,
     setLogFileNamePreset,
-    setUseEventLoggingPreset,
     setEnableAllScriptsPreset,
     setUseSpeechToolsPreset,
     selectNumStudentsPreset,
@@ -20,7 +19,6 @@ import {
     selectInterventionControlPreset,
     selectNoiseLevelPreset,
     selectLogFileNamePreset,
-    selectUseEventLoggingPreset,
     selectEnableAllScriptsPreset,
     selectUseSpeechToolsPreset
 } from './ConfigurationOptionsSlice';
@@ -59,7 +57,6 @@ const ConfigureOptions = () => {
     const weatherPreset = useSelector(selectWeatherPreset);
     const noiseLevelPreset = useSelector(selectNoiseLevelPreset);
     const logFileNamePreset = useSelector(selectLogFileNamePreset);
-    const eventLoggingPreset = useSelector(selectUseEventLoggingPreset);
     const enableAllScriptsPreset = useSelector(selectEnableAllScriptsPreset);
     const useSpeechToolsPreset = useSelector(selectUseSpeechToolsPreset);
 
@@ -209,17 +206,35 @@ const ConfigureOptions = () => {
             <p className="custom-explanation">Data can be found in: StreamingAssets/Measurements/</p>
             <div className="config-section">
                 <div className="label-container">
-                    <label className="custom-label">Start of data collection:</label>
+                    {/*<label className="custom-label">Start of data collection:</label>*/}
+                    <label className="custom-label">FIND A LABEL:</label>
                     <TeachRTooltip
-                        content="Collecting data can be started after connecting to VR or will be started immediatly with connection."
+                        content=
+                            <div>
+                                <p> With <u>on connection</u>, the data collection will start as early as possible and for every available script.</p>
+                                <p> With <u>Manually</u> the data collection will not start automatically on connection.
+                                    Instead, you will have to select the scripts you want the data to be collected from manually when unity and the website share a connection. </p>
+                                <p>You can track </p>
+                                <ul>
+                                    <li>student behavior</li>
+                                    <li>students in field of view</li>
+                                    <li>students focused (eye tracking necessary)</li>
+                                    <li>heartbeat (Polar H10 necessary)</li>
+                                    <li>teacher movement (tracked by HMD)</li>
+                                    <li>hand movement (tracked by controller position)</li>
+                                    <li>nodes in theme tree</li>
+                                    <li>weather</li>
+                                </ul>
+                                <p>You can deselect (and re-select) a script at any time.</p>
+                            </div>
                         icon="info-sign"
                         iconColor="var(--highlight_1)"
                         tooltipDirection="right"
                     />
                     <span>Manually</span>
                     <Switch
-                        checked={eventLoggingPreset}
-                        onChange={(e) => dispatch(setUseEventLoggingPreset(e.target.checked))}
+                        checked={enableAllScriptsPreset}
+                        onChange={(e) => dispatch(setEnableAllScriptsPreset(e.target.checked))}
                         className="custom-switch"
                     />
                     <span>On connection</span>
@@ -227,41 +242,42 @@ const ConfigureOptions = () => {
                
             </div>
 
-            <div className="config-section">
-                <div className="label-container">
-                    {/*ToDo: deselect visual options! */}
-                    <label className="custom-label">Data:</label>
-                    <TeachRTooltip
-                        content=
-                        <div>
-                            <p>You can track </p>
-                            <ul>
-                                <li>student behavior</li>
-                                <li>students in field of view</li>
-                                <li>students focused (eye tracking necessary)</li>
-                                <li>heartbeat (Polar H10 necessary)</li>
-                                <li>teacher movement (tracked by HMD)</li>
-                                <li>hand movement (tracked by controller position)</li>
-                                <li>nodes in theme tree</li>
-                                <li>weather</li>
-                            </ul>
-                        </div>
-                        icon="info-sign"
-                        iconColor="var(--highlight_1)"
-                        tooltipDirection="right"
-                    />
-                    <div className="switch-with-labels">
-                        <span>Selective</span>
-                        <Switch
-                            disabled={!eventLoggingPreset}
-                            checked={enableAllScriptsPreset}
-                            onChange={(e) => dispatch(setEnableAllScriptsPreset(e.target.checked))}
-                            className="custom-switch"
-                        />
-                        <span>All</span>
-                    </div>
-                </div>
-            </div>
+            {/*<div className="config-section">*/}
+            {/*    <div className="label-container">*/}
+            {/*        <label className="custom-label">Data:</label>*/}
+            {/*        <TeachRTooltip*/}
+            {/*            content=*/}
+            {/*            <div>*/}
+            {/*                <p> With <u>on connection</u>, the data collection will start as early as possible and for every available script.</p>*/}
+            {/*                <p> With <u>Manually</u> the data collection will not start automatically on connection.*/}
+            {/*                    Instead, you will have to select the scripts you want the data to be collected from manually when unity and the website share a connection. </p>*/}
+            {/*                <p>You can track </p>*/}
+            {/*                <ul>*/}
+            {/*                    <li>student behavior</li>*/}
+            {/*                    <li>students in field of view</li>*/}
+            {/*                    <li>students focused (eye tracking necessary)</li>*/}
+            {/*                    <li>heartbeat (Polar H10 necessary)</li>*/}
+            {/*                    <li>teacher movement (tracked by HMD)</li>*/}
+            {/*                    <li>hand movement (tracked by controller position)</li>*/}
+            {/*                    <li>nodes in theme tree</li>*/}
+            {/*                    <li>weather</li>*/}
+            {/*                </ul>*/}
+            {/*            </div>*/}
+            {/*            icon="info-sign"*/}
+            {/*            iconColor="var(--highlight_1)"*/}
+            {/*            tooltipDirection="right"*/}
+            {/*        />*/}
+            {/*        <div className="switch-with-labels">*/}
+            {/*            <span>Selective</span>*/}
+            {/*            <Switch*/}
+            {/*                checked={enableAllScriptsPreset}*/}
+            {/*                onChange={(e) => dispatch(setEnableAllScriptsPreset(e.target.checked))}*/}
+            {/*                className="custom-switch"*/}
+            {/*            />*/}
+            {/*            <span>All</span>*/}
+            {/*        </div>*/}
+            {/*    </div>*/}
+            {/*</div>*/}
 
             <div className="config-section">
                 <div className="label-container">
@@ -274,7 +290,6 @@ const ConfigureOptions = () => {
                     <InputGroup
                         placeholder="Enter log file name"
                         value={logFileNamePreset}
-                        disabled={!eventLoggingPreset}
                         onChange={(e) => dispatch(setLogFileNamePreset(e.target.value))}
                     />
                 </div>

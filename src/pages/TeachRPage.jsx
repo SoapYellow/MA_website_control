@@ -6,13 +6,18 @@ import CollapsibleSection from '../components/CollapsibleSection/CollapsibleSect
 import FeatureCard from '../components/FeatureCard/FeatureCard';
 import TeachRTooltip from "../components/Tooltip/TeachRTooltip"
 {/* Top */ }
+import ThemeSelectionPanel from '../features/SessionSettings/ThemeSelectionPanel';
+
 {/* Left */ }
 import SchoolGong from '../features/schoolGong/SchoolGong';
 import Weather from '../features/SessionSettings/Weather';
 import VolumeSlider from '../features/SessionSettings/VolumeSlider';
 import PresentationControlPanel from '../features/SessionSettings/PresentationControlPanel';
-import ThemeSelectionPanel from '../features/SessionSettings/ThemeSelectionPanel';
+
 {/* Bottom */ }
+import BehaviourManagement from '../features/behaviourControls/behaviourGroups/BehaviourManagement/'
+import ImpulseControls from '../features/behaviourControls/behaviourGroups/ImpulseControls'
+import TESTELEMENT from './TESTELEMENT';
 {/* Right */ }
 
 
@@ -40,7 +45,7 @@ const TeachRPage = ({ onNext }) => {
     const [heartrate, setHeartrate] = useState(false);
     const [filename, setFilename] = useState('');
 
-    // Event handler for checkbox changes
+    // Event handler for checkbox changes DEBUG
     const handleEnabledChange = (event) => {
         const { name, checked } = event.target;
         switch (name) {
@@ -62,7 +67,7 @@ const TeachRPage = ({ onNext }) => {
     };
 
     return (
-        <div style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ height: '100%', display: 'flex', flexDirection: 'column'}}>
             <div style={{ backgroundColor: 'var(--gray_2)', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                 {/* DEBUG FUNCTIONALITY, REMOVE FOR FINAL VERSION */}
                 <button onClick={onNext}>Session finished DEBUG</button>
@@ -77,7 +82,7 @@ const TeachRPage = ({ onNext }) => {
             </div>
 
             {/* Main Section */}
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'row' }}>
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'row', minHeight: "400px" }}>
                 {/* Left Section */}
                 <CollapsibleSection position="left" title="Settings DURING the session" size={230} collapsible={true}>
                     <FeatureCard title='Weather' collapsible={true} ><Weather /></FeatureCard>
@@ -96,10 +101,11 @@ const TeachRPage = ({ onNext }) => {
 
                     {/* Bottom Section */}
                     <div style={{ flexShrink: 0 }}>
-                        <CollapsibleSection position="bottom" title="Session control" size={140} collapsible={true}>
-                            <FeatureCard title='Behaviour' collapsible={true} >Select vStudent Behaviour</FeatureCard>
-                            <FeatureCard title='Impulse' collapsible={true} >How does the Immersanti perform?</FeatureCard>
+                        <CollapsibleSection position="bottom" title="Session control" size={230} collapsible={true}>
+                            <FeatureCard title='Behaviour' collapsible={true} ><BehaviourManagement /></FeatureCard>
+                            <FeatureCard title='Impulse' collapsible={true} ><ImpulseControls/></FeatureCard>
                             <FeatureCard title='Bottom 3' collapsible={true} >Insert idea for bottom content here!</FeatureCard>
+                            <FeatureCard title='Bottom 3' collapsible={true} ><TESTELEMENT/></FeatureCard>
                         </CollapsibleSection>
                     </div>
                 </div>

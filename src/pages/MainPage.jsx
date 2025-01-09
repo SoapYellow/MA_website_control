@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Hotkeys from '../Hotkeys'
 import { Divider } from '@blueprintjs/core';
 import '../constants/ColorCodes.css';
 import Stepper from "../components/Stepper/Stepper";
@@ -20,6 +21,7 @@ const steps = ['Configure Session', 'Teach-R', 'End Session'];
  * @returns {JSX.Element} The rendered `MainPage` component.
  */
 const MainPage = () => {
+    <Hotkeys />
     const [currentStep, setCurrentStep] = useState(0);
 
     const handleNextStep = () => {

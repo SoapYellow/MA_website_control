@@ -24,7 +24,6 @@ const initialState = {
  * - Disruption intervention type.
  * - Noise level.
  * - Log file name.
- * - use Event logging.
  * - enable all possible scripts for logging
  * - disable all possible scripts for logging 
  * - use SpeechTools.
@@ -35,7 +34,6 @@ const initialState = {
  * @property {string} interventionControlPreset - The type of intervention (manually vs. hybrid) for disruptions.
  * @property {number} noiseLevelPreset - The noise level in the classroom.
  * @property {string} logFileNamePreset - The name of the log file.
- * @property {boolean} useEventLoggingPreset - Whether event logging is enabled or not.
  * @property {boolean} eventLoggingSelectAllPreset - Whether all possible scripts should be enabledor not.
  * @property {boolean} useSpeechToolsPreset - Whether the sppech tools should be used as soon as possible.
  * 
@@ -72,10 +70,6 @@ export const configurationSlice = createSlice({
             state.logFileNamePreset = action.payload;
             console.log("set log file name to ", action.payload);
         },
-        setUseEventLoggingPreset: (state, action) => {
-            state.useEventLoggingPreset = action.payload;
-            console.log("set use event logging to ", action.payload);
-        },
         setEnableAllScriptsPreset: (state, action) => {
             state.enableAllScriptsPreset = action.payload;
             console.log("set enableAllScripts to ", action.payload);
@@ -99,7 +93,6 @@ export const {
     setInterventionControlPreset,
     setNoiseLevelPreset,
     setLogFileNamePreset,
-    setUseEventLoggingPreset,
     setEnableAllScriptsPreset,
     setUseSpeechToolsPreset,
     resetDefaults
@@ -112,7 +105,6 @@ export const selectStartingSituationPreset = (state) => state.configuration.star
 export const selectInterventionControlPreset = (state) => state.configuration.interventionControlPreset;
 export const selectNoiseLevelPreset = (state) => state.configuration.noiseLevelPreset;
 export const selectLogFileNamePreset = (state) => state.configuration.logFileNamePreset;
-export const selectUseEventLoggingPreset = (state) => state.configuration.useEventLoggingPreset;
 export const selectEnableAllScriptsPreset = (state) => state.configuration.enableAllScriptsPreset;
 export const selectUseSpeechToolsPreset = (state) => state.configuration.useSpeechToolsPreset;
 

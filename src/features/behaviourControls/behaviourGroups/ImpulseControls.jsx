@@ -10,6 +10,7 @@ import {
     selectImpulseButtonTexts,
     selectImpulse
 } from '../behaviourControlsSlice';
+import TeachRTooltip from "../components/Tooltip/TeachRTooltip" 
 
 const ImpulseControls = () => {
     let intro = useSelector(selectSkipIntro)
