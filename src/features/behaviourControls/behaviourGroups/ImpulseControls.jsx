@@ -6,11 +6,11 @@ import { useDispatch, useSelector } from 'react-redux'
 import {
     selectSkipIntro,
     setBehaviour,
-    toggleIntro,
+    toggleIntro, // TODO Move in new component
     selectImpulseButtonTexts,
     selectImpulse
 } from '../behaviourControlsSlice';
-import TeachRTooltip from "../components/Tooltip/TeachRTooltip" 
+import TeachRTooltip from "../../../components/Tooltip/TeachRTooltip" 
 
 const ImpulseControls = () => {
     let intro = useSelector(selectSkipIntro)
@@ -55,32 +55,48 @@ const ImpulseControls = () => {
     }
 
     return (
-        <div className="row mt-2">
-            <div className="col-md-2"> {/* Themes column */}
-                <h4>Themes</h4>
-                <div className="form-check">
-                    <input
-                        className="form-check-input" type="checkbox" checked={intro} id="skipIntroCheck"
-                        onClick={() => dispatch(toggleIntro())}
-                    />
-                    <label className="form-check-label" htmlFor="skipIntroCheck">
-                        Skip Intro on theme change
-                    </label>
-                </div>
+        <div style={{ display: 'flex', flexDirection: 'row', flex: 0 }}>
+            {/*<div className="col-md-2"> */}{/* Themes column */}
+            {/*    <h4>Themes</h4>*/}
+            {/*    <div className="form-check">*/}
+            {/*        <input*/}
+            {/*            className="form-check-input" type="checkbox" checked={intro} id="skipIntroCheck"*/}
+            {/*            onClick={() => dispatch(toggleIntro())}*/}
+            {/*        />*/}
+            {/*        <label className="form-check-label" htmlFor="skipIntroCheck">*/}
+            {/*            Skip Intro on theme change*/}
+            {/*        </label>*/}
+            {/*    </div>*/}
 
-                <select onChange={ev => dispatch(setBehaviour({
-                    behaviour: ev.target.value,
-                    type: "theme",
-                    students: []
-                }))} className="form-control">
-                    <option value="">Thema auswählen</option>
-                    {themes.map(b => (<option key={b} value={b}>{b}</option>))}
-                </select>
-            </div>
+            {/*    <select onChange={ev => dispatch(setBehaviour({*/}
+            {/*        behaviour: ev.target.value,*/}
+            {/*        type: "theme",*/}
+            {/*        students: []*/}
+            {/*    }))} className="form-control">*/}
+            {/*        <option value="">Thema auswählen</option>*/}
+            {/*        {themes.map(b => (<option key={b} value={b}>{b}</option>))}*/}
+            {/*    </select>*/}
+            {/*</div>*/}
 
-            <div className="col-md-3">
+            <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
                 {/* Impulses column */}
-                <h4>Impulses</h4>
+                <h4>Impulses
+                    <TeachRTooltip
+                        content=
+                        <div>
+                            <p> TODO EXPLANATION.</p>
+                            <ul>
+                                <li>+</li>
+                                <li>~</li>
+                                <li>-</li>
+                                <li>evoke</li>
+                            </ul>
+                            <p>ADDITIONAL INFORMATION.</p>
+                        </div>
+                        icon="info-sign"
+                        iconColor="var(--highlight_1)"
+                        tooltipDirection="right"
+                    /></h4>
                 <div className="d-flex">
                     <div className="btn-group-vertical my-2 flex-grow-1">
                         <div className="btn-group">

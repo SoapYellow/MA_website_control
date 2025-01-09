@@ -17,7 +17,6 @@ import PresentationControlPanel from '../features/SessionSettings/PresentationCo
 {/* Bottom */ }
 import BehaviourManagement from '../features/behaviourControls/behaviourGroups/BehaviourManagement/'
 import ImpulseControls from '../features/behaviourControls/behaviourGroups/ImpulseControls'
-import TESTELEMENT from './TESTELEMENT';
 {/* Right */ }
 
 
@@ -82,7 +81,7 @@ const TeachRPage = ({ onNext }) => {
             </div>
 
             {/* Main Section */}
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'row', minHeight: "400px" }}>
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'row' }}>
                 {/* Left Section */}
                 <CollapsibleSection position="left" title="Settings DURING the session" size={230} collapsible={true}>
                     <FeatureCard title='Weather' collapsible={true} ><Weather /></FeatureCard>
@@ -104,8 +103,7 @@ const TeachRPage = ({ onNext }) => {
                         <CollapsibleSection position="bottom" title="Session control" size={230} collapsible={true}>
                             <FeatureCard title='Behaviour' collapsible={true} ><BehaviourManagement /></FeatureCard>
                             <FeatureCard title='Impulse' collapsible={true} ><ImpulseControls/></FeatureCard>
-                            <FeatureCard title='Bottom 3' collapsible={true} >Insert idea for bottom content here!</FeatureCard>
-                            <FeatureCard title='Bottom 3' collapsible={true} ><TESTELEMENT/></FeatureCard>
+                            {/*<FeatureCard title='Bottom 3' collapsible={true} >Insert idea for bottom content here!</FeatureCard>*/}
                         </CollapsibleSection>
                     </div>
                 </div>

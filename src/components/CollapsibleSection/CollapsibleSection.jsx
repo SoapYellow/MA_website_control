@@ -120,7 +120,8 @@ const CollapsibleSection = ({ collapsible = false, position, title, size = 140, 
     const sectionStyle = {
         ...(position === 'top' || position === 'bottom'
             ? {
-                height: collapsed ? 'auto' : `${size}px`,
+                //height: collapsed ? 'auto' : `${size}px`,
+                height: `auto`,
                 width: '100%',
             //    flexShrink: 0,
             }
