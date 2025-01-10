@@ -13,6 +13,9 @@ import { getIsEnabledGlobal } from '../ConfigurationContent/RoomModuleUtils'
 import { sendRoomModuleParameters } from '../ConfigurationContent/ConfigureRoomModulesSlice'
 import { setThemes } from '../SessionSettings/ThemeSlice'
 import { requestThemes } from '../SessionSettings/ThemeSelectionPanel'
+//import { requestScriptInfoList } from '../SessionSettings/DataCollectionControlPanel'
+import { sendConfigurationParameters, sendDataCollectionParameters, sendSpeechtoolsParameters } from '../ConfigurationContent/ConfigurationOptionsSlice'
+
  
 export const websocketSlice = createSlice({
     name: 'websocket',
@@ -101,12 +104,12 @@ const messageHandlers = dispatch => ({
     behave: student => dispatch(syncBehaviour(student)),
     syncTeacher: pos => teacher.setTeacherPos(pos),
     //replay: replayInfoUnity => dispatch(updateReplayFiles(replayInfoUnity.replayNames)),
-    setReplayLength: replayInfoUnity => dispatch(setLengthReplay(replayInfoUnity.replayLength)),
+    //setReplayLength: replayInfoUnity => dispatch(setLengthReplay(replayInfoUnity.replayLength)),
 
-    submitRecording: json => dispatch(receiveRecording(json)),
-    recordingError: json => dispatch(throwError(json)),
-    replaySync: payload => dispatch(setTime(parseFloat(payload))),
-    replayState: payload => dispatch(setPaused('pause' === payload)),
+    //submitRecording: json => dispatch(receiveRecording(json)),
+    //recordingError: json => dispatch(throwError(json)),
+    //replaySync: payload => dispatch(setTime(parseFloat(payload))),
+    //replayState: payload => dispatch(setPaused('pause' === payload)),
     syncSlide: payload => dispatch(changeSlide(parseInt(payload))),
     setImpulseButtonText: payload => {
         console.log('setImpulseButtonText received with payload:', payload);
@@ -167,6 +170,9 @@ export const initSocket = (retry = false) => dispatch => {
         }
         else {
             requestBootstrapping();
+            sendConfigurationParameters();
+            sendDataCollectionParameters();
+            sendSpeechtoolsParameters();
             requestThemes();
         }
 

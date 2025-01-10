@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
 import { RadioGroup, Radio, Slider, Switch, Tooltip, Position, Divider } from '@blueprintjs/core';
 import { useDispatch, useSelector } from 'react-redux';
-import { setWeatherPreset, selectWeatherPreset } from '../SessionSettings/WeatherSlice'
-import { setNumStudentsPreset, selectNumStudentsPreset } from './ConfigurationOptionsSlice';
+import { setWeather, selectWeather } from '../SessionSettings/WeatherSlice'
+import { setNumStudents, selectNumStudents } from './ConfigurationOptionsSlice';
 import { setChair, setClassroom, setFront, setOutdoor, setMessiness, setIsEnabled } from './ConfigureRoomModulesSlice';
 import {
     ChairLabels, ClassroomLabels, FrontLabels, OutdoorsLabels,
@@ -48,8 +48,8 @@ const ConfigureRoomModules = () => {
     const messiness = useSelector((state) => state.roomModules.messiness);
 
     const studentsCount = useSelector((state) => state.roomModules.studentsCount);
-    const numStudentsPreset = useSelector(selectNumStudentsPreset);
-    const weatherPreset = useSelector(selectWeatherPreset);
+    const numStudents = useSelector(selectNumStudents);
+    const weather = useSelector(selectWeather);
 
     /* use of mapping */
     const availableChairOptions = roomToChairOptions[selectedClassroom] || [];
@@ -97,7 +97,7 @@ const ConfigureRoomModules = () => {
                 </div>
             </div>
 
-            <Divider/>
+            <Divider />
 
             {/* ROOM */}
             <h6 className="custom-heading">Classroom Configuration</h6>
@@ -279,8 +279,8 @@ const ConfigureRoomModules = () => {
                         max={30}
                         stepSize={1}
                         labelStepSize={5}
-                        value={numStudentsPreset}
-                        onChange={(value) => dispatch(setNumStudentsPreset(value))}
+                        value={numStudents}
+                        onChange={(value) => dispatch(setNumStudents(value))}
                         disabled={!isEnabled}
                         className="custom-slider"
                     />
@@ -294,9 +294,9 @@ const ConfigureRoomModules = () => {
                 <div className="label-container">
                     <label className="custom-label">Weather:</label>
                     <RadioGroup
-                        onChange={(e) => dispatch(setWeatherPreset(e.target.value))}
+                        onChange={(e) => dispatch(setWeather(e.target.value))}
                         disabled={!isEnabled}
-                        selectedValue={weatherPreset}
+                        selectedValue={weather}
                         inline={true}
                     >
                         <Radio label="Sunny" value="sunny" />

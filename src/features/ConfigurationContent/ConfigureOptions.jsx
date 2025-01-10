@@ -5,25 +5,26 @@ import TeachRTooltip from "../../components/Tooltip/TeachRTooltip"
 import './ConfigurationStyle.css';
 
 import {
-    setNumStudentsPreset,
-    setDisorderLevelPreset,
-    setStartingSituationPreset,
-    setInterventionControlPreset,
-    setNoiseLevelPreset,
-    setLogFileNamePreset,
-    setEnableAllScriptsPreset,
-    setUseSpeechToolsPreset,
-    selectNumStudentsPreset,
-    selectDisorderLevelPreset,
-    selectStartingSituationPreset,
-    selectInterventionControlPreset,
-    selectNoiseLevelPreset,
-    selectLogFileNamePreset,
-    selectEnableAllScriptsPreset,
-    selectUseSpeechToolsPreset
+    setNumStudents,
+    setDisorderLevel,
+    setStartingSituation,
+    setInterventionControl,
+    setNoiseLevel,
+    setLogFileName,
+    setEnableAllScripts,
+    setUseSpeechTools,
+    selectNumStudents,
+    selectDisorderLevel,
+    selectStartingSituation,
+    selectInterventionControl,
+    selectNoiseLevel,
+    selectLogFileName,
+    selectEnableAllScripts,
+    selectUseSpeechTools
 } from './ConfigurationOptionsSlice';
 
-import { setWeatherPreset, selectWeatherPreset } from '../SessionSettings/WeatherSlice'
+import { setWeather, selectWeather } from '../SessionSettings/WeatherSlice'
+import { emitJson, emitMsg } from '../websocket/websocketSlice'
 
 /**
  * ConfigureOptions is a React component that renders various configuration options 
@@ -45,28 +46,28 @@ const ConfigureOptions = () => {
     const dispatch = useDispatch();
 
     // Select the values from the Redux store
-    const numStudentsPreset = useSelector(selectNumStudentsPreset);
-    const disorderLevelPreset = useSelector(selectDisorderLevelPreset);
-    const startingSituationPresest = useSelector(selectStartingSituationPreset);
-    const interventionControlPreset = useSelector(selectInterventionControlPreset);
+    const numStudents = useSelector(selectNumStudents);
+    const disorderLevel = useSelector(selectDisorderLevel);
+    const startingSituationPresest = useSelector(selectStartingSituation);
+    const interventionControl = useSelector(selectInterventionControl);
 
     // Fallback for invalid values
-    const safeNumStudents = Number.isFinite(numStudentsPreset) ? numStudentsPreset : 1;
-    const safeDisorderLevel = Number.isFinite(disorderLevelPreset) ? disorderLevelPreset : 0;
+    const safeNumStudents = Number.isFinite(numStudents) ? numStudents : 1;
+    const safeDisorderLevel = Number.isFinite(disorderLevel) ? disorderLevel : 0;
 
-    const weatherPreset = useSelector(selectWeatherPreset);
-    const noiseLevelPreset = useSelector(selectNoiseLevelPreset);
-    const logFileNamePreset = useSelector(selectLogFileNamePreset);
-    const enableAllScriptsPreset = useSelector(selectEnableAllScriptsPreset);
-    const useSpeechToolsPreset = useSelector(selectUseSpeechToolsPreset);
+    const weather = useSelector(selectWeather);
+    const noiseLevel = useSelector(selectNoiseLevel);
+    const logFileName = useSelector(selectLogFileName);
+    const enableAllScripts = useSelector(selectEnableAllScripts);
+    const useSpeechTools = useSelector(selectUseSpeechTools);
 
     // helper functions to convert boolean into strings:
     const handleInterventionSwitch = (checked) => {
-        dispatch(setInterventionControlPreset(checked ? 'hybrid' : 'manually'));
+        dispatch(setInterventionControl(checked ? 'hybrid' : 'manually'));
     };
 
     const handleStartingSituationSwitch = (checked) => {
-        dispatch(setStartingSituationPreset(checked ? 'attentionForward' : 'seatwork'));
+        dispatch(setStartingSituation(checked ? 'attentionForward' : 'seatwork'));
     };
 
     return (
@@ -87,7 +88,7 @@ const ConfigureOptions = () => {
                         stepSize={1}
                         labelStepSize={5}
                         value={safeNumStudents}
-                        onChange={(value) => dispatch(setNumStudentsPreset(value))}
+                        onChange={(value) => dispatch(setNumStudents(value))}
                         className="custom-slider"
                     />
                 </div>
@@ -116,7 +117,7 @@ const ConfigureOptions = () => {
                         stepSize={1}
                         labelStepSize={1}
                         value={safeDisorderLevel}
-                        onChange={(value) => dispatch(setDisorderLevelPreset(value))}
+                        onChange={(value) => dispatch(setDisorderLevel(value))}
                         className="custom-slider"
                     />
                 </div>
@@ -131,12 +132,12 @@ const ConfigureOptions = () => {
                             icon="info-sign"
                             iconColor="var(--highlight_1)"
                             tooltipDirection="right" />
-                    <span>Seatwork</span>
-                    <Switch
-                        checked={startingSituationPresest === 'attentionForward'}
+                        <span>Seatwork</span>
+                        <Switch
+                            checked={startingSituationPresest === 'attentionForward'}
                             onChange={(e) => handleStartingSituationSwitch(e.target.checked)}
-                        className="custom-switch"/>
-                    <span style={{ alignItems: "flex-start" }}>Attention forward</span>
+                            className="custom-switch" />
+                        <span style={{ alignItems: "flex-start" }}>Attention forward</span>
                     </div>
                 </label>
             </div>
@@ -152,7 +153,7 @@ const ConfigureOptions = () => {
                     <div className="switch-with-labels">
                         <span>manually</span>
                         <Switch
-                            checked={interventionControlPreset === 'hybrid'}
+                            checked={interventionControl === 'hybrid'}
                             onChange={(e) => handleInterventionSwitch(e.target.checked)}
                             className="custom-switch"
                         />
@@ -161,7 +162,7 @@ const ConfigureOptions = () => {
                 </div>
             </div>
 
-            <Divider/>
+            <Divider />
 
             {/* ATMOSPHERE */}
             <h6 className="custom-heading">Atmosphere</h6>
@@ -170,8 +171,8 @@ const ConfigureOptions = () => {
                 <div className="label-container">
                     <label className="custom-label">Weather:</label>
                     <RadioGroup
-                        onChange={(e) => dispatch(setWeatherPreset(e.target.value))}
-                        selectedValue={weatherPreset}
+                        onChange={(e) => dispatch(setWeather(e.target.value))}
+                        selectedValue={weather}
                         inline={true}
                     >
                         <Radio label="Sunny" value="sunny" />
@@ -190,13 +191,13 @@ const ConfigureOptions = () => {
                             max={10}
                             stepSize={0.05}
                             labelStepSize={10}
-                            value={noiseLevelPreset}
-                            onChange={(value) => dispatch(setNoiseLevelPreset(value))}
+                            value={noiseLevel}
+                            onChange={(value) => dispatch(setNoiseLevel(value))}
                             className="custom-slider"
                             labelRenderer={(val) => Math.round(val)}
                         />
                     </div>
-                </div>                
+                </div>
             </div>
 
             <Divider />
@@ -210,36 +211,36 @@ const ConfigureOptions = () => {
                     <label className="custom-label">FIND A LABEL:</label>
                     <TeachRTooltip
                         content=
-                            <div>
-                                <p> With <u>on connection</u>, the data collection will start as early as possible and for every available script.</p>
-                                <p> With <u>Manually</u> the data collection will not start automatically on connection.
-                                    Instead, you will have to select the scripts you want the data to be collected from manually when unity and the website share a connection. </p>
-                                <p>You can track </p>
-                                <ul>
-                                    <li>student behavior</li>
-                                    <li>students in field of view</li>
-                                    <li>students focused (eye tracking necessary)</li>
-                                    <li>heartbeat (Polar H10 necessary)</li>
-                                    <li>teacher movement (tracked by HMD)</li>
-                                    <li>hand movement (tracked by controller position)</li>
-                                    <li>nodes in theme tree</li>
-                                    <li>weather</li>
-                                </ul>
-                                <p>You can deselect (and re-select) a script at any time.</p>
-                            </div>
+                        <div>
+                            <p> With <u>on connection</u>, the data collection will start as early as possible and for every available script.</p>
+                            <p> With <u>manually</u> the data collection will not start automatically on connection.
+                                Instead, you will have to select the scripts you want the data to be collected from manually when unity and the website share a connection. </p>
+                            <p>You can track </p>
+                            <ul>
+                                <li>student behavior</li>
+                                <li>students in field of view</li>
+                                <li>students focused (eye tracking necessary)</li>
+                                <li>heartbeat (Polar H10 necessary)</li>
+                                <li>teacher movement (tracked by HMD)</li>
+                                <li>hand movement (tracked by controller position)</li>
+                                <li>nodes in theme tree</li>
+                                <li>weather</li>
+                            </ul>
+                            <p>You can deselect (and re-select) a script at any time.</p>
+                        </div>
                         icon="info-sign"
                         iconColor="var(--highlight_1)"
                         tooltipDirection="right"
                     />
                     <span>Manually</span>
                     <Switch
-                        checked={enableAllScriptsPreset}
-                        onChange={(e) => dispatch(setEnableAllScriptsPreset(e.target.checked))}
+                        checked={enableAllScripts}
+                        onChange={(e) => dispatch(setEnableAllScripts(e.target.checked))}
                         className="custom-switch"
                     />
                     <span>On connection</span>
-                    </div>
-               
+                </div>
+
             </div>
 
             {/*<div className="config-section">*/}
@@ -270,8 +271,8 @@ const ConfigureOptions = () => {
             {/*        <div className="switch-with-labels">*/}
             {/*            <span>Selective</span>*/}
             {/*            <Switch*/}
-            {/*                checked={enableAllScriptsPreset}*/}
-            {/*                onChange={(e) => dispatch(setEnableAllScriptsPreset(e.target.checked))}*/}
+            {/*                checked={enableAllScripts}*/}
+            {/*                onChange={(e) => dispatch(setEnableAllScripts(e.target.checked))}*/}
             {/*                className="custom-switch"*/}
             {/*            />*/}
             {/*            <span>All</span>*/}
@@ -283,14 +284,14 @@ const ConfigureOptions = () => {
                 <div className="label-container">
                     <label className="custom-label">Directory name:</label>
                     <TeachRTooltip
-                        content="Directory name will be extended by date and time to prevent accidental overwriting."
+                        content="Optional. Directory name will be extended by date and time to prevent accidental overwriting."
                         icon="info-sign"
                         iconColor="var(--highlight_1)"
                         tooltipDirection="right" />
                     <InputGroup
                         placeholder="Enter log file name"
-                        value={logFileNamePreset}
-                        onChange={(e) => dispatch(setLogFileNamePreset(e.target.value))}
+                        value={logFileName}
+                        onChange={(e) => dispatch(setLogFileName(e.target.value))}
                     />
                 </div>
             </div>
@@ -310,8 +311,8 @@ const ConfigureOptions = () => {
                         tooltipDirection="right" />
                     <span>Manually</span>
                     <Switch
-                        checked={useSpeechToolsPreset}
-                        onChange={(e) => dispatch(setUseSpeechToolsPreset(e.target.checked))}
+                        checked={useSpeechTools}
+                        onChange={(e) => dispatch(setUseSpeechTools(e.target.checked))}
                         className="custom-switch"
                     />
                     <span>On connection</span>

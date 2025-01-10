@@ -1,19 +1,19 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
-    setNumStudentsPreset, setDisorderLevelPreset, setStartingSituationPreset, setInterventionControlPreset,
-    setLogFileNamePreset, setEnableAllScriptsPreset,
-    setUseSpeechToolsPreset,
-    selectNumStudentsPreset, selectDisorderLevelPreset, selectStartingSituationPreset, selectInterventionControlPreset,
-    selectLogFileNamePreset, selectEnableAllScriptsPreset,
-    selectUseSpeechToolsPreset
+    setNumStudents, setDisorderLevel, setStartingSituation, setInterventionControl,
+    setLogFileName, setEnableAllScripts,
+    setUseSpeechTools,
+    selectNumStudents, selectDisorderLevel, selectStartingSituation, selectInterventionControl,
+    selectLogFileName, selectEnableAllScripts,
+    selectUseSpeechTools
 } from './ConfigurationOptionsSlice';
 import {
     selectClassroom, selectChair, selectFront, selectOutdoor, selectMessiness,
     setClassroom, setChair, setFront, setOutdoor, setMessiness
 } from './ConfigureRoomModulesSlice'
 import { selectNoiseLevel, changeNoiseLevel } from '../classState/studentsSlice';
-import { selectWeatherPreset, setWeatherPreset } from '../SessionSettings/WeatherSlice';
+import { selectWeather, setWeather } from '../SessionSettings/WeatherSlice';
 
 
 /**
@@ -28,17 +28,17 @@ const SessionSettingsManager = () => {
     const dispatch = useDispatch();
 
     // Get session options from the Redux Store
-    const numStudents = useSelector(selectNumStudentsPreset);
-    const disorderLevel = useSelector(selectDisorderLevelPreset);
-    const startingSituation = useSelector(selectStartingSituationPreset);
-    const interventionControl = useSelector(selectInterventionControlPreset);
+    const numStudents = useSelector(selectNumStudents);
+    const disorderLevel = useSelector(selectDisorderLevel);
+    const startingSituation = useSelector(selectStartingSituation);
+    const interventionControl = useSelector(selectInterventionControl);
 
     const noiseLevel = useSelector(selectNoiseLevel);
-    const weatherPreset = useSelector(selectWeatherPreset);
+    const weather = useSelector(selectWeather);
 
-    const logFileName = useSelector(selectLogFileNamePreset);
-    const enableAllScripts = useSelector(selectEnableAllScriptsPreset);
-    const useSpeechTools = useSelector(selectUseSpeechToolsPreset);
+    const logFileName = useSelector(selectLogFileName);
+    const enableAllScripts = useSelector(selectEnableAllScripts);
+    const useSpeechTools = useSelector(selectUseSpeechTools);
 
     const selectedChair = useSelector(selectChair);
     const selectedClassroom = useSelector(selectClassroom);
@@ -55,7 +55,7 @@ const SessionSettingsManager = () => {
             startingSituation,
             interventionControl,
             noiseLevel,
-            weatherPreset,
+            weather,
             useEventLogging,
             logFileName,
             enableAllScripts,
@@ -84,15 +84,15 @@ const SessionSettingsManager = () => {
             const reader = new FileReader();
             reader.onload = (e) => {
                 const settings = JSON.parse(e.target.result);
-                dispatch(setNumStudentsPreset(settings.numStudents));
-                dispatch(setDisorderLevelPreset(settings.disorderLevel));
-                dispatch(setStartingSituationPreset(settings.startingSituation));
-                dispatch(setInterventionControlPreset(settings.interventionControl));
-                dispatch(setWeatherPreset(settings.weatherPreset));
-                dispatch(setLogFileNamePreset(settings.logFileName));
-                dispatch(setUseEventLoggingPreset(settings.useEventLogging));
-                dispatch(setEnableAllScriptsPreset(settings.enableAllScripts));
-                dispatch(setUseSpeechToolsPreset(settings.useSpeechTools));
+                dispatch(setNumStudents(settings.numStudents));
+                dispatch(setDisorderLevel(settings.disorderLevel));
+                dispatch(setStartingSituation(settings.startingSituation));
+                dispatch(setInterventionControl(settings.interventionControl));
+                dispatch(setWeather(settings.weather));
+                dispatch(setLogFileName(settings.logFileName));
+                dispatch(setUseEventLogging(settings.useEventLogging));
+                dispatch(setEnableAllScripts(settings.enableAllScripts));
+                dispatch(setUseSpeechTools(settings.useSpeechTools));
 
                 if (settings.roomModuleOptions) {
                     dispatch(setChair(settings.roomModuleOptions.chair));

@@ -1,17 +1,16 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { act } from 'react';
 
 const initialState = {
-    numStudentsPreset: Number(localStorage.getItem('numStudentsPreset')) || 30,
-    disorderLevel: Number(localStorage.getItem('disorderLevelPreset')) || 5,
-    startingSituationPreset: JSON.parse(localStorage.getItem('startingSituation')) || 'seatwork',
-    interventionControlPreset: localStorage.getItem('interventionControlPreset') || 'manually',
-    NoiseLevelPreset: Number(localStorage.getItem('volumePreset')) || 5,
-    logFileNamePreset: localStorage.getItem('logFileNamePreset') || ' ',
-    useEventLoggingPreset: JSON.parse(localStorage.getItem('useEventLoggingPreset')) || false,
-    eventLoggingSelectAllPreset: JSON.parse(localStorage.getItem('eventLoggingSelectAllPreset')) || false,
-    eventLoggingSelectNonePreset: JSON.parse(localStorage.getItem('eventLoggingSelectNonePreset')) || false,
-    useSpeechToolsPreset: JSON.parse(localStorage.getItem('useSpeechToolsPreset')) || false,
+    numStudents: Number(localStorage.getItem('numStudents')) || 30,
+    disorderLevel: Number(localStorage.getItem('disorderLevel')) || 5,
+    startingSituation: JSON.parse(localStorage.getItem('startingSituation')) || 'seatwork',
+    interventionControl: localStorage.getItem('interventionControl') || 'manually',
+    NoiseLevel: Number(localStorage.getItem('volume')) || 5,
+    logFileName: localStorage.getItem('logFileName') || ' ',
+    useEventLogging: JSON.parse(localStorage.getItem('useEventLogging')) || false,
+    eventLoggingSelectAll: JSON.parse(localStorage.getItem('eventLoggingSelectAll')) || false,
+    eventLoggingSelectNone: JSON.parse(localStorage.getItem('eventLoggingSelectNone')) || false,
+    useSpeechTools: JSON.parse(localStorage.getItem('useSpeechTools')) || false,
 }
 
 /**
@@ -28,14 +27,14 @@ const initialState = {
  * - disable all possible scripts for logging 
  * - use SpeechTools.
  * 
- * @property {number} numStudentsPreset - Number of students in the class.
+ * @property {number} numStudents - Number of students in the class.
  * @property {number} disorderLevel - The level of disorder in the classroom.
- * @property {boolean} startingSituationPreset -  Seatwork vs. attention forward.
- * @property {string} interventionControlPreset - The type of intervention (manually vs. hybrid) for disruptions.
- * @property {number} noiseLevelPreset - The noise level in the classroom.
- * @property {string} logFileNamePreset - The name of the log file.
- * @property {boolean} eventLoggingSelectAllPreset - Whether all possible scripts should be enabledor not.
- * @property {boolean} useSpeechToolsPreset - Whether the sppech tools should be used as soon as possible.
+ * @property {boolean} startingSituation -  Seatwork vs. attention forward.
+ * @property {string} interventionControl - The type of intervention (manually vs. hybrid) for disruptions.
+ * @property {number} noiseLevel - The noise level in the classroom.
+ * @property {string} logFileName - The name of the log file.
+ * @property {boolean} eventLoggingSelectAll - Whether all possible scripts should be enabledor not.
+ * @property {boolean} useSpeechTools - Whether the sppech tools should be used as soon as possible.
  * 
  * @returns {object} - Actions to update each configuration, and selectors to access the current values.
  */
@@ -43,39 +42,39 @@ export const configurationSlice = createSlice({
     name: 'configuration',
     initialState,
     reducers: {
-        setNumStudentsPreset: (state, action) => {
-            state.numStudentsPreset = action.payload;
+        setNumStudents: (state, action) => {
+            state.numStudents = action.payload;
         },
-        setDisorderLevelPreset: (state, action) => {
-            state.disorderLevelPreset = action.payload;
+        setDisorderLevel: (state, action) => {
+            state.disorderLevel = action.payload;
             console.log("set disorder level to ", action.payload);
         },
-        setStartingSituationPreset: (state, action) => {
-            state.startingSituationPreset = action.payload;
+        setStartingSituation: (state, action) => {
+            state.startingSituation = action.payload;
             console.log("set starting situation to ", action.payload);
         },
-        setInterventionControlPreset: (state, action) => {
-            state.interventionControlPreset = action.payload;
+        setInterventionControl: (state, action) => {
+            state.interventionControl = action.payload;
             console.log("set intervention to ", action.payload);
         },
-        setVolumePreset: (state, action) => {
+        setVolume: (state, action) => {
             const roundedValue = parseFloat(action.payload.toFixed(2));
-            state.volumePreset = roundedValue;
+            state.volume = roundedValue;
         },
-        setNoiseLevelPreset: (state, action) => {
+        setNoiseLevel: (state, action) => {
             const roundedValue = parseFloat(action.payload.toFixed(2));
-            state.noiseLevelPreset = roundedValue;
+            state.noiseLevel = roundedValue;
         },
-        setLogFileNamePreset: (state, action) => {
-            state.logFileNamePreset = action.payload;
+        setLogFileName: (state, action) => {
+            state.logFileName = action.payload;
             console.log("set log file name to ", action.payload);
         },
-        setEnableAllScriptsPreset: (state, action) => {
-            state.enableAllScriptsPreset = action.payload;
+        setEnableAllScripts: (state, action) => {
+            state.enableAllScripts = action.payload;
             console.log("set enableAllScripts to ", action.payload);
         },
-        setUseSpeechToolsPreset: (state, action) => {
-            state.useSpeechToolsPreset = action.payload;
+        setUseSpeechTools: (state, action) => {
+            state.useSpeechTools = action.payload;
         },
         resetDefaults: (state) => {
             Object.keys(initialState).forEach((key) => {
@@ -86,26 +85,72 @@ export const configurationSlice = createSlice({
     },
 });
 
+export const getConfigurationPayload = (state) => {
+    const numStudents = selectNumStudents(state);
+    const disorderLevel = selectDisorderLevel(state);
+    const startingSituation = selectStartingSituation(state);
+    const interventionControl = selectInterventionControl(state);
+    const noiseLevel = selectNoiseLevel(state);
+
+    // Create JSON structure
+    return {
+        numStudents,
+        disorderLevel,
+        startingSituation,
+        interventionControl,
+        noiseLevel
+    };
+}
+
+export const getDataCollectionPayload = (state) => {
+    const logfileName = selectLogFileName(state);
+    const autoselectAll = selectEnableAllScripts(state);
+
+    // Create JSON structure
+    return {
+        logfileName,
+        autoselectAll
+    };
+}
+
+export const sendConfigurationParameters = () => (dispatch, getState) => {
+    const parameters = getConfigurationPayload(getState());
+    emit({ type: "configurationParameters", ...parameters });
+    console.log("send configuration parameters: ", parameters);
+};
+
+export const sendDataCollectionParameters = () => (dispatch, getState) => {
+    const parameters = getDataCollectionPayload(getState());
+    emit({ type: "dataCollectionParameters", ...parameters });
+    console.log("send data collection parameters: ", parameters);
+};
+
+export const sendSpeechtoolsParameters = () => (dispatch, getState) => {
+    const parameters = selectUseSpeechTools(state);
+    emit({ type: "setSpeechtoolsParameters", ...parameters });
+    console.log("send speechtools parameters: ", parameters);
+};
+
 export const {
-    setNumStudentsPreset,
-    setDisorderLevelPreset,
-    setStartingSituationPreset,
-    setInterventionControlPreset,
-    setNoiseLevelPreset,
-    setLogFileNamePreset,
-    setEnableAllScriptsPreset,
-    setUseSpeechToolsPreset,
+    setNumStudents,
+    setDisorderLevel,
+    setStartingSituation,
+    setInterventionControl,
+    setNoiseLevel,
+    setLogFileName,
+    setEnableAllScripts,
+    setUseSpeechTools,
     resetDefaults
 } = configurationSlice.actions;
 
 // Selectors to get the states from the Redux Store
-export const selectNumStudentsPreset = (state) => state.configuration.numStudentsPreset;
-export const selectDisorderLevelPreset = (state) => state.configuration.disorderLevelPreset;
-export const selectStartingSituationPreset = (state) => state.configuration.startingSituationPreset;
-export const selectInterventionControlPreset = (state) => state.configuration.interventionControlPreset;
-export const selectNoiseLevelPreset = (state) => state.configuration.noiseLevelPreset;
-export const selectLogFileNamePreset = (state) => state.configuration.logFileNamePreset;
-export const selectEnableAllScriptsPreset = (state) => state.configuration.enableAllScriptsPreset;
-export const selectUseSpeechToolsPreset = (state) => state.configuration.useSpeechToolsPreset;
+export const selectNumStudents = (state) => state.configuration.numStudents;
+export const selectDisorderLevel = (state) => state.configuration.disorderLevel;
+export const selectStartingSituation = (state) => state.configuration.startingSituation;
+export const selectInterventionControl = (state) => state.configuration.interventionControl;
+export const selectNoiseLevel = (state) => state.configuration.noiseLevel;
+export const selectLogFileName = (state) => state.configuration.logFileName;
+export const selectEnableAllScripts = (state) => state.configuration.enableAllScripts;
+export const selectUseSpeechTools = (state) => state.configuration.useSpeechTools;
 
 export default configurationSlice.reducer;

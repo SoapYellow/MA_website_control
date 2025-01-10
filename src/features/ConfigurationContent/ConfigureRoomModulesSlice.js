@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { selectWeatherPreset } from '../SessionSettings/WeatherSlice'
-import { selectNumStudentsPreset } from './ConfigurationOptionsSlice'
+import { selectWeather } from '../SessionSettings/WeatherSlice'
+import { selectNumStudents } from './ConfigurationOptionsSlice'
 import { setIsEnabledGlobal } from './RoomModuleUtils'
 import { emit } from '../websocket/websocketSlice'
 
@@ -56,8 +56,8 @@ export const getRoomModulePayload = (state) => {
     const chairs = selectChair(state);
     const outside = selectOutdoor(state);
     const messiness = selectMessiness(state);
-    const studentCount = selectNumStudentsPreset(state);
-    const weatherKey = selectWeatherPreset(state);
+    const studentCount = selectNumStudents(state);
+    const weatherKey = selectWeather(state);
     const weather = {
         Weather: [],
         Wetness: 0,
