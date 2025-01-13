@@ -1,21 +1,13 @@
 import React, { useState } from 'react';
-import { evoke, impulses, themes, toHex } from '../constants'
+import { evoke, impulses, toHex } from '../constants'
 import BehaviourButton from '../BehaviourButton'
 import ImpulseButton from '../ImpulseButton'
 import { useDispatch, useSelector } from 'react-redux'
-import {
-    selectSkipIntro,
-    setBehaviour,
-    toggleIntro, // TODO Move in new component
-    selectImpulseButtonTexts,
-    selectImpulse
-} from '../behaviourControlsSlice';
+import {selectImpulseButtonTexts, selectImpulse } from '../behaviourControlsSlice';
 import TeachRTooltip from "../../../components/Tooltip/TeachRTooltip" 
 
 const ImpulseControls = () => {
-    let intro = useSelector(selectSkipIntro)
     let impulseButtonTexts = useSelector(selectImpulseButtonTexts)
-    let dispatch = useDispatch()
 
     const impulse = useSelector(selectImpulse);
     // save last selected impulse type (positive, neutral, negative)
