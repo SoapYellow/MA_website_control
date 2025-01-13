@@ -94,7 +94,7 @@ const TeachRPage = ({ onNext }) => {
                 {/* Classroom in the center */}
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
                     {/* ClassArea */}
-                    <div style={{ flex: 1 }}>
+                    <div style={{ flex: 1, minHeight:'500px' }}>
                         <ClassArea />
                     </div>
 

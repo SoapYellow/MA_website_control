@@ -69,9 +69,9 @@ const ConfigureSessionPage = ({ onNext }) => {
 
     return (
         <div style={{ height: '100vh', display: 'flex', margin: '0', padding: '0' }}>
-            <div style={{ width: '200px', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+            <div style={{ width: '200px', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
                 {/* Tooltip with Info icon */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--textcolor)', backgroundColor: 'var(--background)' }}>
+                <div style={{ height: '50px', display: 'flex', alignItems: 'center', justifyContent: 'flex-start', color: 'var(--textcolor)', backgroundColor: 'var(--background)' }}>
                     <Icon icon="arrow-down" style={{ margin: '0 5px' }} />
                     <p>Configuration progress</p>
                     <TeachRTooltip

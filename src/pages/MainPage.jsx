@@ -21,7 +21,6 @@ const steps = ['Configure Session', 'Teach-R', 'End Session'];
  * @returns {JSX.Element} The rendered `MainPage` component.
  */
 const MainPage = () => {
-    <Hotkeys />
     const [currentStep, setCurrentStep] = useState(0);
 
     const handleNextStep = () => {
@@ -49,7 +48,8 @@ const MainPage = () => {
     };
 
     return (
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--background)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', backgroundColor: 'var(--background)' }}>
+            <Hotkeys />
             <MenuBar onStepChange={setCurrentStep} /> {/*VERSION WITHOUT DEBUG BUTTONS: <MenuBar />*/}
             <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
             <Stepper steps={steps} currentStep={currentStep} orientation="horizontal" />

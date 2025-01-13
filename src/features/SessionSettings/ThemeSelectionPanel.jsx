@@ -5,12 +5,32 @@ import { Button, Menu, MenuItem, Popover, PopoverInteractionKind, Position, Chec
 
 import { emit, emitJson } from '../websocket/websocketSlice'
 import { selectThemeList, selectCurrentTheme, selectTheme } from './ThemeSlice'
+import { selectSkipIntro, toggleIntro } from '../behaviourControls/behaviourControlsSlice';
 import './ThemeSelectionPanel.css';
 
+/**
+ * This component communicates with the Redux store to manage the selected theme 
+ * and the list of available themes. It also provides the ability to hide or show themes 
+ * and stores this information in local storage, so that hidden themes persist across sessions.
+ * 
+ * Features:
+ * - Displays a list of available themes in a dropdown menu.
+ * - Allows users to select a theme by clicking on it.
+ * - Provides a checkbox to hide or show individual themes.
+ * - Hidden themes are stored in the local storage and persist across sessions.
+ * - Option to toggle visibility of hidden themes within the menu.
+ * 
+ * The component also interacts with the backend (Unity) to request the list of themes 
+ * when the component mounts.
+ * 
+ * @component
+ * @returns {JSX.Element} A rendered `ThemeSelectionPanel` component with theme selection options.
+ */
 const ThemeSelectionPanel = () => {
     const dispatch = useDispatch();
     const themes = useSelector(selectThemeList);
     const selectedTheme = useSelector(selectCurrentTheme);
+    const intro = useSelector(selectSkipIntro);
 
     const [hiddenThemes, setHiddenThemes] = useState(() => {
         const saved = localStorage.getItem('hiddenThemes');
@@ -36,7 +56,6 @@ const ThemeSelectionPanel = () => {
             type: 'themeChange',
             theme: themeChange,
             skip: true, // ToDo
-            globalKnowledge: false // ToDo
         });
     };
 
@@ -146,6 +165,13 @@ const ThemeSelectionPanel = () => {
             ) : (
                 <p>Loading themes from Unity...</p>
             )}
+            <div className="skip-intro-section">
+                <Checkbox
+                    checked={intro}
+                    onChange={() => dispatch(toggleIntro())}
+                    label="Skip Intro on theme change"
+                />
+            </div>
         </div>
     );
 };
@@ -153,6 +179,7 @@ const ThemeSelectionPanel = () => {
 
 // Request themes from Unity
 export const requestThemes = () => {
+    console.log('Requesting themes from Unity...');
     console.log('Requesting themes from Unity...');
     emitJson('requestThemes', {});
 };
