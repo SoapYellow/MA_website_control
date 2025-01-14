@@ -24,7 +24,6 @@ import {
 } from './ConfigurationOptionsSlice';
 
 import { setWeather, selectWeather } from '../SessionSettings/WeatherSlice'
-import { emitJson, emitMsg } from '../websocket/websocketSlice'
 
 /**
  * ConfigureOptions is a React component that renders various configuration options 

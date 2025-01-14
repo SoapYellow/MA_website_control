@@ -3,8 +3,8 @@ import { useSelector } from 'react-redux';
 
 import { init, syncBehaviour } from '../classState/studentsSlice'
 import { init as canvasInit } from '../classCanvas/canvasSlice'
-import { updateReplayFiles, setLengthReplay, throwError, receiveRecording } from '../replay/recordSlice'
-import { setPaused, setTime } from '../replay/replaySlice'
+//import { updateReplayFiles, setLengthReplay, throwError, receiveRecording } from '../replay/recordSlice'
+//import { setPaused, setTime } from '../replay/replaySlice'
 import { changeSlide } from '../presentation/presentationSlice'
 import { setImpulseButtonText } from '../behaviourControls/behaviourControlsSlice'
 import { setWeather } from '../SessionSettings/WeatherSlice';
@@ -170,9 +170,11 @@ export const initSocket = (retry = false) => dispatch => {
         }
         else {
             requestBootstrapping();
-            sendConfigurationParameters();
-            sendDataCollectionParameters();
-            sendSpeechtoolsParameters();
+            console.log("[Data] Try to send parameters ");
+            dispatch(sendConfigurationParameters());
+            dispatch(sendDataCollectionParameters());
+            dispatch(sendSpeechtoolsParameters());
+            console.log("[Data] Done sending parameters?");
             requestThemes();
         }
 

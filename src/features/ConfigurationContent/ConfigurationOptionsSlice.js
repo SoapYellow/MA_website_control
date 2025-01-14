@@ -1,15 +1,15 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { emit, emitJson, emitMsg } from '../websocket/websocketSlice'
 
 const initialState = {
     numStudents: Number(localStorage.getItem('numStudents')) || 30,
     disorderLevel: Number(localStorage.getItem('disorderLevel')) || 5,
     startingSituation: JSON.parse(localStorage.getItem('startingSituation')) || 'seatwork',
     interventionControl: localStorage.getItem('interventionControl') || 'manually',
-    NoiseLevel: Number(localStorage.getItem('volume')) || 5,
+    noiseLevel: Number(localStorage.getItem('noiseLevel')) || 5,
     logFileName: localStorage.getItem('logFileName') || ' ',
     useEventLogging: JSON.parse(localStorage.getItem('useEventLogging')) || false,
-    eventLoggingSelectAll: JSON.parse(localStorage.getItem('eventLoggingSelectAll')) || false,
-    eventLoggingSelectNone: JSON.parse(localStorage.getItem('eventLoggingSelectNone')) || false,
+    enableAllScripts: JSON.parse(localStorage.getItem('enableAllScripts')) || false,
     useSpeechTools: JSON.parse(localStorage.getItem('useSpeechTools')) || false,
 }
 
@@ -33,7 +33,7 @@ const initialState = {
  * @property {string} interventionControl - The type of intervention (manually vs. hybrid) for disruptions.
  * @property {number} noiseLevel - The noise level in the classroom.
  * @property {string} logFileName - The name of the log file.
- * @property {boolean} eventLoggingSelectAll - Whether all possible scripts should be enabledor not.
+ * @property {boolean} autoselectAll - Whether all possible scripts should be enabledor not.
  * @property {boolean} useSpeechTools - Whether the sppech tools should be used as soon as possible.
  * 
  * @returns {object} - Actions to update each configuration, and selectors to access the current values.
@@ -113,22 +113,31 @@ export const getDataCollectionPayload = (state) => {
     };
 }
 
+export const getSpeechtoolPayload = (state) => {
+    const enableSpeechtools = selectUseSpeechTools(state);
+
+    // Create JSON structure
+    return {
+        enableSpeechtools
+    };
+}
+
 export const sendConfigurationParameters = () => (dispatch, getState) => {
     const parameters = getConfigurationPayload(getState());
     emit({ type: "configurationParameters", ...parameters });
-    console.log("send configuration parameters: ", parameters);
+    console.log("[Data] send configuration parameters: ", parameters);
 };
 
 export const sendDataCollectionParameters = () => (dispatch, getState) => {
     const parameters = getDataCollectionPayload(getState());
     emit({ type: "dataCollectionParameters", ...parameters });
-    console.log("send data collection parameters: ", parameters);
+    console.log("[Data] send data collection parameters: ", parameters);
 };
 
 export const sendSpeechtoolsParameters = () => (dispatch, getState) => {
-    const parameters = selectUseSpeechTools(state);
-    emit({ type: "setSpeechtoolsParameters", ...parameters });
-    console.log("send speechtools parameters: ", parameters);
+    const parameters = getSpeechtoolPayload(getState());
+    emit({ type: "speechtoolParameters", ...parameters });
+    console.log("[Data] send speechtool parameters: ", parameters);
 };
 
 export const {
