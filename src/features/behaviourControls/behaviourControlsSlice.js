@@ -41,18 +41,12 @@ const behaviourControlsSlice = createSlice({
                     return { ...state, theme: behaviour }
 
                 case "impulse":
-                    if (state.theme !== undefined) {
-                        emit({
-                            type: 'impulseGiven',
-                            impulse: behaviour,
-                            students: action.payload.students.map(student => student.id),
-                        });
-                        return { ...state, impulse: behaviour };
-                    } else {
-                        console.log("Impulse action skipped: Theme is undefined");
-                        return state;
-                    }
-
+                    emit({
+                        type: 'impulseGiven',
+                        impulse: behaviour,
+                        students: action.payload.students.map(student => student.id),
+                    });
+                    return { ...state, impulse: behaviour };
                 default:
                     return { ...state, behaviour, type }
             }
