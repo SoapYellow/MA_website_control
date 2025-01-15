@@ -3,8 +3,6 @@ import { useSelector } from 'react-redux';
 
 import { init, syncBehaviour } from '../classState/studentsSlice'
 import { init as canvasInit } from '../classCanvas/canvasSlice'
-//import { updateReplayFiles, setLengthReplay, throwError, receiveRecording } from '../replay/recordSlice'
-//import { setPaused, setTime } from '../replay/replaySlice'
 import { changeSlide } from '../presentation/presentationSlice'
 import { setImpulseButtonText } from '../behaviourControls/behaviourControlsSlice'
 import { setWeather } from '../SessionSettings/WeatherSlice';
@@ -82,6 +80,11 @@ export const requestControllerAvailability = () => {
     emit({ type: 'askForControllerAvailability' })
 }
 
+export const requestDataCollectionScriptList = () => {
+    console.log("requestScriptInfoList");
+    emit({ type: 'requestScriptInfoList' })
+}
+
 class Teacher {
   Teacher() {
     this.pos = undefined
@@ -103,13 +106,6 @@ const messageHandlers = dispatch => ({
     bootstrap: payload => { dispatch(init(payload)); dispatch(canvasInit(payload.students)) },
     behave: student => dispatch(syncBehaviour(student)),
     syncTeacher: pos => teacher.setTeacherPos(pos),
-    //replay: replayInfoUnity => dispatch(updateReplayFiles(replayInfoUnity.replayNames)),
-    //setReplayLength: replayInfoUnity => dispatch(setLengthReplay(replayInfoUnity.replayLength)),
-
-    //submitRecording: json => dispatch(receiveRecording(json)),
-    //recordingError: json => dispatch(throwError(json)),
-    //replaySync: payload => dispatch(setTime(parseFloat(payload))),
-    //replayState: payload => dispatch(setPaused('pause' === payload)),
     syncSlide: payload => dispatch(changeSlide(parseInt(payload))),
     setImpulseButtonText: payload => {
         console.log('setImpulseButtonText received with payload:', payload);
@@ -170,6 +166,7 @@ export const initSocket = (retry = false) => dispatch => {
         }
         else {
             requestBootstrapping();
+            requestDataCollectionScriptList();
             console.log("[Data] Try to send parameters ");
             dispatch(sendConfigurationParameters());
             dispatch(sendDataCollectionParameters());
