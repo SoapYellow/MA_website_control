@@ -2,12 +2,13 @@
   "ExpandedNodes": [
     "",
     "\\src",
+    "\\src\\app",
     "\\src\\features",
     "\\src\\features\\behaviourControls",
     "\\src\\features\\ConfigurationContent",
     "\\src\\features\\SessionSettings",
-    "\\src\\features\\websocket",
     "\\src\\pages"
   ],
+  "SelectedNode": "\\src\\app\\store.js",
   "PreviewInSolutionExplorer": false
 }

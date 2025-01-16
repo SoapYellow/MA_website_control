@@ -24,7 +24,6 @@ const initialState = {
  * - Noise level.
  * - Log file name.
  * - enable all possible scripts for logging
- * - disable all possible scripts for logging 
  * - use SpeechTools.
  * 
  * @property {number} numStudents - Number of students in the class.

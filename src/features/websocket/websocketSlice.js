@@ -11,6 +11,7 @@ import { getIsEnabledGlobal } from '../ConfigurationContent/RoomModuleUtils'
 import { sendRoomModuleParameters } from '../ConfigurationContent/ConfigureRoomModulesSlice'
 import { setThemes } from '../SessionSettings/ThemeSlice'
 import { requestThemes } from '../SessionSettings/ThemeSelectionPanel'
+import { setScriptInfoList, updateScriptLog } from '../SessionSettings/DataCollectionSlice'
 //import { requestScriptInfoList } from '../SessionSettings/DataCollectionControlPanel'
 import { sendConfigurationParameters, sendDataCollectionParameters, sendSpeechtoolsParameters } from '../ConfigurationContent/ConfigurationOptionsSlice'
 
@@ -136,6 +137,45 @@ const messageHandlers = dispatch => ({
         console.log("Received themes from Unity:", payload); // Debug
         dispatch(setThemes(payload));
     },
+    sendScriptInfoList: (payload) => {
+        console.log("[Data] Received scriptInfoList from Unity: ", payload); // Debug
+        let parsedPayload;
+        try {
+            parsedPayload = typeof payload === "string" ? JSON.parse(payload) : payload;
+
+            if (!Array.isArray(parsedPayload)) {
+                console.error("Parsed payload is not an array:", parsedPayload);
+                return;
+            }
+        } catch (error) {
+            console.error("Error parsing scriptInfoList payload:", error);
+            return;
+        }
+
+        // Grouping by alias, only one entry per alias
+        const groupedScriptInfoList = Object.values(
+            parsedPayload.reduce((grouped, scriptInfo) => {
+                if (!grouped[scriptInfo.scriptAlias]) {
+                    grouped[scriptInfo.scriptAlias] = { ...scriptInfo };
+                } else {
+                    grouped[scriptInfo.scriptAlias].scriptAvailable =
+                        grouped[scriptInfo.scriptAlias].scriptAvailable || scriptInfo.scriptAvailable;
+                }
+                return grouped;
+            }, {})
+        );
+
+        console.log("[Data] Grouped scriptInfoList: ", groupedScriptInfoList); // Debug
+
+        dispatch(setScriptInfoList(groupedScriptInfoList));
+        dispatch(sendDataCollectionParameters());
+    },
+    updateScriptInfoEntry: (payload) => {
+        console.log("[Data] Received scriptInfoList entry update from Unity: ", payload); // Debug
+        const parsedPayload = typeof payload === "string" ? JSON.parse(payload) : payload;
+        console.log("Parsed Payload: ", parsedPayload); 
+        dispatch(updateScriptLog(parsedPayload));
+    }
 });
 
 const handleMessage = (action, dispatch) => {
@@ -167,11 +207,9 @@ export const initSocket = (retry = false) => dispatch => {
         else {
             requestBootstrapping();
             requestDataCollectionScriptList();
-            console.log("[Data] Try to send parameters ");
             dispatch(sendConfigurationParameters());
-            dispatch(sendDataCollectionParameters());
+            /*dispatch(sendDataCollectionParameters());*/
             dispatch(sendSpeechtoolsParameters());
-            console.log("[Data] Done sending parameters?");
             requestThemes();
         }
 

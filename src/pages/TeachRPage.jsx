@@ -18,6 +18,7 @@ import PresentationControlPanel from '../features/SessionSettings/PresentationCo
 import BehaviourManagement from '../features/behaviourControls/behaviourGroups/BehaviourManagement/'
 import ImpulseControls from '../features/behaviourControls/behaviourGroups/ImpulseControls'
 {/* Right */ }
+import DataCollectionControlPanel from '../features/SessionSettings/DataCollectionControlPanel';
 
 
 /**
@@ -111,32 +112,33 @@ const TeachRPage = ({ onNext }) => {
                 {/* Right Section */}
                 <CollapsibleSection position="right" title="Real-time information" size={230} collapsible={true}>
                     {/* DEBUG Eventlogger DEBUG */}
-                    <FeatureCard title='Eventlogger' collapsible={true} >
-                        <InputGroup placeholder="Select Filename" value={filename} onChange={(e) => setFilename(e.target.value)} />
-                        <Checkbox
-                            checked={teacherMovement}
-                            label="Teacher Movement"
-                            name="teacherMovement"
-                            onChange={handleEnabledChange}
-                        />
-                        <Checkbox
-                            checked={fov}
-                            label="FOV"
-                            name="fov"
-                            onChange={handleEnabledChange}
-                        />
-                        <Checkbox
-                            checked={speechData}
-                            label="SpeechData"
-                            name="speechData"
-                            onChange={handleEnabledChange}
-                        />
-                        <Checkbox
-                            checked={heartrate}
-                            label="Heartrate"
-                            name="heartrate"
-                            onChange={handleEnabledChange}
-                        />
+                    <FeatureCard title='Data collection' collapsible={true} >
+                        <DataCollectionControlPanel/>
+                        {/*<InputGroup placeholder="Select Filename" value={filename} onChange={(e) => setFilename(e.target.value)} />*/}
+                        {/*<Checkbox*/}
+                        {/*    checked={teacherMovement}*/}
+                        {/*    label="Teacher Movement"*/}
+                        {/*    name="teacherMovement"*/}
+                        {/*    onChange={handleEnabledChange}*/}
+                        {/*/>*/}
+                        {/*<Checkbox*/}
+                        {/*    checked={fov}*/}
+                        {/*    label="FOV"*/}
+                        {/*    name="fov"*/}
+                        {/*    onChange={handleEnabledChange}*/}
+                        {/*/>*/}
+                        {/*<Checkbox*/}
+                        {/*    checked={speechData}*/}
+                        {/*    label="SpeechData"*/}
+                        {/*    name="speechData"*/}
+                        {/*    onChange={handleEnabledChange}*/}
+                        {/*/>*/}
+                        {/*<Checkbox*/}
+                        {/*    checked={heartrate}*/}
+                        {/*    label="Heartrate"*/}
+                        {/*    name="heartrate"*/}
+                        {/*    onChange={handleEnabledChange}*/}
+                        {/*/>*/}
                     </FeatureCard>
                     <FeatureCard title='Heartrate' collapsible={true} >View Heartrate</FeatureCard>
                     <FeatureCard title='Speech' collapsible={true} >
