@@ -105,7 +105,6 @@ export const getDataCollectionPayload = (state) => {
     const logfileName = selectLogFileName(state);
     const autoselectAll = selectEnableAllScripts(state);
 
-    // Create JSON structure
     return {
         logfileName,
         autoselectAll
@@ -115,7 +114,6 @@ export const getDataCollectionPayload = (state) => {
 export const getSpeechtoolPayload = (state) => {
     const enableSpeechtools = selectUseSpeechTools(state);
 
-    // Create JSON structure
     return {
         enableSpeechtools
     };

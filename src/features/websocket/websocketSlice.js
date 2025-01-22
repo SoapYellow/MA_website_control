@@ -152,7 +152,7 @@ const messageHandlers = dispatch => ({
             return;
         }
 
-        // Grouping by alias, only one entry per alias
+        // Grouping by alias, only one entry per alias (e.g. controller)
         const groupedScriptInfoList = Object.values(
             parsedPayload.reduce((grouped, scriptInfo) => {
                 if (!grouped[scriptInfo.scriptAlias]) {
@@ -164,8 +164,6 @@ const messageHandlers = dispatch => ({
                 return grouped;
             }, {})
         );
-
-        console.log("[Data] Grouped scriptInfoList: ", groupedScriptInfoList); // Debug
 
         dispatch(setScriptInfoList(groupedScriptInfoList));
         dispatch(sendDataCollectionParameters());

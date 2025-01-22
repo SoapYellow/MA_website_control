@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { emit } from '../websocket/websocketSlice'
 
 const dataCollectionSlice = createSlice({
     name: 'dataCollection',
@@ -10,17 +11,21 @@ const dataCollectionSlice = createSlice({
             state.scriptInfoList = action.payload;
         },
         updateScriptLog: (state, action) => {
-            console.log("received payload: ", action.payload);
-            const { scriptAlias, logScript } = action.payload;
-            //const booleanLogValue = logScript === "true" || logScript === true;
-            //console.log("alias, logScript, booleanLog, ", scriptAlias, logScript, booleanLogValue);
-            console.log("alias, logScript, ", scriptAlias, logScript);
+            const { scriptAlias, logValue } = action.payload;
             const script = state.scriptInfoList.find(
                 (item) => item.scriptAlias === scriptAlias
             );
 
             if (script) {
-                script.logScript = logScript;
+                if (script.logScript != logValue) {
+                    script.logScript = logValue;
+
+                    emit({
+                        type: 'manageScriptInfo',
+                        scriptAlias: scriptAlias,
+                        logValue: logValue,
+                    });
+                }  
             }
         },
     },
