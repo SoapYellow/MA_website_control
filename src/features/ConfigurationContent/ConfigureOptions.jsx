@@ -207,7 +207,7 @@ const ConfigureOptions = () => {
             <div className="config-section">
                 <div className="label-container">
                     {/*<label className="custom-label">Start of data collection:</label>*/}
-                    <label className="custom-label">FIND A LABEL:</label>
+                    <label className="custom-label">Start data collection:</label>
                     <TeachRTooltip
                         content=
                         <div>
@@ -241,43 +241,6 @@ const ConfigureOptions = () => {
                 </div>
 
             </div>
-
-            {/*<div className="config-section">*/}
-            {/*    <div className="label-container">*/}
-            {/*        <label className="custom-label">Data:</label>*/}
-            {/*        <TeachRTooltip*/}
-            {/*            content=*/}
-            {/*            <div>*/}
-            {/*                <p> With <u>on connection</u>, the data collection will start as early as possible and for every available script.</p>*/}
-            {/*                <p> With <u>Manually</u> the data collection will not start automatically on connection.*/}
-            {/*                    Instead, you will have to select the scripts you want the data to be collected from manually when unity and the website share a connection. </p>*/}
-            {/*                <p>You can track </p>*/}
-            {/*                <ul>*/}
-            {/*                    <li>student behavior</li>*/}
-            {/*                    <li>students in field of view</li>*/}
-            {/*                    <li>students focused (eye tracking necessary)</li>*/}
-            {/*                    <li>heartbeat (Polar H10 necessary)</li>*/}
-            {/*                    <li>teacher movement (tracked by HMD)</li>*/}
-            {/*                    <li>hand movement (tracked by controller position)</li>*/}
-            {/*                    <li>nodes in theme tree</li>*/}
-            {/*                    <li>weather</li>*/}
-            {/*                </ul>*/}
-            {/*            </div>*/}
-            {/*            icon="info-sign"*/}
-            {/*            iconColor="var(--highlight_1)"*/}
-            {/*            tooltipDirection="right"*/}
-            {/*        />*/}
-            {/*        <div className="switch-with-labels">*/}
-            {/*            <span>Selective</span>*/}
-            {/*            <Switch*/}
-            {/*                checked={enableAllScripts}*/}
-            {/*                onChange={(e) => dispatch(setEnableAllScripts(e.target.checked))}*/}
-            {/*                className="custom-switch"*/}
-            {/*            />*/}
-            {/*            <span>All</span>*/}
-            {/*        </div>*/}
-            {/*    </div>*/}
-            {/*</div>*/}
 
             <div className="config-section">
                 <div className="label-container">

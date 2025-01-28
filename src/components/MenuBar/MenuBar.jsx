@@ -96,12 +96,12 @@ const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remov
                     className="debug-button"
                     onClick={() => onStepChange(2)} // Switch to DashboardPage
                 />
-                <Button
-                    text="Old Main Page"
-                    minimal={false}
-                    className="debug-button"
-                    onClick={() => onStepChange(3) } // Show old MainPage DEBUG
-                />
+                {/*<Button*/}
+                {/*    text="Old Main Page"*/}
+                {/*    minimal={false}*/}
+                {/*    className="debug-button"*/}
+                {/*    onClick={() => onStepChange(3) } // Show old MainPage DEBUG*/}
+                {/*/>*/}
 
                 {/* WEBSOCKET STATUS */}
                 <WebsocketStatusManager />
