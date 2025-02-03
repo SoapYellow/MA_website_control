@@ -15,6 +15,7 @@ import configurationReducer from '../features/ConfigurationContent/Configuration
 import roomModuleReducer from '../features/ConfigurationContent/ConfigureRoomModulesSlice'
 import presentationReducer from '../features/ConfigurationContent/ConfigurePresentationSlice'
 import ThemeSliceReducer from '../features/SessionSettings/ThemeSlice'
+import ScenarioSliceReducer from '../features/SessionSettings/ScenarioSlice'
 import DataCollectionReducer from '../features/SessionSettings/DataCollectionSlice'
 
 export default configureStore({
@@ -34,6 +35,7 @@ export default configureStore({
         configuration: configurationReducer,
         roomModules: roomModuleReducer,
         themes: ThemeSliceReducer,
+        scenarios: ScenarioSliceReducer,
         dataCollection: DataCollectionReducer,
   },
 });

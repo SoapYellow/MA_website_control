@@ -180,7 +180,6 @@ const ThemeSelectionPanel = () => {
 // Request themes from Unity
 export const requestThemes = () => {
     console.log('Requesting themes from Unity...');
-    console.log('Requesting themes from Unity...');
     emitJson('requestThemes', {});
 };
 

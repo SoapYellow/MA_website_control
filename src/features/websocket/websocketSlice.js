@@ -11,6 +11,8 @@ import { getIsEnabledGlobal } from '../ConfigurationContent/RoomModuleUtils'
 import { sendRoomModuleParameters } from '../ConfigurationContent/ConfigureRoomModulesSlice'
 import { setThemes } from '../SessionSettings/ThemeSlice'
 import { requestThemes } from '../SessionSettings/ThemeSelectionPanel'
+import { setScenarios } from '../SessionSettings/ScenarioSlice'
+import { requestScenarios } from '../SessionSettings/ScenarioSelectionPanel'
 import { setScriptInfoList, updateScriptLog } from '../SessionSettings/DataCollectionSlice'
 //import { requestScriptInfoList } from '../SessionSettings/DataCollectionControlPanel'
 import { sendConfigurationParameters, sendDataCollectionParameters, sendSpeechtoolsParameters } from '../ConfigurationContent/ConfigurationOptionsSlice'
@@ -82,7 +84,6 @@ export const requestControllerAvailability = () => {
 }
 
 export const requestDataCollectionScriptList = () => {
-    console.log("requestScriptInfoList");
     emit({ type: 'requestScriptInfoList' })
 }
 
@@ -136,6 +137,10 @@ const messageHandlers = dispatch => ({
     setThemeNamesByUnity: (payload) => {
         console.log("Received themes from Unity:", payload); // Debug
         dispatch(setThemes(payload));
+    },
+    setScenarioNamesByUnity: (payload) => {
+        console.log("Received scenarios from Unity:", payload); // Debug
+        dispatch(setScenarios(payload));
     },
     sendScriptInfoList: (payload) => {
         console.log("[Data] Received scriptInfoList from Unity: ", payload); // Debug
@@ -209,6 +214,7 @@ export const initSocket = (retry = false) => dispatch => {
             /*dispatch(sendDataCollectionParameters());*/
             dispatch(sendSpeechtoolsParameters());
             requestThemes();
+            requestScenarios();
         }
 
         // Check available handlers after connection

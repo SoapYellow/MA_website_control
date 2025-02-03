@@ -7,7 +7,9 @@
     "\\src\\features\\behaviourControls",
     "\\src\\features\\ConfigurationContent",
     "\\src\\features\\SessionSettings",
+    "\\src\\features\\websocket",
     "\\src\\pages"
   ],
+  "SelectedNode": "\\src\\features\\websocket\\websocketSlice.js",
   "PreviewInSolutionExplorer": false
 }

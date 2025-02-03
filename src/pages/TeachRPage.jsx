@@ -7,6 +7,7 @@ import FeatureCard from '../components/FeatureCard/FeatureCard';
 import TeachRTooltip from "../components/Tooltip/TeachRTooltip"
 {/* Top */ }
 import ThemeSelectionPanel from '../features/SessionSettings/ThemeSelectionPanel';
+import ScenarioSelectionPanel from '../features/SessionSettings/ScenarioSelectionPanel';
 
 {/* Left */ }
 import SchoolGong from '../features/schoolGong/SchoolGong';
@@ -76,7 +77,7 @@ const TeachRPage = ({ onNext }) => {
             <div style={{ flexShrink: 0 }}>
                 <CollapsibleSection position="top" title="Settings BEFORE the session" size={140} collapsible={true}>
                     <FeatureCard title='Theme' collapsible={true} ><ThemeSelectionPanel /></FeatureCard>
-                    <FeatureCard title='Scenario' collapsible={true} >Select Scenario</FeatureCard>
+                    <FeatureCard title='Scenario' collapsible={true} ><ScenarioSelectionPanel /></FeatureCard>
                     <FeatureCard title='Top 3' collapsible={true} >Insert idea for top content here!</FeatureCard>
                 </CollapsibleSection>
             </div>
