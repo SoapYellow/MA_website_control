@@ -40,8 +40,8 @@ const MainPage = () => {
                 return <TeachRPage onNext={handleNextStep} />;
             case 2:
                 return <DashboardPage onNext={handleNextStep} />;
-            case 3:
-                return <Dashboard/>;
+            //case 3:
+            //    return <Dashboard/>;
             default:
                 return <div>Unknown Step</div>;
         }
