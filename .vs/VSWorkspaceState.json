@@ -2,14 +2,15 @@
   "ExpandedNodes": [
     "",
     "\\src",
-    "\\src\\app",
+    "\\src\\components",
+    "\\src\\components\\MenuBar",
     "\\src\\features",
-    "\\src\\features\\behaviourControls",
     "\\src\\features\\ConfigurationContent",
+    "\\src\\features\\DashboardContent",
     "\\src\\features\\SessionSettings",
     "\\src\\features\\websocket",
     "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\features\\websocket\\websocketSlice.js",
+  "SelectedNode": "\\src\\features\\ConfigurationContent\\ConfigureDocumentation.jsx",
   "PreviewInSolutionExplorer": false
 }

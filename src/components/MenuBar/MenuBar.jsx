@@ -96,12 +96,6 @@ const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remov
                     className="debug-button"
                     onClick={() => onStepChange(2)} // Switch to DashboardPage
                 />
-                {/*<Button*/}
-                {/*    text="Old Main Page"*/}
-                {/*    minimal={false}*/}
-                {/*    className="debug-button"*/}
-                {/*    onClick={() => onStepChange(3) } // Show old MainPage DEBUG*/}
-                {/*/>*/}
 
                 {/* WEBSOCKET STATUS */}
                 <WebsocketStatusManager />
@@ -120,30 +114,32 @@ const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remov
                     {isLinksOpen && (
                         <Menu className="settings-menu">
                             <MenuItem
-                                text="Documentation 1"
+                                text="Technik: www.teach-r.de"
                                 icon="share"
-                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://example.com/doc1', '_blank'))}
+                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://gitup.uni-potsdam.de/mm_vr/vr-klassenzimmer/-/wikis/home', '_blank'))}
                             />
                             <MenuItem
-                                text="Documentation 2"
+                                text="Forschung: https://www.uni-potsdam.de/de/multimedia/projekte/anwendungen/vr-labor-klassenzimmer"
                                 icon="share"
-                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://example.com/doc2', '_blank'))}
+                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://www.uni-potsdam.de/de/multimedia/projekte/anwendungen/vr-labor-klassenzimmer', '_blank'))}
                             />
                             <MenuItem
-                                text="Documentation 3"
+                                text="Lehre und Historie: https://www.e-teaching.org/praxis/erfahrungsberichte/simulationsbasierte-lehramtausbildung-mit-teach-r"
                                 icon="share"
-                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://example.com/doc3', '_blank'))}
+                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://www.e-teaching.org/praxis/erfahrungsberichte/simulationsbasierte-lehramtausbildung-mit-teach-r', '_blank'))}
                             />
                             <MenuItem
-                                text="Documentation 4"
+                                text="Bei Fragen und Anmerkungen, melden Sie sich gern bei Axel Wiepke <axel.wiepke@uni-potsdam.de>"
                                 icon="share"
-                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://example.com/doc4', '_blank'))}
+                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('mailto:axel.wiepke@uni-potsdam.de', '_blank'))}
+                                //onClick={() => closeLinkMenuAndExecuteAction(() => window.location = 'mailto:axel.wiepke@uni-potsdam.de')}
+                                //onClick={() => closeLinkMenuAndExecuteAction(() => window.location.href = 'mailto:axel.wiepke@uni-potsdam.de')}
                             />
-                            <MenuItem
-                                text="Documentation 5"
-                                icon="share"
-                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://example.com/doc5', '_blank'))}
-                            />
+                            {/*<MenuItem*/}
+                            {/*    text="Documentation 5"*/}
+                            {/*    icon="share"*/}
+                            {/*    onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://example.com/doc5', '_blank'))}*/}
+                            {/*/>*/}
                         </Menu>
                     )}
                 </div>

@@ -7,7 +7,6 @@ import MenuBar from '../components/MenuBar/MenuBar';
 import ConfigureSessionPage from '../pages/ConfigureSessionPage';
 import TeachRPage from '../pages/TeachRPage';
 import DashboardPage from '../pages/DashboardPage';
-import Dashboard from './Dashboard'
 
 const steps = ['Configure Session', 'Teach-R', 'End Session'];
 
