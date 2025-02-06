@@ -1,6 +1,6 @@
 const ConfigureDocumentation = () => {
     return (
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', margin: '0', padding: '0', background: '#00FF99' }}>
+        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', margin: '0', padding: '0' }}>
             <div>
                 <div>
                     <p>Technik: <a href="http://www.teach-r.de" target="_blank" rel="noopener noreferrer">www.teach-r.de</a></p>
