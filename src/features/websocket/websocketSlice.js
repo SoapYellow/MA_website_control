@@ -122,7 +122,6 @@ const messageHandlers = dispatch => ({
         dispatch(setControllers(controllers));
     },
     setWeatherByUnity: (payload) => {
-        console.log('Received weather update from Unity:', payload);
         const { command } = payload;
         
         if (!['sunny', 'raining', 'snowing'].includes(command)) {
@@ -135,15 +134,12 @@ const messageHandlers = dispatch => ({
         dispatch(setVolume(payload))
     },
     setThemeNamesByUnity: (payload) => {
-        console.log("Received themes from Unity:", payload); // Debug
         dispatch(setThemes(payload));
     },
     setScenarioNamesByUnity: (payload) => {
-        console.log("Received scenarios from Unity:", payload); // Debug
         dispatch(setScenarios(payload));
     },
     sendScriptInfoList: (payload) => {
-        console.log("[Data] Received scriptInfoList from Unity: ", payload); // Debug
         let parsedPayload;
         try {
             parsedPayload = typeof payload === "string" ? JSON.parse(payload) : payload;
@@ -174,9 +170,7 @@ const messageHandlers = dispatch => ({
         dispatch(sendDataCollectionParameters());
     },
     updateScriptInfoEntry: (payload) => {
-        console.log("[Data] Received scriptInfoList entry update from Unity: ", payload); // Debug
         const parsedPayload = typeof payload === "string" ? JSON.parse(payload) : payload;
-        console.log("Parsed Payload: ", parsedPayload); 
         dispatch(updateScriptLog(parsedPayload));
     }
 });

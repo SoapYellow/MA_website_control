@@ -50,11 +50,11 @@ export const configurationSlice = createSlice({
         },
         setStartingSituation: (state, action) => {
             state.startingSituation = action.payload;
-            console.log("set starting situation to ", action.payload);
+            //console.log("set starting situation to ", action.payload);
         },
         setInterventionControl: (state, action) => {
             state.interventionControl = action.payload;
-            console.log("set intervention to ", action.payload);
+            //console.log("set intervention to ", action.payload);
         },
         setVolume: (state, action) => {
             const roundedValue = parseFloat(action.payload.toFixed(2));
@@ -66,11 +66,11 @@ export const configurationSlice = createSlice({
         },
         setLogFileName: (state, action) => {
             state.logFileName = action.payload;
-            console.log("set log file name to ", action.payload);
+            //console.log("set log file name to ", action.payload);
         },
         setEnableAllScripts: (state, action) => {
             state.enableAllScripts = action.payload;
-            console.log("set enableAllScripts to ", action.payload);
+            //console.log("set enableAllScripts to ", action.payload);
         },
         setUseSpeechTools: (state, action) => {
             state.useSpeechTools = action.payload;
@@ -128,13 +128,11 @@ export const sendConfigurationParameters = () => (dispatch, getState) => {
 export const sendDataCollectionParameters = () => (dispatch, getState) => {
     const parameters = getDataCollectionPayload(getState());
     emit({ type: "dataCollectionParameters", ...parameters });
-    console.log("[Data] send data collection parameters: ", parameters);
 };
 
 export const sendSpeechtoolsParameters = () => (dispatch, getState) => {
     const parameters = getSpeechtoolPayload(getState());
     emit({ type: "speechtoolParameters", ...parameters });
-    console.log("[Data] send speechtool parameters: ", parameters);
 };
 
 export const {
