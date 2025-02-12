@@ -1,12 +1,10 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { useSelector } from 'react-redux';
 
 import { init, syncBehaviour } from '../classState/studentsSlice'
 import { init as canvasInit } from '../classCanvas/canvasSlice'
-import { changeSlide } from '../presentation/presentationSlice'
 import { setImpulseButtonText } from '../behaviourControls/behaviourControlsSlice'
 import { setWeather } from '../SessionSettings/WeatherSlice';
-import { setVolume } from '../classState/studentsSlice'; // contains Volume methods?!
+/*import { changeNoiseLevel } from '../classState/studentsSlice';*/
 import { getIsEnabledGlobal } from '../ConfigurationContent/RoomModuleUtils'
 import { sendRoomModuleParameters } from '../ConfigurationContent/ConfigureRoomModulesSlice'
 import { setThemes } from '../SessionSettings/ThemeSlice'
@@ -14,8 +12,7 @@ import { requestThemes } from '../SessionSettings/ThemeSelectionPanel'
 import { setScenarios } from '../SessionSettings/ScenarioSlice'
 import { requestScenarios } from '../SessionSettings/ScenarioSelectionPanel'
 import { setScriptInfoList, updateScriptLog } from '../SessionSettings/DataCollectionSlice'
-//import { requestScriptInfoList } from '../SessionSettings/DataCollectionControlPanel'
-import { sendConfigurationParameters, sendDataCollectionParameters, sendSpeechtoolsParameters } from '../ConfigurationContent/ConfigurationOptionsSlice'
+import { sendConfigurationParameters, sendDataCollectionParameters, sendSpeechtoolsParameters, setNoiseLevel } from '../ConfigurationContent/ConfigurationOptionsSlice'
 
  
 export const websocketSlice = createSlice({
@@ -108,7 +105,6 @@ const messageHandlers = dispatch => ({
     bootstrap: payload => { dispatch(init(payload)); dispatch(canvasInit(payload.students)) },
     behave: student => dispatch(syncBehaviour(student)),
     syncTeacher: pos => teacher.setTeacherPos(pos),
-    syncSlide: payload => dispatch(changeSlide(parseInt(payload))),
     setImpulseButtonText: payload => {
         console.log('setImpulseButtonText received with payload:', payload);
         dispatch(setImpulseButtonText(payload))
@@ -130,8 +126,9 @@ const messageHandlers = dispatch => ({
 
         dispatch(setWeather(command));
     },
-    setVolumeByUnity: (payload) => {
-        dispatch(setVolume(payload))
+    setNoiseByUnity: (payload) => {
+        dispatch(setNoiseLevel(payload))
+/*        dispatch(changeNoiseLevel(payload))*/
     },
     setThemeNamesByUnity: (payload) => {
         dispatch(setThemes(payload));
@@ -205,7 +202,6 @@ export const initSocket = (retry = false) => dispatch => {
             requestBootstrapping();
             requestDataCollectionScriptList();
             dispatch(sendConfigurationParameters());
-            /*dispatch(sendDataCollectionParameters());*/
             dispatch(sendSpeechtoolsParameters());
             requestThemes();
             requestScenarios();

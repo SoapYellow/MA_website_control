@@ -186,10 +186,10 @@ const ConfigureOptions = () => {
                     <label className="custom-label">Noise Level:</label>
                     <div className="volume-slider">
                         <Slider
-                            min={0}
-                            max={10}
-                            stepSize={0.05}
-                            labelStepSize={10}
+                            min={0} // { 0.15f, 0.5f, 0.7f, 0.8f, 1.0f };
+                            max={4}
+                            stepSize={1}
+                            labelStepSize={1}
                             value={noiseLevel}
                             onChange={(value) => dispatch(setNoiseLevel(value))}
                             className="custom-slider"

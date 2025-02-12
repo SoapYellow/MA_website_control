@@ -132,14 +132,7 @@ const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remov
                                 text="Bei Fragen und Anmerkungen, melden Sie sich gern bei Axel Wiepke <axel.wiepke@uni-potsdam.de>"
                                 icon="share"
                                 onClick={() => closeLinkMenuAndExecuteAction(() => window.open('mailto:axel.wiepke@uni-potsdam.de', '_blank'))}
-                                //onClick={() => closeLinkMenuAndExecuteAction(() => window.location = 'mailto:axel.wiepke@uni-potsdam.de')}
-                                //onClick={() => closeLinkMenuAndExecuteAction(() => window.location.href = 'mailto:axel.wiepke@uni-potsdam.de')}
                             />
-                            {/*<MenuItem*/}
-                            {/*    text="Documentation 5"*/}
-                            {/*    icon="share"*/}
-                            {/*    onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://example.com/doc5', '_blank'))}*/}
-                            {/*/>*/}
                         </Menu>
                     )}
                 </div>

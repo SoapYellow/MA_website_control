@@ -12,7 +12,7 @@ import {
     selectClassroom, selectChair, selectFront, selectOutdoor, selectMessiness,
     setClassroom, setChair, setFront, setOutdoor, setMessiness
 } from './ConfigureRoomModulesSlice'
-import { selectNoiseLevel, changeNoiseLevel } from '../classState/studentsSlice';
+import { selectNoiseLevel } from '../classState/studentsSlice';
 import { selectWeather, setWeather } from '../SessionSettings/WeatherSlice';
 
 
@@ -56,7 +56,7 @@ const SessionSettingsManager = () => {
             interventionControl,
             noiseLevel,
             weather,
-            useEventLogging,
+            //useEventLogging,
             logFileName,
             enableAllScripts,
             useSpeechTools,
@@ -90,7 +90,7 @@ const SessionSettingsManager = () => {
                 dispatch(setInterventionControl(settings.interventionControl));
                 dispatch(setWeather(settings.weather));
                 dispatch(setLogFileName(settings.logFileName));
-                dispatch(setUseEventLogging(settings.useEventLogging));
+                //dispatch(setUseEventLogging(settings.useEventLogging));
                 dispatch(setEnableAllScripts(settings.enableAllScripts));
                 dispatch(setUseSpeechTools(settings.useSpeechTools));
 

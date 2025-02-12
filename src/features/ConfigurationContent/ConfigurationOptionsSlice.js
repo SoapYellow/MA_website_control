@@ -3,10 +3,10 @@ import { emit, emitJson, emitMsg } from '../websocket/websocketSlice'
 
 const initialState = {
     numStudents: Number(localStorage.getItem('numStudents')) || 30,
-    disorderLevel: Number(localStorage.getItem('disorderLevel')) || 5,
+    disorderLevel: Number(localStorage.getItem('disorderLevel')) || 3,
     startingSituation: JSON.parse(localStorage.getItem('startingSituation')) || 'seatwork',
     interventionControl: localStorage.getItem('interventionControl') || 'manually',
-    noiseLevel: Number(localStorage.getItem('noiseLevel')) || 5,
+    noiseLevel: Number(localStorage.getItem('noiseLevel')) || 4,
     logFileName: localStorage.getItem('logFileName') || ' ',
     useEventLogging: JSON.parse(localStorage.getItem('useEventLogging')) || false,
     enableAllScripts: JSON.parse(localStorage.getItem('enableAllScripts')) || false,
@@ -46,15 +46,12 @@ export const configurationSlice = createSlice({
         },
         setDisorderLevel: (state, action) => {
             state.disorderLevel = action.payload;
-            console.log("set disorder level to ", action.payload);
         },
         setStartingSituation: (state, action) => {
             state.startingSituation = action.payload;
-            //console.log("set starting situation to ", action.payload);
         },
         setInterventionControl: (state, action) => {
             state.interventionControl = action.payload;
-            //console.log("set intervention to ", action.payload);
         },
         setVolume: (state, action) => {
             const roundedValue = parseFloat(action.payload.toFixed(2));
@@ -66,11 +63,9 @@ export const configurationSlice = createSlice({
         },
         setLogFileName: (state, action) => {
             state.logFileName = action.payload;
-            //console.log("set log file name to ", action.payload);
         },
         setEnableAllScripts: (state, action) => {
             state.enableAllScripts = action.payload;
-            //console.log("set enableAllScripts to ", action.payload);
         },
         setUseSpeechTools: (state, action) => {
             state.useSpeechTools = action.payload;
@@ -89,15 +84,13 @@ export const getConfigurationPayload = (state) => {
     const disorderLevel = selectDisorderLevel(state);
     const startingSituation = selectStartingSituation(state);
     const interventionControl = selectInterventionControl(state);
-    const noiseLevel = selectNoiseLevel(state);
 
     // Create JSON structure
     return {
         numStudents,
         disorderLevel,
         startingSituation,
-        interventionControl,
-        noiseLevel
+        interventionControl
     };
 }
 
@@ -114,17 +107,23 @@ export const getDataCollectionPayload = (state) => {
 export const getSpeechtoolPayload = (state) => {
     const enableSpeechtools = selectUseSpeechTools(state);
 
-    return {
-        enableSpeechtools
-    };
+    return { enableSpeechtools };
 }
 
+/**
+ * This function is currently handled in CoachRTC. As MenuDataHolder and 
+ * associated scripts no longer work, they currently have no effect.
+ * @returns string (json) : {"numStudents":int,"disorderLevel":int,"startingSituation":"seatwork" vs "attentionForward","interventionControl":"manually" vs "hybrid","noiseLevel":int}
+ */
 export const sendConfigurationParameters = () => (dispatch, getState) => {
-    const parameters = getConfigurationPayload(getState());
+    const state = getState();
+    const parameters = getConfigurationPayload(state);
+    const noiseLevel = selectNoiseLevel(state);
     emit({ type: "configurationParameters", ...parameters });
-    console.log("[Data] send configuration parameters: ", parameters);
+    emit({ type: "changeNoiseLevel", noiseLevel });
 };
 
+// @returns string (json) : {"logfileName":string,"autoselectAll":bool}
 export const sendDataCollectionParameters = () => (dispatch, getState) => {
     const parameters = getDataCollectionPayload(getState());
     emit({ type: "dataCollectionParameters", ...parameters });
