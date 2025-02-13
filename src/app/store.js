@@ -1,38 +1,34 @@
 import { configureStore } from '@reduxjs/toolkit'
-import studentsReducer from '../features/classState/studentsSlice'
+
 import websocketReducer from '../features/websocket/websocketSlice'
-import scenarioReducer from '../features/scenario/scenarioSlice'
+import classSelectionReducer from '../features/classSelection/classSlice'
+import studentsReducer from '../features/classState/studentsSlice'
 import canvasReducer from '../features/classCanvas/canvasSlice'
 import behaviourControlsReducer from '../features/behaviourControls/behaviourControlsSlice'
-import replayReducer from '../features/replay/replaySlice'
-import weatherReducer from '../features/SessionSettings/WeatherSlice'
 import heatmapReducer from '../features/heatmap/heatmapSlice'
-import classSelectionReducer from '../features/classSelection/classSlice'
-import recordSlice from '../features/replay/recordSlice'
-import configurationReducer from '../features/ConfigurationContent/ConfigurationOptionsSlice'
-import roomModuleReducer from '../features/ConfigurationContent/ConfigureRoomModulesSlice'
-import presentationReducer from '../features/ConfigurationContent/ConfigurePresentationSlice'
+import weatherReducer from '../features/SessionSettings/WeatherSlice'
 import ThemeSliceReducer from '../features/SessionSettings/ThemeSlice'
 import ScenarioSliceReducer from '../features/SessionSettings/ScenarioSlice'
 import DataCollectionReducer from '../features/SessionSettings/DataCollectionSlice'
+import configurationReducer from '../features/ConfigurationContent/ConfigurationOptionsSlice'
+import roomModuleReducer from '../features/ConfigurationContent/ConfigureRoomModulesSlice'
+import presentationReducer from '../features/ConfigurationContent/ConfigurePresentationSlice'
+
 
 export default configureStore({
     reducer: {
-        students: studentsReducer,
         websocket: websocketReducer,
-        scenario: scenarioReducer,
+        classSelection: classSelectionReducer,
+        students: studentsReducer,
         canvas: canvasReducer,
         behaviourControls: behaviourControlsReducer,
-        replay: replayReducer,
-        record: recordSlice,
-        weatherManager: weatherReducer,
         heatmap: heatmapReducer,
-        classSelection: classSelectionReducer,
-        presentation: presentationReducer,
-        configuration: configurationReducer,
-        roomModules: roomModuleReducer,
+        weatherManager: weatherReducer,
         themes: ThemeSliceReducer,
         scenarios: ScenarioSliceReducer,
         dataCollection: DataCollectionReducer,
+        configuration: configurationReducer,
+        roomModules: roomModuleReducer,
+        presentation: presentationReducer,
   },
 });

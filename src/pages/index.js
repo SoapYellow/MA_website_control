@@ -1,6 +1,3 @@
-export { default as Dashboard } from './Dashboard'
-export { default as Scenario } from './Scenario'
-export { default as Replay } from './Replay'
 export { default as ClassSelection } from './ClassSelection'
 export { default as Heatmap } from './Heatmap'
 export { default as Weather } from './Weather'
