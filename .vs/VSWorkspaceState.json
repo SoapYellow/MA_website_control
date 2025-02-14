@@ -4,13 +4,13 @@
     "\\src",
     "\\src\\components",
     "\\src\\components\\MenuBar",
+    "\\src\\constants",
     "\\src\\features",
     "\\src\\features\\ConfigurationContent",
-    "\\src\\features\\DashboardContent",
     "\\src\\features\\SessionSettings",
     "\\src\\features\\websocket",
     "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\features\\ConfigurationContent\\ConfigureDocumentation.jsx",
+  "SelectedNode": "\\src\\pages\\MainPage.jsx",
   "PreviewInSolutionExplorer": false
 }

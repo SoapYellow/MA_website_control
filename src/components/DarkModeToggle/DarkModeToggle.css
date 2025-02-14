@@ -1,7 +1,7 @@
 /* DarkModeToggle.css */
 @import '../../constants/ColorCodes.css';
 
-dark-mode-button {
+/*dark-mode-button {
     background-color: var(--background);
     color: var(--textcolor);
     border: 2px solid var(--select);
@@ -14,7 +14,7 @@ dark-mode-button {
     align-self: center;
     cursor: pointer;
     transition: background-color 0.3s, color 0.3s;
-}
+}*/
 
 /*    dark-mode-button:hover {
         background-color: var(--highlight_3);

@@ -2,7 +2,7 @@ import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { Navbar, NavbarGroup, NavbarHeading, Button, Menu, MenuItem } from "@blueprintjs/core";
 import WebsocketStatusManager from '../WebsocketStatus/WebsocketStatusManager';
 import SessionSettingsManager from '../../features/ConfigurationContent/SessionSettingsManager';
-import DarkModeToggle from "../DarkModeToggle/DarkModeToggle";
+import useDarkMode from '../DarkModeToggle/DarkModeToggle';
 import TeachRIcon from '../../logos/Teach-R_Icon.png'; /* icon only */
 import './MenuBar.css';
 
@@ -25,7 +25,8 @@ import './MenuBar.css';
  */
 const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remove, if done!
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [isLinksOpen, setIsLinksOpen] = useState(false);
+    //const [isLinksOpen, setIsLinksOpen] = useState(false);
+    const [darkMode, setDarkMode] = useDarkMode();
 
     const { saveSettings, triggerLoadFile, resetToDefaultSettings } = SessionSettingsManager();
 
@@ -78,64 +79,28 @@ const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remov
             </NavbarGroup>
             <NavbarGroup align="right">
                 {/* DEBUG BUTTONS */}
-                <Button
-                    text="Page 1"
-                    minimal={false}
-                    className="debug-button"
-                    onClick={() => onStepChange(0)} // Switch to ConfigureSessionPage
-                />
-                <Button
-                    text="Page 2"
-                    minimal={false}
-                    className="debug-button"
-                    onClick={() => onStepChange(1)} // Switch to TeachRPage
-                />
-                <Button
-                    text="Page 3"
-                    minimal={false}
-                    className="debug-button"
-                    onClick={() => onStepChange(2)} // Switch to DashboardPage
-                />
+                {/*<Button*/}
+                {/*    text="Page 1"*/}
+                {/*    minimal={false}*/}
+                {/*    className="debug-button"*/}
+                {/*    onClick={() => onStepChange(0)} // Switch to ConfigureSessionPage*/}
+                {/*/>*/}
+                {/*<Button*/}
+                {/*    text="Page 2"*/}
+                {/*    minimal={false}*/}
+                {/*    className="debug-button"*/}
+                {/*    onClick={() => onStepChange(1)} // Switch to TeachRPage*/}
+                {/*/>*/}
+                {/*<Button*/}
+                {/*    text="Page 3"*/}
+                {/*    minimal={false}*/}
+                {/*    className="debug-button"*/}
+                {/*    onClick={() => onStepChange(2)} // Switch to DashboardPage*/}
+                {/*/>*/}
 
                 {/* WEBSOCKET STATUS */}
                 <WebsocketStatusManager />
 
-                {/* DARKMODE */}
-                <DarkModeToggle />
-
-                {/* LINKS */}
-                <div className="menu-container" ref={linksRef}>
-                    <Button
-                        icon="document-share"
-                        minimal={true}
-                        className="settings-button"
-                        onClick={toggleLinks}
-                    />
-                    {isLinksOpen && (
-                        <Menu className="settings-menu">
-                            <MenuItem
-                                text="Technik: www.teach-r.de"
-                                icon="share"
-                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://gitup.uni-potsdam.de/mm_vr/vr-klassenzimmer/-/wikis/home', '_blank'))}
-                            />
-                            <MenuItem
-                                text="Forschung: https://www.uni-potsdam.de/de/multimedia/projekte/anwendungen/vr-labor-klassenzimmer"
-                                icon="share"
-                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://www.uni-potsdam.de/de/multimedia/projekte/anwendungen/vr-labor-klassenzimmer', '_blank'))}
-                            />
-                            <MenuItem
-                                text="Lehre und Historie: https://www.e-teaching.org/praxis/erfahrungsberichte/simulationsbasierte-lehramtausbildung-mit-teach-r"
-                                icon="share"
-                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://www.e-teaching.org/praxis/erfahrungsberichte/simulationsbasierte-lehramtausbildung-mit-teach-r', '_blank'))}
-                            />
-                            <MenuItem
-                                text="Bei Fragen und Anmerkungen, melden Sie sich gern bei Axel Wiepke <axel.wiepke@uni-potsdam.de>"
-                                icon="share"
-                                onClick={() => closeLinkMenuAndExecuteAction(() => window.open('mailto:axel.wiepke@uni-potsdam.de', '_blank'))}
-                            />
-                        </Menu>
-                    )}
-                </div>
                 {/* SETTINGS */}
                 <div className="menu-container" ref={menuRef}>
                     <Button
@@ -145,8 +110,17 @@ const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remov
                         onClick={toggleMenu}
                     />
                     {isMenuOpen && (
-                        <Menu className="settings-menu">
-                            <MenuItem text="Voreinstellungen" >
+                        <Menu
+                            className="settings-menu">
+                            <MenuItem
+                                icon={darkMode ? "moon" : "flash"}
+                                text={`Dark Mode ${darkMode ? "Off" : "On"}`}
+                                onClick={() => setDarkMode(!darkMode)}
+                            />
+                            <MenuItem
+                                text="Presettings"
+                                icon="settings"
+                            >
                                 <MenuItem
                                     text="Load Settings"
                                     onClick={() => closeMenuAndExecuteAction(triggerLoadFile)}
@@ -161,13 +135,31 @@ const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remov
                                 />
                             </MenuItem>
                             <MenuItem
-                                text="Option 2"
-                                onClick={() => closeMenuAndExecuteAction(() => console.log('Option 2 clicked'))}
-                            />
-                            <MenuItem
-                                text="Option 3"
-                                onClick={() => closeMenuAndExecuteAction(() => console.log('Option 3 clicked'))}
-                            />
+                                className="settings-menu"
+                                text="Links"
+                                icon="document-share"
+                            >
+                                <MenuItem
+                                    text="Technik: www.teach-r.de"
+                                    icon="share"
+                                    onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://gitup.uni-potsdam.de/mm_vr/vr-klassenzimmer/-/wikis/home', '_blank'))}
+                                />
+                                <MenuItem
+                                    text="Forschung: https://www.uni-potsdam.de/de/multimedia/projekte/anwendungen/vr-labor-klassenzimmer"
+                                    icon="share"
+                                    onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://www.uni-potsdam.de/de/multimedia/projekte/anwendungen/vr-labor-klassenzimmer', '_blank'))}
+                                />
+                                <MenuItem
+                                    text="Lehre und Historie: https://www.e-teaching.org/praxis/erfahrungsberichte/simulationsbasierte-lehramtausbildung-mit-teach-r"
+                                    icon="share"
+                                    onClick={() => closeLinkMenuAndExecuteAction(() => window.open('https://www.e-teaching.org/praxis/erfahrungsberichte/simulationsbasierte-lehramtausbildung-mit-teach-r', '_blank'))}
+                                />
+                                <MenuItem
+                                    text="Bei Fragen und Anmerkungen, melden Sie sich gern bei Axel Wiepke <axel.wiepke@uni-potsdam.de>"
+                                    icon="share"
+                                    onClick={() => closeLinkMenuAndExecuteAction(() => window.open('mailto:axel.wiepke@uni-potsdam.de', '_blank'))}
+                                />
+                            </MenuItem>                            
                         </Menu>
                     )}
                 </div>

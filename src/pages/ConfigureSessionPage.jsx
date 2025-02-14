@@ -75,7 +75,7 @@ const ConfigureSessionPage = ({ onNext }) => {
                     <Icon icon="arrow-down" style={{ margin: '0 5px' }} />
                     <p>Configuration progress</p>
                     <TeachRTooltip
-                        content="The options below must be set before connecting to Unity. You can switch between the 5 points at any time by clicking on the number."
+                        content="You can configure the options below before connecting to the VR."
                         icon="info-sign"
                         iconColor="var(--highlight_1)"
                         tooltipDirection="right"/>
@@ -90,12 +90,18 @@ const ConfigureSessionPage = ({ onNext }) => {
             </div>
             <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
             <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0px', color: 'var(--textcolor)', backgroundColor: 'var(--background)' }}>
-                    <p style={{ margin: 5 }}>
-                        The configuration can only be carried out if there is <u>no connection to Unity</u>.
-                        When you are finished with the configuration, please start Unity and then press the button:
-                    </p>
-                    <button onClick={handleConfigFinished}>Config finished</button>
+                <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '0px', color: 'var(--textcolor)', backgroundColor: 'var(--background)' }}>
+                    <button
+                        style={{
+                            height: "32px",
+                            font: "20px bold",
+                            color: "var(--textcolor)",
+                            backgroundColor: "var(--background)",
+                            border: "3px solid var(--highlight_2)",
+                            borderColor: "var(--highlight_2)",
+                            borderRadius: "5px"
+                        }}
+                        onClick={handleConfigFinished}>Config finished</button>
                 </div>
                 <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
                 <div style={{ flexGrow: 1, padding: '0px' }}>
