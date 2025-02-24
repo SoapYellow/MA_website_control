@@ -249,23 +249,24 @@ const ConfigureRoomModules = () => {
 
             {/* MESSINESS */}
             <h6 className="custom-heading">Messiness</h6>
-            <div className="config-section" style={{ maxWidth: "500px" }}>
+            <div className="config-section">
                 <div className="label-container">
-                    <label>Level of messiness</label>
-                    <Slider
-                        className="custom-slider"
-                        min={0}
-                        max={3}
-                        stepSize={1}
-                        labelStepSize={1}
-                        value={messiness}
-                        onChange={(value) => dispatch(setMessiness(value))}
-                        disabled={!isEnabled}
-                        labelRenderer={(value) => {
-                            const labels = ['clean', 'low', 'medium', 'high'];
-                            return labels[value];
-                        }}
-                    />
+                    <label className="custom-label">Level of messiness</label>
+                    <div className="custom-slider">
+                        <Slider
+                            min={0}
+                            max={3}
+                            stepSize={1}
+                            labelStepSize={1}
+                            value={messiness}
+                            onChange={(value) => dispatch(setMessiness(value))}
+                            disabled={!isEnabled}
+                            labelRenderer={(value) => {
+                                const labels = ['clean', 'low', 'medium', 'high'];
+                                return labels[value];
+                            }}
+                        />
+                    </div>
                 </div>
             </div>
 
@@ -273,17 +274,18 @@ const ConfigureRoomModules = () => {
             <h6 className="custom-heading">Students</h6>
             <div className="config-section">
                 <div className="label-container">
-                    <label>Number of students</label>
-                    <Slider
-                        min={0}
-                        max={30}
-                        stepSize={1}
-                        labelStepSize={5}
-                        value={numStudents}
-                        onChange={(value) => dispatch(setNumStudents(value))}
-                        disabled={!isEnabled}
-                        className="custom-slider"
-                    />
+                    <label className="custom-label">Number of students</label>
+                    <div className="custom-slider">
+                        <Slider
+                            min={0}
+                            max={30}
+                            stepSize={1}
+                            labelStepSize={5}
+                            value={numStudents}
+                            onChange={(value) => dispatch(setNumStudents(value))}
+                            disabled={!isEnabled}
+                        />
+                    </div>
                 </div>
             </div>
 

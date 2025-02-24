@@ -76,10 +76,8 @@ const ConfigurePresentation = () => {
             <div className="custom-heading">
                 Manage Presentation
             </div>
-            <p className="custom-explanation">
-                Here you can upload image files to be used as presentations in Unity.
-                You can upload individual images or entire folders.
-                You can change the order of the slides using drag and drop.
+            <p className="custom-label" style={{ width: "auto" }}>
+                Here you can upload images for later presentation in VR on the smart board.
             </p>
             <Divider/>
 
@@ -152,7 +150,11 @@ const ConfigurePresentation = () => {
                                                 />
                                             </Tooltip>
                                             {/*<img src={image.url} alt={`Slide ${index + 1}`} />*/}
-
+                                            <Icon
+                                                icon="drag-handle-vertical"
+                                                intent="none"
+                                                style={{ cursor: 'move', marginLeft: '2px', marginTop:'14px' }}
+                                            />
                                             <div className="slide-number">{index + 1}</div>
 
                                             {/* Delete-Button */}

@@ -109,7 +109,7 @@ const PresentationControlPanel = () => {
             <p className="button-with-left-icon">
                 <Button onClick={togglePresentationVisibility}>
                     <Icon icon={isPresentationVisible ? "eye-off" : "eye-open"} style={{ marginRight: "5px" }} />
-                    {(isPresentationVisible ? "Hide in Unity" : "Show in Unity")}
+                    {(isPresentationVisible ? "Turn off smart board" : "Turn on smart board")}
                 </Button>
             </p>
 

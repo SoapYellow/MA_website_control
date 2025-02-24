@@ -1,6 +1,6 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Slider, Checkbox, RadioGroup, Radio, Divider, Switch, InputGroup } from '@blueprintjs/core';
+import { Slider, RadioGroup, Radio, Divider, Switch, InputGroup } from '@blueprintjs/core';
 import TeachRTooltip from "../../components/Tooltip/TeachRTooltip"
 import './ConfigurationStyle.css';
 
@@ -75,27 +75,28 @@ const ConfigureOptions = () => {
             <h6 className="custom-heading">Class Settings</h6>
             <div className="config-section">
                 <div className="label-container">
-                    <label>Number of students</label>
+                    <label className="custom-label">Number of students</label>
                     <TeachRTooltip
                         content="Amount of students in the classroom"
                         icon="info-sign"
                         iconColor="var(--highlight_1)"
                         tooltipDirection="right" />
-                    <Slider
-                        min={0}
-                        max={30}
-                        stepSize={1}
-                        labelStepSize={5}
-                        value={safeNumStudents}
-                        onChange={(value) => dispatch(setNumStudents(value))}
-                        className="custom-slider"
-                    />
+                    <div className="custom-slider">
+                        <Slider
+                            min={0}
+                            max={30}
+                            stepSize={1}
+                            labelStepSize={5}
+                            value={safeNumStudents}
+                            onChange={(value) => dispatch(setNumStudents(value))}
+                        />
+                    </div>
                 </div>
             </div>
 
             <div className="config-section">
                 <div className="label-container">
-                    <label>Level of disorder</label>
+                    <label className="custom-label">Level of disorder:</label>
                     <TeachRTooltip
                         content=
                         <div>
@@ -110,15 +111,16 @@ const ConfigureOptions = () => {
                         icon="info-sign"
                         iconColor="var(--highlight_1)"
                         tooltipDirection="right" />
-                    <Slider
-                        min={0}
-                        max={3}
-                        stepSize={1}
-                        labelStepSize={1}
-                        value={safeDisorderLevel}
-                        onChange={(value) => dispatch(setDisorderLevel(value))}
-                        className="custom-slider"
-                    />
+                    <div className="custom-slider">
+                        <Slider
+                            min={0}
+                            max={3}
+                            stepSize={1}
+                            labelStepSize={1}
+                            value={safeDisorderLevel}
+                            onChange={(value) => dispatch(setDisorderLevel(value))}
+                        />
+                    </div>
                 </div>
             </div>
 
@@ -127,7 +129,7 @@ const ConfigureOptions = () => {
                     <label className="custom-label">Starting situation:</label>
                     <div className="switch-with-labels">
                         <TeachRTooltip
-                            content="Seatwork vs. attention forward"
+                            content="In the beginning of the lesson, students can work in their notebooks (seat work) or look at the teacher (attention forward)."
                             icon="info-sign"
                             iconColor="var(--highlight_1)"
                             tooltipDirection="right" />
@@ -169,6 +171,11 @@ const ConfigureOptions = () => {
             <div className="config-section">
                 <div className="label-container">
                     <label className="custom-label">Weather:</label>
+                    <TeachRTooltip
+                        content="Weather to start the classroom with."
+                        icon="info-sign"
+                        iconColor="var(--highlight_1)"
+                        tooltipDirection="right" />
                     <RadioGroup
                         onChange={(e) => dispatch(setWeather(e.target.value))}
                         selectedValue={weather}
@@ -184,7 +191,12 @@ const ConfigureOptions = () => {
             <div className="config-section">
                 <div className="label-container">
                     <label className="custom-label">Noise Level:</label>
-                    <div className="volume-slider">
+                    <TeachRTooltip
+                        content="Starting level of background noise in the classroom"
+                        icon="info-sign"
+                        iconColor="var(--highlight_1)"
+                        tooltipDirection="right" />
+                    <div className="custom-slider">
                         <Slider
                             min={0} // { 0.15f, 0.5f, 0.7f, 0.8f, 1.0f };
                             max={4}
@@ -192,7 +204,6 @@ const ConfigureOptions = () => {
                             labelStepSize={1}
                             value={noiseLevel}
                             onChange={(value) => dispatch(setNoiseLevel(value))}
-                            className="custom-slider"
                             labelRenderer={(val) => Math.round(val)}
                         />
                     </div>
@@ -206,7 +217,6 @@ const ConfigureOptions = () => {
             <p className="custom-explanation">Data can be found in: StreamingAssets/Measurements/</p>
             <div className="config-section">
                 <div className="label-container">
-                    {/*<label className="custom-label">Start of data collection:</label>*/}
                     <label className="custom-label">Start data collection:</label>
                     <TeachRTooltip
                         content=
@@ -267,7 +277,7 @@ const ConfigureOptions = () => {
                 <div className="label-container">
                     <label className="custom-label">Speech analysis:</label>
                     <TeachRTooltip
-                        content="Collecting speech data can be started after connecting to VR or will be started immediatly with connection."
+                        content="Collecting speech data can be manually started after connection is established with VR or will be started immediately with connection."
                         icon="info-sign"
                         iconColor="var(--highlight_1)"
                         tooltipDirection="right" />

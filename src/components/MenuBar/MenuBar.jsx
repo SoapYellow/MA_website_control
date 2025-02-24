@@ -79,24 +79,24 @@ const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remov
             </NavbarGroup>
             <NavbarGroup align="right">
                 {/* DEBUG BUTTONS */}
-                {/*<Button*/}
-                {/*    text="Page 1"*/}
-                {/*    minimal={false}*/}
-                {/*    className="debug-button"*/}
-                {/*    onClick={() => onStepChange(0)} // Switch to ConfigureSessionPage*/}
-                {/*/>*/}
-                {/*<Button*/}
-                {/*    text="Page 2"*/}
-                {/*    minimal={false}*/}
-                {/*    className="debug-button"*/}
-                {/*    onClick={() => onStepChange(1)} // Switch to TeachRPage*/}
-                {/*/>*/}
-                {/*<Button*/}
-                {/*    text="Page 3"*/}
-                {/*    minimal={false}*/}
-                {/*    className="debug-button"*/}
-                {/*    onClick={() => onStepChange(2)} // Switch to DashboardPage*/}
-                {/*/>*/}
+                <Button
+                    text="Page 1"
+                    minimal={false}
+                    className="debug-button"
+                    onClick={() => onStepChange(0)} // Switch to ConfigureSessionPage
+                />
+                <Button
+                    text="Page 2"
+                    minimal={false}
+                    className="debug-button"
+                    onClick={() => onStepChange(1)} // Switch to TeachRPage
+                />
+                <Button
+                    text="Page 3"
+                    minimal={false}
+                    className="debug-button"
+                    onClick={() => onStepChange(2)} // Switch to DashboardPage
+                />
 
                 {/* WEBSOCKET STATUS */}
                 <WebsocketStatusManager />

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { Button, InputGroup, Divider, Icon } from '@blueprintjs/core';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import TeachRTooltip from "../../components/Tooltip/TeachRTooltip"
@@ -119,7 +118,7 @@ const ConfigureScenario = () => {
             <div className="custom-heading">
                 Manage Scenarios
             </div>
-            <p className="custom-explanation">
+            <p className="custom-label" style={{width:"auto"}}>
                 This page is dedicated to the management of scenarios. You can create new scenarios or edit existing scenarios. Scenarios are always saved locally as *.xml files. During a session, you can then select all scenarios saved in:
             </p>
             <p className="custom-explanation">
@@ -272,9 +271,9 @@ const ConfigureScenario = () => {
                                                 <div
                                                     ref={provided.innerRef}
                                                     {...provided.draggableProps}
-                                                    {...provided.dragHandleProps}
                                                 >
                                                     <ScenarioEvent
+                                                        dragHandleProps={provided.dragHandleProps}
                                                         event={event}
                                                         onChange={(updatedEvent) =>
                                                             updateScenarioEvent(index, updatedEvent)

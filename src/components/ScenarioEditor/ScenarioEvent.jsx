@@ -1,31 +1,39 @@
 import React from 'react';
-import { InputGroup, NumericInput, HTMLSelect, Button, Radio, RadioGroup, Icon } from '@blueprintjs/core';
+import { InputGroup, Switch, NumericInput, HTMLSelect, Button, Radio, RadioGroup, Icon } from '@blueprintjs/core';
 import './ScenarioEvent.css';
 
-const ScenarioEvent = ({ event, onChange, onDelete }) => {
+const ScenarioEvent = ({ event, onChange, onDelete, dragHandleProps }) => {
     const { time, target, actionType, actionValue, duration } = event;
 
     const handleFieldChange = (field, value) => {
         onChange({ ...event, [field]: value });
     };
 
+    const handleInterventionSwitch = (checked) => {
+        handleFieldChange('actionType', checked ? 'animation' : 'sound');
+    };
+
     return (
         <div className={`scenario-event ${actionType}`}>
-            <div className={`event-background ${actionType}`}>
-            </div>
-            <div className="event-item drag">
+            <div className={`event-background ${actionType}`}></div>
+            <div className="event-item drag" {...dragHandleProps}>
                 <Icon
                     icon="drag-handle-vertical"
-                    intent='none'
+                    intent="none"
                     style={{ cursor: 'move', marginRight: '5px' }}
                 />
             </div>
 
             <div className="event-item time">
-                <InputGroup
+                <NumericInput
                     placeholder="Start"
                     value={time}
-                    onChange={(e) => handleFieldChange('time', e.target.value)}
+                    onValueChange={(valueAsNumber) => handleFieldChange('time', valueAsNumber)}
+                    min={0}
+                    stepSize={1}
+                    majorStepSize={10}
+                    clampValueOnBlur
+                    buttonPosition="none"
                 />
             </div>
             
@@ -38,19 +46,18 @@ const ScenarioEvent = ({ event, onChange, onDelete }) => {
             </div>
 
             <div className="event-item action-type">
-                <div className="action-icons">
-                    <Icon
-                        icon="volume-up"
-                        intent={actionType === 'sound' ? 'primary' : 'none'}
-                        onClick={() => handleFieldChange('actionType', 'sound')}
-                        style={{ cursor: 'pointer', marginRight: '10px' }}
+                <div className="switch-with-labels">
+                    <span className="label-left">
+                        <Icon icon="volume-up" style={{ marginRight: '5px' }} />
+                    </span>
+                    <Switch
+                        checked={actionType === 'animation'}
+                        onChange={(e) => handleInterventionSwitch(e.target.checked)}
+                        className="custom-switch"
                     />
-                    <Icon
-                        icon="film"
-                        intent={actionType === 'animation' ? 'primary' : 'none'}
-                        onClick={() => handleFieldChange('actionType', 'animation')}
-                        style={{ cursor: 'pointer' }}
-                    />
+                    <span className="label-right">
+                        <Icon icon="film" style={{ marginRight: '5px' }} />
+                    </span>
                 </div>
             </div>
             <div className="event-item action-value">
@@ -70,10 +77,15 @@ const ScenarioEvent = ({ event, onChange, onDelete }) => {
             </div>
            
             <div className="event-item duration">
-                <InputGroup
+                <NumericInput
                     placeholder="Duration"
                     value={duration}
                     onChange={(e) => handleFieldChange('duration', e.target.value)}
+                    min={0}
+                    stepSize={1}
+                    majorStepSize={10}
+                    clampValueOnBlur
+                    buttonPosition="none"
                 />
             </div>
 

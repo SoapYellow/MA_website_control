@@ -1,6 +1,8 @@
+import '../../constants/ColorCodes.css';
+
 const ConfigureDocumentation = () => {
     return (
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', margin: '0', padding: '0' }}>
+        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', margin: '0', padding: '0', color: 'var(--textcolor)', backgroundColor: 'var(--background)' }}>
             <div>
                 <div>
                     <p>Technik: <a href="http://www.teach-r.de" target="_blank" rel="noopener noreferrer">www.teach-r.de</a></p>

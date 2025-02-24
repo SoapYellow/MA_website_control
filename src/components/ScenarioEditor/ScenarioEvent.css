@@ -26,12 +26,14 @@
     opacity: 0.32;
 }
 
-.event-background.sound {
-    background-color: var(--highlight_5);
-}
+    .event-background.sound {
+        background-color: var(--highlight_5);
+        pointer-events: none;
+    }
 
     .event-background.animation {
         background-color: var(--highlight_3);
+        pointer-events: none;
     }
 
 .action-icons {
@@ -44,10 +46,9 @@
 
 .event-item {
     display: flex;
-    /*    flex: 1;*/
     flex-direction: column;
     justify-content: center;
-    margin: 0px 1px 0px 0px;
+    margin: 0px 2px 0px 2px;
     z-index: 2;
     position: relative;
 }
@@ -67,4 +68,16 @@ delete-event-button svg {
     border: 2px solid var(--highlight_3);
     z-index: 2;
     position: relative;
+}
+
+.custom-slider {
+    flex: 1; /* takes up the remaining space */
+    min-width: 230px;
+    max-width: 410px;
+    color: var(--textcolor);
+    z-index: 10;
+}
+
+.switch-with-labels {
+    background-color: transparent;
 }

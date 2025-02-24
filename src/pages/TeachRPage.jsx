@@ -71,21 +71,21 @@ const TeachRPage = ({ onNext }) => {
         <div style={{ height: '100%', display: 'flex', flexDirection: 'column'}}>
             <div style={{ backgroundColor: 'var(--gray_2)', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                 {/* DEBUG FUNCTIONALITY, REMOVE FOR FINAL VERSION */}
-                <button onClick={onNext}>Session finished DEBUG</button>
+                <button onClick={onNext}>Reflect on session</button>
             </div>
             {/* Top Section */}
-            <div style={{ flexShrink: 0 }}>
-                <CollapsibleSection position="top" title="Content" size={140} collapsible={true}>
-                    <FeatureCard title='Theme' collapsible={true} ><ThemeSelectionPanel /></FeatureCard>
-                    <FeatureCard title='Scenario' collapsible={true} ><ScenarioSelectionPanel /></FeatureCard>
+{/*            <div style={{ flexShrink: 0 }}>*/}
+{/*                <CollapsibleSection position="top" title="Content" size={140} collapsible={true}>*/}
+{/*                    <FeatureCard title='Theme' collapsible={true} ><ThemeSelectionPanel /></FeatureCard>*/}
+{/*                    <FeatureCard title='Scenario' collapsible={true} ><ScenarioSelectionPanel /></FeatureCard>*/}
 {/*                    <FeatureCard title='Top 3' collapsible={true} >Insert idea for top content here!</FeatureCard>*/}
-                </CollapsibleSection>
-            </div>
+{/*                </CollapsibleSection>*/}
+{/*            </div>*/}
 
             {/* Main Section */}
             <div style={{ flex: 1, display: 'flex', flexDirection: 'row' }}>
                 {/* Left Section */}
-                <CollapsibleSection position="left" title="Enviroment" size={230} collapsible={true}>
+                <CollapsibleSection position="left" title="Circumstances" size={230} collapsible={true}>
                     <FeatureCard title='Weather' collapsible={true} ><Weather /></FeatureCard>
                     {/*<FeatureCard title='Volume' collapsible={true} ><VolumeSlider /></FeatureCard>*/}
                     <FeatureCard title='School Gong' collapsible={true} ><SchoolGong/></FeatureCard>
@@ -102,16 +102,18 @@ const TeachRPage = ({ onNext }) => {
 
                     {/* Bottom Section */}
                     <div style={{ flexShrink: 0 }}>
-                        <CollapsibleSection position="bottom" title="Session control" size={230} collapsible={true}>
-                            <FeatureCard title='Behaviour' collapsible={true} ><BehaviourManagement /></FeatureCard>
-                            <FeatureCard title='Impulse' collapsible={true} ><ImpulseControls/></FeatureCard>
+                        <CollapsibleSection position="bottom" title="Circumstances" size={230} collapsible={true}>
+                            <FeatureCard title='Teaching subject' collapsible={true} ><ThemeSelectionPanel /></FeatureCard>
+                            <FeatureCard title='Scenario' collapsible={true} ><ScenarioSelectionPanel /></FeatureCard>
+                            <FeatureCard title='Actions for virtual Students' collapsible={true} ><BehaviourManagement /></FeatureCard>
+                            <FeatureCard title='Evaluation of Teacher Actions' collapsible={true} ><ImpulseControls/></FeatureCard>
                             {/*<FeatureCard title='Bottom 3' collapsible={true} >Insert idea for bottom content here!</FeatureCard>*/}
                         </CollapsibleSection>
                     </div>
                 </div>
 
                 {/* Right Section */}
-                <CollapsibleSection position="right" title="Data" size={230} collapsible={true}>
+                <CollapsibleSection position="right" title="Feedback" size={230} collapsible={true}>
                     <FeatureCard title='Data collection' collapsible={true} >
                         <DataCollectionControlPanel/>
                     </FeatureCard>

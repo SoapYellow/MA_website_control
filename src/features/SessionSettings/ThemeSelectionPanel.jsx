@@ -75,7 +75,7 @@ const ThemeSelectionPanel = () => {
 
     return (
         <div className="theme-selection-panel">
-            <h6>Select Theme</h6>
+            <h6>Select the subject of the lesson</h6>
             {themes.length > 0 ? (
                 <Popover
                     interactionKind={PopoverInteractionKind.CLICK}

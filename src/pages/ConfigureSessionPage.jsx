@@ -20,8 +20,8 @@ const steps = [
     'Scenario',
     'Presentation',
     'Room Modules',
-    'Documentation',
-    'Heatmap'
+    'Help',
+    'xAPI storage'
 ];
 
 /**

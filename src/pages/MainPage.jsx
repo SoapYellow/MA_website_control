@@ -10,7 +10,6 @@ import DashboardPage from '../pages/DashboardPage';
 
 const steps = ['Configure Session', 'Teach-R', 'End Session'];
 
-
 /**
  * Main page of the application with a horizontal stepper that navigates through the different stages of a session.
  * 1. configuration

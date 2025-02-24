@@ -31,7 +31,9 @@
     color: var(--textcolor);
 }
 
-.settings-menu.bp5-menu {
+.settings-menu.bp5-menu,
+ul.bp5-menu
+{
     position: absolute;
     top: 100%;
     right: 0;

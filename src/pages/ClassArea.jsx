@@ -13,7 +13,7 @@ import TeachRTooltip from "../components/Tooltip/TeachRTooltip"
 const ClassArea = () => {
     return (
         <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-            <div style={{ flex: 1, backgroundColor: 'var(--teachR_beige)', padding: '5px', marginLeft: '14px', overflow: 'visible' }}>
+            <div style={{ flex: 1, color: 'var(--textcolor)', backgroundColor: 'var(--background)', padding: '5px', marginLeft: '14px', overflow: 'visible' }}>
                 <h2 style={{ display: 'flex', flex: 1, alignItems: 'center', justifyContent: 'flex-start', margin: 0 }}>
                     Classroom
                     <TeachRTooltip
