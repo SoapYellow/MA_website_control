@@ -46,11 +46,18 @@ const MainPage = () => {
     };
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', backgroundColor: 'var(--background)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', backgroundColor: 'var(--background)', width: "100vw", height:"100vh" }}>
             <Hotkeys />
             <MenuBar onStepChange={setCurrentStep} /> {/*VERSION WITHOUT DEBUG BUTTONS: <MenuBar />*/}
             <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
-            <Stepper steps={steps} currentStep={currentStep} orientation="horizontal" />
+            <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'flex-start', backgroundColor: 'var(--background)' }}>
+                Links
+                <Stepper steps={steps} currentStep={currentStep} orientation="horizontal" />
+                Rechts
+            </div>
+            
+            
+            {/*<Stepper steps={steps} currentStep={currentStep} orientation="horizontal" />*/}
             <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
             <div>{renderPage()}</div>
         </div>

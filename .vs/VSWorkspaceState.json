@@ -4,13 +4,13 @@
     "\\src",
     "\\src\\components",
     "\\src\\components\\MenuBar",
-    "\\src\\constants",
+    "\\src\\components\\Stepper",
     "\\src\\features",
     "\\src\\features\\ConfigurationContent",
     "\\src\\features\\SessionSettings",
     "\\src\\features\\websocket",
     "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\pages\\MainPage.jsx",
+  "SelectedNode": "\\src\\components\\Stepper\\StepperStyle.css",
   "PreviewInSolutionExplorer": false
 }

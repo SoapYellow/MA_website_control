@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button } from '@blueprintjs/core';
+import { Button, Icon } from '@blueprintjs/core';
 import { ContentIsActiveProvider } from './ContentIsActiveContext';
 import './FeatureCard.css';
 
@@ -34,7 +34,10 @@ const FeatureCard = ({ title, collapsible, children, dragHandleProps }) => {
                     style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
                     {...dragHandleProps} // Only the header is used as a drag area
                 >
-                    <span>{title}</span>
+                    <span style={{ display: "flex", alignItems: "center" }}>
+                        <Icon icon="drag-handle-vertical" className="header-icon" />
+                        {title}
+                    </span>
                     {collapsible && (
                         <Button
                             className="collapse-button"

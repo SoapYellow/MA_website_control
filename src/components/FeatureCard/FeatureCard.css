@@ -48,8 +48,13 @@
     justify-content: space-between;
     align-items: center;
     padding: 2px 5px 2px 5px;
-    /*background-color: var(--highlight_1);*/
     background: linear-gradient(.25turn, var(--highlight_1) 15%, var(--background) 100%);
+    color: var(--textcolor);
+}
+
+.header-icon {
+    margin-right: 5px; 
+    font-size: 14px; 
     color: var(--textcolor);
 }
 
