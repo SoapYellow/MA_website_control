@@ -10,6 +10,14 @@
     background-color: var(--background);
 }
 
+    .stepper.horizontal{
+        max-width:70%;
+    }
+
+    .stepper.vertical{
+        max-height:70%;
+    }
+
     .stepper.horizontal .stepper-item:last-child {
         width: 100px;
         max-width: 100px;

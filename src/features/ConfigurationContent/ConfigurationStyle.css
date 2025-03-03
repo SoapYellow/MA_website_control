@@ -226,7 +226,8 @@
 
 .slide-tile {
     position: relative;
-    margin-bottom: 14px;
+    justify-content: center;
+    align-items: center;
     width: 140px;
     height: 140px;
     cursor: pointer;
