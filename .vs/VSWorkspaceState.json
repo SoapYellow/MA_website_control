@@ -4,13 +4,10 @@
     "\\src",
     "\\src\\components",
     "\\src\\components\\MenuBar",
+    "\\src\\components\\ScenarioEditor",
     "\\src\\constants",
-    "\\src\\features",
-    "\\src\\features\\ConfigurationContent",
-    "\\src\\features\\SessionSettings",
-    "\\src\\features\\websocket",
     "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\pages\\MainPage.jsx",
+  "SelectedNode": "\\src\\pages\\DashboardPage.jsx",
   "PreviewInSolutionExplorer": false
 }

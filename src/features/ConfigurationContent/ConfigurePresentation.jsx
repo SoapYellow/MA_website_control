@@ -149,11 +149,10 @@ const ConfigurePresentation = () => {
                                                     alt={`Slide ${index + 1}`}
                                                 />
                                             </Tooltip>
-                                            {/*<img src={image.url} alt={`Slide ${index + 1}`} />*/}
                                             <Icon
                                                 icon="drag-handle-vertical"
                                                 intent="none"
-                                                style={{ cursor: 'move', marginLeft: '2px', marginTop:'14px' }}
+                                                className="drag-handle"
                                             />
                                             <div className="slide-number">{index + 1}</div>
 

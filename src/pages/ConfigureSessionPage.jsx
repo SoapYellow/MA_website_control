@@ -9,7 +9,7 @@ import TeachRTooltip from "../components/Tooltip/TeachRTooltip"
 import ConfigureOptions from '../features/ConfigurationContent/ConfigureOptions';
 import ConfigureScenario from '../features/ConfigurationContent/ConfigureScenario';
 import ConfigurePresentation from '../features/ConfigurationContent/ConfigurePresentation';
-import ConfigureRoomModules from '../features/ConfigurationContent/ConfigureRoomModules';
+//import ConfigureRoomModules from '../features/ConfigurationContent/ConfigureRoomModules';
 import ConfigureDocumentation from '../features/ConfigurationContent/ConfigureDocumentation';
 import Heatmap from './Heatmap'
 import '../constants/ColorCodes.css';
@@ -19,7 +19,7 @@ const steps = [
     'Options',
     'Scenario',
     'Presentation',
-    'Room Modules',
+    //'Room Modules',
     'Help',
     'xAPI storage'
 ];
@@ -39,9 +39,9 @@ const ConfigureSessionPage = ({ onNext }) => {
         0: ConfigureOptions,
         1: ConfigureScenario,
         2: ConfigurePresentation,
-        3: ConfigureRoomModules,
-        4: ConfigureDocumentation,
-        5: Heatmap
+/*        3: ConfigureRoomModules,*/
+        3: ConfigureDocumentation,
+        4: Heatmap
     };
 
     const ActiveComponent = tabComponents[currentStep];

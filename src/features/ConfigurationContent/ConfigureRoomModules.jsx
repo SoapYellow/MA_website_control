@@ -1,8 +1,6 @@
 import React, { useEffect } from 'react';
 import { RadioGroup, Radio, Slider, Switch, Tooltip, Position, Divider } from '@blueprintjs/core';
 import { useDispatch, useSelector } from 'react-redux';
-import { setWeather, selectWeather } from '../SessionSettings/WeatherSlice'
-import { setNumStudents, selectNumStudents } from './ConfigurationOptionsSlice';
 import { setChair, setClassroom, setFront, setOutdoor, setMessiness, setIsEnabled } from './ConfigureRoomModulesSlice';
 import {
     ChairLabels, ClassroomLabels, FrontLabels, OutdoorsLabels,
@@ -47,9 +45,9 @@ const ConfigureRoomModules = () => {
     const selectedOutdoor = useSelector((state) => state.roomModules.outdoor);
     const messiness = useSelector((state) => state.roomModules.messiness);
 
-    const studentsCount = useSelector((state) => state.roomModules.studentsCount);
-    const numStudents = useSelector(selectNumStudents);
-    const weather = useSelector(selectWeather);
+    //const studentsCount = useSelector((state) => state.roomModules.studentsCount);
+    //const numStudents = useSelector(selectNumStudents);
+    //const weather = useSelector(selectWeather);
 
     /* use of mapping */
     const availableChairOptions = roomToChairOptions[selectedClassroom] || [];
@@ -110,7 +108,7 @@ const ConfigureRoomModules = () => {
                 >
                     {Object.keys(ClassroomLabels).map((key) => (
                         <Radio key={key} value={key} className="custom-radio" disabled={!isEnabled}>
-                            <div className="radio-content">
+                            <div className={`radio-content ${selectedClassroom === key ? 'selected-radio' : ''}`}>
                                 {isEnabled ? (
                                     <Tooltip
                                         content={<img src={ClassroomImages[key]} alt={key} className="tooltip-image" />}
@@ -147,7 +145,7 @@ const ConfigureRoomModules = () => {
                 >
                     {availableChairOptions.map((key) => (
                         <Radio key={key} value={key} className="custom-radio" disabled={!isEnabled}>
-                            <div className="radio-content">
+                            <div className={`radio-content ${selectedChair === key ? 'selected-radio' : ''}`}>
                                 {isEnabled ? (
                                     <Tooltip
                                         content={<img src={ChairImages[key]} alt={key} className="tooltip-image" />}
@@ -184,7 +182,7 @@ const ConfigureRoomModules = () => {
                 >
                     {availableFrontOptions.map((key) => (
                         <Radio key={key} value={key} className="custom-radio" disabled={!isEnabled}>
-                            <div className="radio-content">
+                            <div className={`radio-content ${selectedFront === key ? 'selected-radio' : ''}`}>
                                 {isEnabled ? (
                                     <Tooltip
                                         content={<img src={FrontImages[key]} alt={key} className="tooltip-image" />}
@@ -221,7 +219,7 @@ const ConfigureRoomModules = () => {
                 >
                     {Object.keys(OutdoorsLabels).map((key) => (
                         <Radio key={key} value={key} className="custom-radio" disabled={!isEnabled}>
-                            <div className="radio-content">
+                            <div className={`radio-content ${selectedOutdoor === key ? 'selected-radio' : ''}`}>
                                 {isEnabled ? (
                                     <Tooltip
                                         content={<img src={OutdoorsImages[key]} alt={key} className="tooltip-image" />}
@@ -269,45 +267,6 @@ const ConfigureRoomModules = () => {
                     </div>
                 </div>
             </div>
-
-            {/* STUDENTS */}
-            <h6 className="custom-heading">Students</h6>
-            <div className="config-section">
-                <div className="label-container">
-                    <label className="custom-label">Number of students</label>
-                    <div className="custom-slider">
-                        <Slider
-                            min={0}
-                            max={30}
-                            stepSize={1}
-                            labelStepSize={5}
-                            value={numStudents}
-                            onChange={(value) => dispatch(setNumStudents(value))}
-                            disabled={!isEnabled}
-                        />
-                    </div>
-                </div>
-            </div>
-
-            {/* WEATHER */}
-            <h6 className="custom-heading">Weather</h6>
-
-            <div className="config-section">
-                <div className="label-container">
-                    <label className="custom-label">Weather:</label>
-                    <RadioGroup
-                        onChange={(e) => dispatch(setWeather(e.target.value))}
-                        disabled={!isEnabled}
-                        selectedValue={weather}
-                        inline={true}
-                    >
-                        <Radio label="Sunny" value="sunny" />
-                        <Radio label="Raining" value="raining" />
-                        <Radio label="Snowing" value="snowing" />
-                    </RadioGroup>
-                </div>
-            </div>
-
         </div>
     );
 };

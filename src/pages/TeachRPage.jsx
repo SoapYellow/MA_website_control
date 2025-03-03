@@ -5,6 +5,7 @@ import ClassArea from './ClassArea';
 import CollapsibleSection from '../components/CollapsibleSection/CollapsibleSection';
 import FeatureCard from '../components/FeatureCard/FeatureCard';
 import TeachRTooltip from "../components/Tooltip/TeachRTooltip"
+import { Divider } from '@blueprintjs/core';
 {/* Top */ }
 import ThemeSelectionPanel from '../features/SessionSettings/ThemeSelectionPanel';
 import ScenarioSelectionPanel from '../features/SessionSettings/ScenarioSelectionPanel';
@@ -73,26 +74,16 @@ const TeachRPage = ({ onNext }) => {
                 {/* DEBUG FUNCTIONALITY, REMOVE FOR FINAL VERSION */}
                 <button onClick={onNext}>Reflect on session</button>
             </div>
-            {/* Top Section */}
-{/*            <div style={{ flexShrink: 0 }}>*/}
-{/*                <CollapsibleSection position="top" title="Content" size={140} collapsible={true}>*/}
-{/*                    <FeatureCard title='Theme' collapsible={true} ><ThemeSelectionPanel /></FeatureCard>*/}
-{/*                    <FeatureCard title='Scenario' collapsible={true} ><ScenarioSelectionPanel /></FeatureCard>*/}
-{/*                    <FeatureCard title='Top 3' collapsible={true} >Insert idea for top content here!</FeatureCard>*/}
-{/*                </CollapsibleSection>*/}
-{/*            </div>*/}
 
             {/* Main Section */}
             <div style={{ flex: 1, display: 'flex', flexDirection: 'row' }}>
                 {/* Left Section */}
-                <CollapsibleSection position="left" title="Circumstances" size={230} collapsible={true}>
+                <CollapsibleSection position="left" title="Circumstances" size={410} collapsible={true}>
                     <FeatureCard title='Weather' collapsible={true} ><Weather /></FeatureCard>
-                    {/*<FeatureCard title='Volume' collapsible={true} ><VolumeSlider /></FeatureCard>*/}
                     <FeatureCard title='School Gong' collapsible={true} ><SchoolGong/></FeatureCard>
                     <FeatureCard title='Presentation' collapsible={true} ><PresentationControlPanel/></FeatureCard>
-{/*                    <FeatureCard title='Left 5' collapsible={true} >Insert idea for left content here!</FeatureCard>*/}
                 </CollapsibleSection>
-
+                <Divider/>
                 {/* Classroom in the center */}
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
                     {/* ClassArea */}
@@ -102,7 +93,7 @@ const TeachRPage = ({ onNext }) => {
 
                     {/* Bottom Section */}
                     <div style={{ flexShrink: 0 }}>
-                        <CollapsibleSection position="bottom" title="Circumstances" size={230} collapsible={true}>
+                        <CollapsibleSection position="bottom" title="Circumstances" size={320} collapsible={true}>
                             <FeatureCard title='Teaching subject' collapsible={true} ><ThemeSelectionPanel /></FeatureCard>
                             <FeatureCard title='Scenario' collapsible={true} ><ScenarioSelectionPanel /></FeatureCard>
                             <FeatureCard title='Actions for virtual Students' collapsible={true} ><BehaviourManagement /></FeatureCard>
@@ -113,7 +104,8 @@ const TeachRPage = ({ onNext }) => {
                 </div>
 
                 {/* Right Section */}
-                <CollapsibleSection position="right" title="Feedback" size={230} collapsible={true}>
+                <Divider />
+                <CollapsibleSection position="right" title="Feedback" size={410} collapsible={true}>
                     <FeatureCard title='Data collection' collapsible={true} >
                         <DataCollectionControlPanel/>
                     </FeatureCard>
@@ -127,7 +119,6 @@ const TeachRPage = ({ onNext }) => {
                     <FeatureCard title='Scenario Events' collapsible={true} >Show scenario events in real time</FeatureCard>
                     {/*<FeatureCard title='Heatmaps' collapsible={true} >enable/disable different heatmaps like Teachers Position, FOV, ...</FeatureCard>*/}
                     {/*<FeatureCard title='Right X' collapsible={true} >Insert idea for top content here!</FeatureCard>*/}
-                    {/*<FeatureCard title='Right Y' collapsible={true} >Insert idea for top content here!</FeatureCard>*/}
                 </CollapsibleSection>
             </div>
         </div>

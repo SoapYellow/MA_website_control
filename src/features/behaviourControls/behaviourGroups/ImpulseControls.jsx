@@ -48,42 +48,19 @@ const ImpulseControls = () => {
 
     return (
         <div style={{ display: 'flex', flexDirection: 'row', flex: 0 }}>
-            {/*<div className="col-md-2"> */}{/* Themes column */}
-            {/*    <h4>Themes</h4>*/}
-            {/*    <div className="form-check">*/}
-            {/*        <input*/}
-            {/*            className="form-check-input" type="checkbox" checked={intro} id="skipIntroCheck"*/}
-            {/*            onClick={() => dispatch(toggleIntro())}*/}
-            {/*        />*/}
-            {/*        <label className="form-check-label" htmlFor="skipIntroCheck">*/}
-            {/*            Skip Intro on theme change*/}
-            {/*        </label>*/}
-            {/*    </div>*/}
-
-            {/*    <select onChange={ev => dispatch(setBehaviour({*/}
-            {/*        behaviour: ev.target.value,*/}
-            {/*        type: "theme",*/}
-            {/*        students: []*/}
-            {/*    }))} className="form-control">*/}
-            {/*        <option value="">Thema auswählen</option>*/}
-            {/*        {themes.map(b => (<option key={b} value={b}>{b}</option>))}*/}
-            {/*    </select>*/}
-            {/*</div>*/}
-
             <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
                 {/* Impulses column */}
                 <h4>Impulses
                     <TeachRTooltip
                         content=
                         <div>
-                            <p> TODO EXPLANATION.</p>
+                            <p>Choose one of three paths of the structure tree.</p>
                             <ul>
-                                <li>+</li>
-                                <li>~</li>
-                                <li>-</li>
-                                <li>evoke</li>
+                                <li>green: </li>
+                                <li>yellow: </li>
+                                <li>red: </li>
+                                <li>evoke: </li>
                             </ul>
-                            <p>ADDITIONAL INFORMATION.</p>
                         </div>
                         icon="info-sign"
                         iconColor="var(--highlight_1)"

@@ -4,7 +4,6 @@ import { init, syncBehaviour } from '../classState/studentsSlice'
 import { init as canvasInit } from '../classCanvas/canvasSlice'
 import { setImpulseButtonText } from '../behaviourControls/behaviourControlsSlice'
 import { setWeather } from '../SessionSettings/WeatherSlice';
-/*import { changeNoiseLevel } from '../classState/studentsSlice';*/
 import { getIsEnabledGlobal } from '../ConfigurationContent/RoomModuleUtils'
 import { sendRoomModuleParameters } from '../ConfigurationContent/ConfigureRoomModulesSlice'
 import { setThemes } from '../SessionSettings/ThemeSlice'
@@ -128,7 +127,6 @@ const messageHandlers = dispatch => ({
     },
     setNoiseByUnity: (payload) => {
         dispatch(setNoiseLevel(payload))
-/*        dispatch(changeNoiseLevel(payload))*/
     },
     setThemeNamesByUnity: (payload) => {
         dispatch(setThemes(payload));
