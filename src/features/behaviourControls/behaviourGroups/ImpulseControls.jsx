@@ -52,19 +52,23 @@ const ImpulseControls = () => {
                 {/* Impulses column */}
                 <h4>Impulses
                     <TeachRTooltip
-                        content=
-                        <div>
-                            <p>Choose one of three paths of the structure tree.</p>
-                            <ul>
-                                <li>green: </li>
-                                <li>yellow: </li>
-                                <li>red: </li>
-                                <li>evoke: </li>
-                            </ul>
-                        </div>
+                        content={
+                            <div>
+                                <p>Hotkeys:</p>
+                                <ul>
+                                    <li>q - positive impulse</li>
+                                    <li>w - neutral  impulse</li>
+                                    <li>e - negative impulse</li>
+                                    <li>r - evoke</li>
+                                    <li>s - trigger idle animation</li>
+                                    <li>a - select/deselect all students</li>
+                                </ul>
+                            </div>
+                        }
                         icon="info-sign"
                         iconColor="var(--highlight_1)"
-                        tooltipDirection="right"
+                        tooltipDirection="bottom"
+                        style={{ marginLeft: '14px' }}
                     /></h4>
                 <div className="d-flex">
                     <div className="btn-group-vertical my-2 flex-grow-1">

@@ -4,10 +4,9 @@
     "\\src",
     "\\src\\components",
     "\\src\\components\\MenuBar",
-    "\\src\\components\\ScenarioEditor",
     "\\src\\constants",
     "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\pages\\DashboardPage.jsx",
+  "SelectedNode": "\\src\\components\\MenuBar\\MenuBar.jsx",
   "PreviewInSolutionExplorer": false
 }
