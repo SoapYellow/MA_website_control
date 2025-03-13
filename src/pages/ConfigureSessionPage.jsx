@@ -71,16 +71,16 @@ const ConfigureSessionPage = ({ onNext }) => {
         <div style={{ height: '100vh', display: 'flex', margin: '0', padding: '0' }}>
             <div style={{ width: '200px', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
                 {/* Tooltip with Info icon */}
-                <div style={{ height: '50px', display: 'flex', alignItems: 'center', justifyContent: 'flex-start', color: 'var(--textcolor)', backgroundColor: 'var(--background)' }}>
-                    <Icon icon="arrow-down" style={{ margin: '0 5px' }} />
-                    <p>Configuration progress</p>
-                    <TeachRTooltip
-                        content="You can configure the options below before connecting to the VR."
-                        icon="info-sign"
-                        iconColor="var(--highlight_1)"
-                        tooltipDirection="right"/>
-                </div>
-                <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
+                {/*<div style={{ height: '50px', display: 'flex', alignItems: 'center', justifyContent: 'flex-start', color: 'var(--textcolor)', backgroundColor: 'var(--background)' }}>*/}
+                {/*    */}{/*<Icon icon="arrow-down" style={{ margin: '0 5px' }} />*/}
+                {/*    */}{/*<p>Configuration progress</p>*/}
+                {/*    */}{/*<TeachRTooltip*/}
+                {/*    */}{/*    content="You can configure the options below before connecting to the VR."*/}
+                {/*    */}{/*    icon="info-sign"*/}
+                {/*    */}{/*    iconColor="var(--highlight_1)"*/}
+                {/*    */}{/*    tooltipDirection="right"/>*/}
+                {/*</div>*/}
+                {/*<Divider style={{ backgroundColor: 'var(--gray_1)' }} />*/}
                 <Stepper
                     steps={steps}
                     currentStep={currentStep}
@@ -94,11 +94,13 @@ const ConfigureSessionPage = ({ onNext }) => {
                     <button
                         style={{
                             height: "32px",
-                            font: "20px bold",
-                            color: "var(--textcolor)",
-                            backgroundColor: "var(--background)",
-                            border: "3px solid var(--highlight_2)",
-                            borderColor: "var(--highlight_2)",
+                            font: "20px",
+                            fontSize: "16px",
+                            fontWeight: "bold",
+                            color: "var(--background)",
+                            backgroundColor: "var(--select)",
+                            border: "3px solid var(--textcolor)",
+                            borderColor: "var(--select)",
                             borderRadius: "5px"
                         }}
                         onClick={handleConfigFinished}>Config finished</button>

@@ -3,10 +3,12 @@
     "",
     "\\src",
     "\\src\\components",
-    "\\src\\components\\MenuBar",
+    "\\src\\components\\Stepper",
     "\\src\\constants",
-    "\\src\\pages"
+    "\\src\\features\\ConfigurationContent",
+    "\\src\\features\\SessionSettings",
+    "\\src\\features\\websocket"
   ],
-  "SelectedNode": "\\src\\components\\MenuBar\\MenuBar.jsx",
+  "SelectedNode": "\\src\\components\\ExportState.jsx",
   "PreviewInSolutionExplorer": false
 }
