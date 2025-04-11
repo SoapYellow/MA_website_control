@@ -23,7 +23,8 @@ const Stepper = ({ steps, currentStep, onStepChange, orientation }) => {
                     )}
                     <div
                         className={`stepper-circle ${index === currentStep ? 'active' : index < currentStep ? 'completed' : ''}`}
-                        onClick={isVertical ? () => onStepChange(index) : undefined} // nur klickbar, wenn vertikal
+                        /*onClick={isVertical ? () => onStepChange(index) : undefined} // nur klickbar, wenn vertikal*/
+                        onClick={() => onStepChange(index) } // nur klickbar, wenn vertikal
                     >
                         {index + 1}
                     </div>

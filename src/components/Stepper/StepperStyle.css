@@ -74,7 +74,8 @@
     .stepper.horizontal .stepper-circle {
         border-radius: 32%;
         border: none;
-        cursor: not-allowed;
+/*        cursor: not-allowed;*/    
+
     }
 
     .stepper.horizontal .stepper-item {

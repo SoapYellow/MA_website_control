@@ -1,18 +1,17 @@
-import React, { useState, useCallback, useEffect, useRef } from 'react';
-import { Navbar, NavbarGroup, NavbarHeading, Button, Menu, MenuItem } from "@blueprintjs/core";
-import WebsocketStatusManager from '../components/WebsocketStatus/WebsocketStatusManager';
-import SessionSettingsManager from '../features/ConfigurationContent/SessionSettingsManager';
-import useDarkMode from '../components/DarkModeToggle/DarkModeToggle';
-import TeachRIcon from '../logos/Teach-R_Icon.png'; /* icon only */
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import Hotkeys from '../Hotkeys'
-import { Divider } from '@blueprintjs/core';
+import { Divider, NavbarHeading, Button, Menu, MenuItem } from '@blueprintjs/core';
 import '../constants/ColorCodes.css';
 import Stepper from "../components/Stepper/Stepper";
-import MenuBar from '../components/MenuBar/MenuBar';
+//import MenuBar from '../components/MenuBar/MenuBar';
 import ConfigureSessionPage from '../pages/ConfigureSessionPage';
 import TeachRPage from '../pages/TeachRPage';
 import DashboardPage from '../pages/DashboardPage';
-import '../components/MenuBar/MenuBar.css';
+import WebsocketStatusManager from '../components/WebsocketStatus/WebsocketStatusManager';
+import SessionSettingsManager from '../features/ConfigurationContent/SessionSettingsManager';
+import useDarkMode from '../components/DarkModeToggle/DarkModeToggle';
+import TeachRIcon from '../logos/Teach-R_Icon.png'
+import './MainPageStyle.css' 
 
 const steps = ['Configure Session', 'Teach-R', 'End Session'];
 
@@ -26,6 +25,11 @@ const steps = ['Configure Session', 'Teach-R', 'End Session'];
  */
 const MainPage = () => {
     const [currentStep, setCurrentStep] = useState(0);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isLinksOpen, setIsLinksOpen] = useState(false);
+    const menuRef = useRef(null);
+    const [darkMode, setDarkMode] = useDarkMode();
+    const { saveSettings, triggerLoadFile, resetToDefaultSettings } = SessionSettingsManager();
 
     const handleNextStep = () => {
         if (currentStep < steps.length - 1) {
@@ -36,12 +40,6 @@ const MainPage = () => {
         }
     };
 
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [darkMode, setDarkMode] = useDarkMode();
-
-    const { saveSettings, triggerLoadFile, resetToDefaultSettings } = SessionSettingsManager();
-
-    const menuRef = useRef(null);
     const linksRef = useRef(null);
 
     const renderPage = () => {
@@ -74,11 +72,6 @@ const MainPage = () => {
         };
     }, [handleClickOutside]);
 
-    const toggleMenu = (event) => {
-        event.stopPropagation();
-        setIsMenuOpen(!isMenuOpen);
-    };
-
     // execute selected action and close menu
     const closeMenuAndExecuteAction = (action) => {
         action();
@@ -94,49 +87,53 @@ const MainPage = () => {
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', backgroundColor: 'var(--background)', width: "100vw", height:"100vh" }}>
             <Hotkeys />
             {/*<MenuBar onStepChange={setCurrentStep} /> */}{/*VERSION WITHOUT DEBUG BUTTONS: <MenuBar />*/}
-            {/*<Divider style={{ backgroundColor: 'var(--gray_1)', zIndex:"1" }} />*/}
-            <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', backgroundColor: 'var(--background)', minHeight: "68px", maxHeight: "86px", zIndex: "0", marginTop:"14px" }}>
-                <Navbar className="menu-bar">
-                    <NavbarGroup align="left">
-                        <img src={TeachRIcon} alt="Icon" className="menu-bar-icon" />
-                        <NavbarHeading>Teach-R</NavbarHeading>
-                    </NavbarGroup>
+            <div style={{
+                display: 'flex',
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                padding: '0 16px',
+                backgroundColor: 'var(--background)',
+            }}>
+                {/* LOGO + TITLE */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <img src={TeachRIcon} alt="Icon" style={{ height: '40px' }} />
+{/*                    <img src={TeachRIcon} alt="Icon" className="menu-bar-icon" />*/}
+                    <NavbarHeading>Teach-R</NavbarHeading>
+                </div>
 
-                    <Stepper steps={steps} currentStep={currentStep} orientation="horizontal" />
-                    
-                    <NavbarGroup align="right">
-                        {/*DEBUG BUTTONS*/}
-                        <Button
-                            text="Page 1"
-                            minimal={false}
-                            className="debug-button"
-                            onClick={() => setCurrentStep(0)} // Switch to ConfigureSessionPage
-                        />
-                        <Button
-                            text="Page 2"
-                            minimal={false}
-                            className="debug-button"
-                            onClick={() => setCurrentStep(1)} // Switch to TeachRPage
-                        />
-                        <Button
-                            text="Page 3"
-                            minimal={false}
-                            className="debug-button"
-                            onClick={() => setCurrentStep(2)} // Switch to DashboardPage
-                        />
+                {/*<Stepper steps={steps} currentStep={currentStep} orientation="horizontal" />*/}
+                <Stepper steps={steps} currentStep={currentStep} onStepChange={setCurrentStep} orientation="horizontal" />
 
-                        {/* WEBSOCKET STATUS */}
-                        <WebsocketStatusManager />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    {/* DEBUG BUTTONS */}
+                    {/*<Button*/}
+                    {/*    text="Page 1"*/}
+                    {/*    minimal={false}*/}
+                    {/*    className="debug-button"*/}
+                    {/*    onClick={() => onStepChange(0)} // Switch to ConfigureSessionPage*/}
+                    {/*/>*/}
+                    {/*<Button*/}
+                    {/*    text="Page 2"*/}
+                    {/*    minimal={false}*/}
+                    {/*    className="debug-button"*/}
+                    {/*    onClick={() => onStepChange(1)} // Switch to TeachRPage*/}
+                    {/*/>*/}
+                    {/*<Button*/}
+                    {/*    text="Page 3"*/}
+                    {/*    minimal={false}*/}
+                    {/*    className="debug-button"*/}
+                    {/*    onClick={() => onStepChange(2)} // Switch to DashboardPage*/}
+                    {/*/>*/}
 
-                        {/* SETTINGS */}
-                        <div className="menu-container" ref={menuRef} style={{ marginRight:"5px" }}>
-                            <Button
-                                icon="cog"
-                                minimal={true}
-                                className="settings-button"
-                                onClick={toggleMenu}
-                            />
-                            {isMenuOpen && (
+                    {/* WEBSOCKET */}
+                    <WebsocketStatusManager />
+
+                    {/* SETTINGS */}
+                    <div style={{ position: 'relative' }}>
+                        <Button icon="cog" minimal onClick={() => setIsMenuOpen(prev => !prev)} />
+                        {isMenuOpen && (
+                            <div style={{ position: 'absolute', top: '100%', right: 0, zIndex: 999 }}>
                                 <Menu
                                     className="settings-menu">
                                     <MenuItem
@@ -188,16 +185,18 @@ const MainPage = () => {
                                         />
                                     </MenuItem>
                                 </Menu>
-                            )}
-                        </div>
-                    </NavbarGroup>
-                </Navbar>
+                            </div>
+                        )}
+                    </div>
+                </div>
             </div>
-            
+
             <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
-            <div>{renderPage()}</div>
+
+            <div style={{ padding: '1rem' }}>{renderPage()}</div>
         </div>
     );
 };
+
 
 export default MainPage;

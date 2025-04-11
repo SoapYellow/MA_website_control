@@ -25,7 +25,7 @@ import './MenuBar.css';
  */
 const MenuBar = ({ onStepChange }) => { // onstepchange is for DEBUG only, remove, if done!
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    //const [isLinksOpen, setIsLinksOpen] = useState(false);
+    const [isLinksOpen, setIsLinksOpen] = useState(false);
     const [darkMode, setDarkMode] = useDarkMode();
 
     const { saveSettings, triggerLoadFile, resetToDefaultSettings } = SessionSettingsManager();
