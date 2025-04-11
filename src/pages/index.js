@@ -1,7 +1,9 @@
-export { default as Dashboard } from './Dashboard'
-export { default as Scenario } from './Scenario'
-export { default as Replay } from './Replay'
 export { default as ClassSelection } from './ClassSelection'
 export { default as Heatmap } from './Heatmap'
 export { default as Weather } from './Weather'
-export { default as Presentation} from './Presentation'
+export { default as Presentation } from './Presentation'
+export { default as ClassArea } from './ClassArea';
+export { default as MainPage } from './MainPage'
+export { default as ConfigureSessionPage } from './ConfigureSessionPage'
+export { default as TeachRPage } from './TeachRPage'
+export { default as DashboardPage } from './DashboardPage'

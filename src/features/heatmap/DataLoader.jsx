@@ -17,7 +17,7 @@ const DataLoader = () => {
     let onChange = e => dispatch(setField({ name: e.target.name, value: e.target.value }))
 
     return (
-        <div className="container mt-4">
+        <div className="row justify-content-start" style={{ marginLeft: "14px" }}>
             <form>
                 <div className="row">
                     <div className="col-lg"><ApiEndpoint onChange={onChange} /></div>

@@ -1,0 +1,36 @@
+/* Weather.css */
+@import '../../constants/ColorCodes.css';
+
+.weather-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 5px;
+    width: 100%;
+    height: 100%;
+}
+
+.weather-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+/*    min-width: 14px;
+    max-width: 50px;
+    min-height: 14px;
+    max-height: 50px;*/
+    cursor: pointer;
+    transition: border 0.3s ease;
+    color: var(--textcolor);
+}
+
+/*    .weather-icon svg {
+        width: min-content;
+        height: 100%;
+    }*/
+
+    .weather-icon.active {
+        background-color: var(--highlight_1);
+        border-radius: 50%;
+        color: var(--select);
+    }

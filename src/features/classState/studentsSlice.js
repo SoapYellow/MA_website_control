@@ -72,6 +72,9 @@ export const studentsSlice = createSlice({
             emitMsg('changeNoiseLevel', action.payload);
             state.noiseLevel = action.payload;
         },
+        setVolume: (state, action) => {
+            state.noiseLevel = action.payload;
+        }
     },
 });
 
@@ -83,12 +86,12 @@ export const {
     syncBehaviour,
     behave,
     changeNoiseLevel,
+    setVolume,
     askQuestions,
 } = studentsSlice.actions;
 
 export const selectStudents = ({ students }) => students.students;
 export const selectNoiseLevel = ({ students }) => students.noiseLevel;
-
 export const findSelectedStudents = ({ students }) => students.students.filter((s) => s.selected);
 
 export default studentsSlice.reducer;

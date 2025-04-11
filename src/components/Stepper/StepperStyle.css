@@ -1,0 +1,147 @@
+/* StepperStyle.css */
+@import '../../constants/ColorCodes.css';
+
+.stepper {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 10px;
+    position: relative;
+    background-color: var(--background);
+}
+
+    .stepper.horizontal{
+        max-width:70%;
+    }
+
+    .stepper.vertical{
+        max-height:70%;
+    }
+
+    .stepper.horizontal .stepper-item:last-child {
+        width: 100px;
+        max-width: 100px;
+    }
+
+    .stepper.vertical .stepper-item:last-child {
+        height: 80px;
+        max-height: 80px;
+    }
+
+.stepper-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--gray_1);
+    color: var(--textcolor);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    border: 5px double var(--gray_2);
+    z-index: 1;
+    position: relative;
+    cursor: pointer;
+}
+
+    .stepper-circle.active {
+        background-color: var(--select);
+        color: var(--background);
+        border-color: var(--textcolor);
+    }
+
+    .stepper-circle.completed {
+        background-color: var(--highlight_1);
+        color: var(--background);
+        border-color: var(--select);
+    }
+
+.stepper-label {
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    color: var(--textcolor);
+}
+
+/* Horizontal stepper */
+.stepper.horizontal {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .stepper.horizontal .stepper-circle {
+        border-radius: 32%;
+        border: none;
+        cursor: not-allowed;
+    }
+
+    .stepper.horizontal .stepper-item {
+        flex-direction: column;
+        align-items: center;
+        flex-grow: 1;
+        text-align: center;
+        position: relative;
+    }
+
+    .stepper.horizontal .stepper-line {
+        position: absolute;
+        top: 25%;
+        height: 3px;
+        background-color: var(--gray_1);
+        transform: translateY(-50%);
+        z-index: 0;
+        width: 100%;
+    }
+
+        .stepper.horizontal .stepper-line.active {
+            background-color: var(--highlight_1);
+        }
+
+/* Vertical stepper */
+.stepper.vertical {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 60%;
+}
+
+    .stepper.vertical .stepper-item {
+        display: flex;
+        align-items: center;
+        position: relative;
+        flex-grow: 1;
+        text-align: left;
+    }
+
+    .stepper.vertical .stepper-circle {
+        margin-right: 5px;
+        z-index: 1;
+    }
+
+    .stepper.vertical .stepper-line {
+        position: absolute;
+        left: 16px;
+        width: 3px;
+        background-color: var(--gray_1);
+        z-index: 0;
+    }
+
+    .stepper.vertical .stepper-item:not(:last-child) .stepper-line {
+        top: 50%;
+        height: 100%;
+        transform: translateY(0%); 
+    }
+
+    .stepper.vertical .stepper-item:last-child .stepper-line {
+        display: none; /* No line after the last step */
+    }
+
+    .stepper.vertical .stepper-item:nth-last-child(2) .stepper-line { /* second last child */
+        height: 85%;
+    }
+
+    .stepper.vertical .stepper-line.active {
+        background-color: var(--highlight_1);
+    }

@@ -1,11 +1,19 @@
 import { createSlice } from '@reduxjs/toolkit'
+
 import { init, syncBehaviour } from '../classState/studentsSlice'
 import { init as canvasInit } from '../classCanvas/canvasSlice'
-import { updateReplayFiles, setLengthReplay, throwError, receiveRecording } from '../replay/recordSlice'
-import { setPaused, setTime } from '../replay/replaySlice'
-import { changeSlide } from '../presentation/presentationSlice'
 import { setImpulseButtonText } from '../behaviourControls/behaviourControlsSlice'
+import { setWeather } from '../SessionSettings/WeatherSlice';
+import { getIsEnabledGlobal } from '../ConfigurationContent/RoomModuleUtils'
+import { sendRoomModuleParameters } from '../ConfigurationContent/ConfigureRoomModulesSlice'
+import { setThemes } from '../SessionSettings/ThemeSlice'
+import { requestThemes } from '../SessionSettings/ThemeSelectionPanel'
+import { setScenarios } from '../SessionSettings/ScenarioSlice'
+import { requestScenarios } from '../SessionSettings/ScenarioSelectionPanel'
+import { setScriptInfoList, updateScriptLog } from '../SessionSettings/DataCollectionSlice'
+import { sendConfigurationParameters, sendDataCollectionParameters, sendSpeechtoolsParameters, setNoiseLevel } from '../ConfigurationContent/ConfigurationOptionsSlice'
 
+ 
 export const websocketSlice = createSlice({
     name: 'websocket',
     initialState: {
@@ -40,17 +48,19 @@ let socket
  * @param {string} message payload
  */
 export const emitMsg = (type, message) => {
-    console.log(`[socket] emit message of type ${type}`)
-    socket.send(`${type};${message}`)
-}
+    console.log(`[socket] emit message of type ${type} with payload:`, message);
+    socket.send(`${type};${message}`);
+};
 
 /**
  * Stringifies the payload object before sending it.
  * @param {string} type 
  * @param {object} payload
  */
-export const emitJson = (type, payload) => emitMsg(type, JSON.stringify(payload))
-
+export const emitJson = (type, payload) => {
+    console.log(`[socket] emit JSON of type ${type} with payload:`, payload);
+    emitMsg(type, JSON.stringify(payload));
+}
 /**
  * Stringifies a redux action before sending it.
  * @param {object} action 
@@ -67,6 +77,10 @@ export const requestNextSlide = () => {
 
 export const requestControllerAvailability = () => {
     emit({ type: 'askForControllerAvailability' })
+}
+
+export const requestDataCollectionScriptList = () => {
+    emit({ type: 'requestScriptInfoList' })
 }
 
 class Teacher {
@@ -90,14 +104,6 @@ const messageHandlers = dispatch => ({
     bootstrap: payload => { dispatch(init(payload)); dispatch(canvasInit(payload.students)) },
     behave: student => dispatch(syncBehaviour(student)),
     syncTeacher: pos => teacher.setTeacherPos(pos),
-    //replay: replayInfoUnity => dispatch(updateReplayFiles(replayInfoUnity.replayNames)),
-    setReplayLength: replayInfoUnity => dispatch(setLengthReplay(replayInfoUnity.replayLength)),
-  
-    submitRecording: json => dispatch(receiveRecording(json)),
-    recordingError: json => dispatch(throwError(json)),
-    replaySync: payload => dispatch(setTime(parseFloat(payload))),
-    replayState: payload => dispatch(setPaused('pause' === payload)),
-    syncSlide: payload =>  dispatch(changeSlide(parseInt(payload))),
     setImpulseButtonText: payload => {
         console.log('setImpulseButtonText received with payload:', payload);
         dispatch(setImpulseButtonText(payload))
@@ -109,8 +115,60 @@ const messageHandlers = dispatch => ({
     },
     receiveControllerAvailability: controllers => {
         dispatch(setControllers(controllers));
+    },
+    setWeatherByUnity: (payload) => {
+        const { command } = payload;
+        
+        if (!['sunny', 'raining', 'snowing'].includes(command)) {
+            console.error('Unknown weather command:', command);
+        }
+
+        dispatch(setWeather(command));
+    },
+    setNoiseByUnity: (payload) => {
+        dispatch(setNoiseLevel(payload))
+    },
+    setThemeNamesByUnity: (payload) => {
+        dispatch(setThemes(payload));
+    },
+    setScenarioNamesByUnity: (payload) => {
+        dispatch(setScenarios(payload));
+    },
+    sendScriptInfoList: (payload) => {
+        let parsedPayload;
+        try {
+            parsedPayload = typeof payload === "string" ? JSON.parse(payload) : payload;
+
+            if (!Array.isArray(parsedPayload)) {
+                console.error("Parsed payload is not an array:", parsedPayload);
+                return;
+            }
+        } catch (error) {
+            console.error("Error parsing scriptInfoList payload:", error);
+            return;
+        }
+
+        // Grouping by alias, only one entry per alias (e.g. controller)
+        const groupedScriptInfoList = Object.values(
+            parsedPayload.reduce((grouped, scriptInfo) => {
+                if (!grouped[scriptInfo.scriptAlias]) {
+                    grouped[scriptInfo.scriptAlias] = { ...scriptInfo };
+                } else {
+                    grouped[scriptInfo.scriptAlias].scriptAvailable =
+                        grouped[scriptInfo.scriptAlias].scriptAvailable || scriptInfo.scriptAvailable;
+                }
+                return grouped;
+            }, {})
+        );
+
+        dispatch(setScriptInfoList(groupedScriptInfoList));
+        dispatch(sendDataCollectionParameters());
+    },
+    updateScriptInfoEntry: (payload) => {
+        const parsedPayload = typeof payload === "string" ? JSON.parse(payload) : payload;
+        dispatch(updateScriptLog(parsedPayload));
     }
-})
+});
 
 const handleMessage = (action, dispatch) => {
     const handler = messageHandlers(dispatch)[action.type]
@@ -118,7 +176,7 @@ const handleMessage = (action, dispatch) => {
     if (handler) {
         handler(action.payload)
     } else {
-        dispatch(socketError('Unbekannter Aktionstyp ' + action.type))
+        dispatch(socketError('Unknown action type ' + action.type))
         dispatch(connectionState('warning'))
     }
 }
@@ -132,20 +190,41 @@ export const initSocket = (retry = false) => dispatch => {
     socket.onopen = e => {
         console.log("[socket] Connection established!")
         dispatch(connectionState('connected'))
-        requestBootstrapping()
+
+        const isEnabled = getIsEnabledGlobal();
+        console.log("Room Module Enabled:", isEnabled);
+        if (isEnabled) {
+            dispatch(sendRoomModuleParameters());
+        }
+        else {
+            requestBootstrapping();
+            requestDataCollectionScriptList();
+            dispatch(sendConfigurationParameters());
+            dispatch(sendSpeechtoolsParameters());
+            requestThemes();
+            requestScenarios();
+        }
 
         // Check available handlers after connection
         const availableHandlers = checkFunctionsExist(Object.keys(messageHandlers(dispatch)))
         dispatch(setAvailableHandlers(availableHandlers))
 
-        // Ask unity for controllers (non-existent or deactivated controllers lead 
+        // Ask unity for controllers (non-existent or deactivated controllers lead
         // to a deactivation of the functionality)
         requestControllerAvailability()
     }
 
     socket.onmessage = e => {
-        console.log("[socket] Received message:", e.data);
+
         const action = JSON.parse(e.data)
+
+        if (action.type === 'syncTeacher') {
+            console.log("[DEBUG] Received message: syncTeacher [shortened]");
+        }
+        else {
+            console.log("[DEBUG] Received message:", e.data);
+        }
+
         handleMessage(action, dispatch)
     }
 

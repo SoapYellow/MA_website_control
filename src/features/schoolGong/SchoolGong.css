@@ -1,0 +1,44 @@
+/*SchoolGong.css*/
+@import '../../constants/ColorCodes.css';
+
+.school-gong {
+    background-color: var(--background);
+/*    border: 1px solid var(--gray_2);*/    
+    border-radius: 4px;
+    padding: 5px;
+    box-shadow: 0 2px 4px var(--gray_1);
+}
+
+.school-gong-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.toggle-btn {
+    background: none;
+    color: var(--select);
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.school-gong-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.play-gong-label {
+    font-size: 18px;
+    margin-right: 5px;
+}
+
+.play-gong {
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--highlight_1);/*#f9f9f9;*/
+    border: none;
+    background: var(--textcolor);
+}

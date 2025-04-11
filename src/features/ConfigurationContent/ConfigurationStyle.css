@@ -1,0 +1,321 @@
+/* ConfigurationStyle.css*/
+@import '../../constants/ColorCodes.css';
+
+.config-options-container {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 14px;
+    background-color: var(--background);
+    color: var(--textcolor);
+}
+
+.label-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+    .label-container label {
+        margin: 0;
+        padding-right: 10px;
+    }
+
+.config-section {
+    margin-bottom: 14px;
+    margin-top: 5px;
+}
+
+.custom-slider {
+    flex: 1; /* takes up the remaining space */
+    min-width: 230px;
+    max-width: 410px;
+    color: var(--textcolor);
+    background-color: var(--background);
+}
+
+.custom-checkbox {
+    color: var(--textcolor);
+    background-color: var(--background);
+}
+
+.bp5-control .bp5-control-indicator {
+    background-color: var(--highlight_1) !important;
+}
+
+.switch-with-labels {
+    display: flex;
+    align-items: center;
+    color: var(--textcolor);
+    background-color: var(--background);
+}
+
+    .switch-with-labels span {
+        align-items: center;
+        margin: 0;
+    }
+
+.custom-switch {
+    margin: 0px 5px 0px 10px !important;
+    position: relative;
+}
+
+.bp5-control.bp5-switch:not(.bp5-align-right) {
+    padding-left: 38px !important;
+    padding-right: 0px !important;
+}
+
+.bp5-control.bp5-switch .bp5-control-indicator {
+    background-color: var(--highlight_1) !important;
+}
+
+.bp5-slider.custom-slider .bp5-slider-track {
+    width: auto;
+    background-color: var(--highlight_2);
+}
+
+.bp5-slider.custom-slider .bp5-slider-progress {
+    background-color: var(--gray_1);
+}
+
+.bp5-slider.custom-slider .bp5-slider-handle {
+    background-color: var(--background);
+    border: 2px outset var(--gray_1);
+}
+
+    .bp5-slider.custom-slider .bp5-slider-handle:hover {
+        background-color: var(--highlight_1);
+        border-color: var(--select);
+    }
+
+.bp5-slider.custom-slider .bp5-slider-label {
+    background-color: var(--background);
+    color: var(--textcolor);
+}
+
+.custom-heading {
+    font-weight: bold;
+    color: var(--textcolor);
+}
+
+.custom-label {
+    width: 140px;
+    font-style: oblique;
+    color: var(--textcolor);
+    margin-right: 14px;
+}
+
+.custom-explanation{
+    font-style: italic;
+    font-size: 12px;
+    color: var(--gray_2);
+    margin-top: 5px;
+    margin-bottom: 0px;
+    padding: 0;
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+/* ROOM MODULES SPECIFIC*/
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.radio-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.selected-radio {
+    border: 2px solid var(--select);
+    border-radius: 16px;
+    border-color: var(--select);
+}
+
+.custom-radio .bp3-control-indicator {
+    background-color: var(--gray_2);
+}
+
+.radio-image {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 14px;
+    transition: transform 0.2s ease-in-out, filter 0.2s ease-in-out;
+}
+
+.tooltip-image {
+    width: 410px; 
+    height: 410px;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.disabled-image {
+    filter: grayscale(100%);
+}
+
+.radio-image:hover {
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.picture-label {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--textcolor);
+}
+
+.button-with-left-icon {
+    margin: 0;
+    padding: 0;
+}
+
+.button-with-left-icon .bp5-button svg {
+    color: var(--select) !important;
+}
+
+.add-button{
+    display: flex;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+    .add-button .bp5-button svg {
+        color: var(--select) !important;
+    }
+
+.header-item {
+    display: flex;
+    flex-direction: row;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-item:not(:first-child) {
+    border-left: 2px solid var(--gray_1);
+    padding: 0px;
+    height: 100%
+}
+
+
+/* PRESENTATION SPECIFIC*/
+.slide-list {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px;
+    border: 2px solid var(--gray_1);
+    border-radius: 5px;
+    width: 100%;
+    height: auto;
+}
+
+.slide-tile {
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    width: 140px;
+    height: 140px;
+    cursor: pointer;
+    border-radius: 14px;
+    box-shadow: 2px 2px 2px 2px var(--gray_1);
+    transition: transform 0.2s ease-in-out, filter 0.2s ease-in-out;
+}
+
+    .slide-tile:hover {
+        transform: scale(1.1);
+        border-radius: 14px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .slide-tile .slide-number {
+        position: absolute;
+        bottom: -14px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 23px;
+        height: 23px;
+        border-radius: 50%;
+        background-color: var(--background);
+        color: var(--textcolor);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        font-size: 10px;
+        border: 2px solid var(--select);
+    }
+
+    .slide-tile .delete-button {
+        position: absolute;
+        top: -2px;
+        right: -2px;
+        background-color: var(--background);
+        color: var(--highlight_2);
+        border: 2px solid var(--highlight_2);
+        border-radius: 5px;
+        width: 23px;
+        height: 23px;
+        font-size: 12px;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .slide-tile .delete-button:hover {
+            background-color: darkred;
+        }
+
+    .slide-tile img {
+        max-width: 140px;
+        max-height: 140px;
+        width: auto;
+        height: auto;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 2px;
+    }
+
+    .slide-tile.active {
+        border: 2px solid var(--select);
+        border-radius: 5px;
+    }
+
+    .slide-tile.slide-label {
+        margin-top: 8px;
+        font-size: 14px;
+        color: var(--textcolor);
+    }
+
+.drag-handle {
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: move;
+    background-color: var(--background);
+    border-radius: 2px;
+    color: var(--gray_2);
+}
+
+.navigation-section {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}

@@ -17,7 +17,7 @@ const ClassCanvas = () => {
   }
 
   return (
-    <Canvas id="classCanvas" width={750} height={700} onClick={onClick}>
+    <Canvas id="classCanvas" width={800} height={650} onClick={onClick}>
       <Teacher />
       {students.map(s => <DrawStudent key={s.id} student={s} />)}
     </Canvas>

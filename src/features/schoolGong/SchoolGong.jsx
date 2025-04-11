@@ -1,10 +1,9 @@
 ﻿import React, { useState } from 'react';
 import { emitJson } from '../websocket/websocketSlice';
 import Timer from './Timer';
-import '../../Sidebar.css'; // style in seperate file
+import './SchoolGong.css'; // style in seperate file
 
 const SchoolGong = () => {
-    const [isTimerVisible, setIsTimerVisible] = useState(true);
 
     const playChime = () => {
         emitJson("playSound", { sound: "chime" });
@@ -13,24 +12,20 @@ const SchoolGong = () => {
     return (
         <div className="school-gong">
             <div className="school-gong-header">
-                <span className="toggle-btn" onClick={() => setIsTimerVisible(!isTimerVisible)}>
-                    {isTimerVisible ? "\u25B2" : "\u25BC"}
-                </span>
-                <h5>School Gong</h5>
+                <h6>School Gong</h6>
             </div>
-            {isTimerVisible && (
-                <div className="school-gong-controls">
-                    <span className="play-gong-label">Play Gong:</span>
+            <div className="school-gong-controls">
+                <span className="play-gong-label" style={{ marginBottom:"5px" }}>Play Gong:</span>
                     <button
                         className="play-gong"
                         onClick={playChime}
                         aria-label="Play Gong"
+                        marginBottom="5px"
                     >
                         {"\u266A"}
                     </button>
                 </div>
-            )}
-            {isTimerVisible && <Timer onTimerExpired={playChime} />}
+            <Timer onTimerExpired={playChime} />
         </div>
     );
 };

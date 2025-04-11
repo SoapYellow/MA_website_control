@@ -1,0 +1,83 @@
+/* ColorCodes.css */
+/* 
+	This file is a central style file that should be used for all 
+	components in order to remain consistent with the colors. It 
+	is imported into another style file with:
+
+	@import '../constants/ColorCodes.css';
+
+	Access to the colors defined here can be obtained e.g. via:
+
+	background-color: var(--background);
+    color: var(--textcolor);
+*/
+
+/* normal mode (light) */
+:root {
+	--background: #f5f5f5; /* #F5F0E1 --teachR_beige */
+	--select: #04539E; /* --teachR_blue */
+	--textcolor: #193257; /* --teachR_darkBlue */
+	--highlight_1: #b9d4ef; /* #8FB9E4 --teachR_lightBlue */
+	--highlight_2: #F28CB1; /* --teachR_pink */
+	--highlight_3: #F2994A; /* --teachR_orange */
+	--highlight_4: #F2D73A; /* --teachR_yellow */
+	--highlight_5: #A8E4A5; /* --teachR_mintgreen */
+	--gray_1: #E0E0E0; /* --teachR_lightGray */
+	--gray_2: #888888; /* --teachR_gray */
+}
+
+/* dark mode (1) */
+[data-theme="dark"] {
+	--background: #1C1E26;
+	--select: #0A74DA;
+	--textcolor: #D1E3F0;
+	--highlight_1: #466A99;
+	--highlight_2: #C16D8B;
+	--highlight_3: #E08B36;
+	--highlight_4: #D1B21F;
+	--highlight_5: #75A373;
+	--gray_1: #5A5A5A;
+	--gray_2: #B3B3B3;
+}
+
+/* dark mode (2) */
+/*[data-theme="dark"] {
+	--background: #141414;
+	--select: #2861A0;
+	--textcolor: #E3E3E3;
+	--highlight_1: #5679A6;
+	--highlight_2: #C45B76;
+	--highlight_3: #D5782F;
+	--highlight_4: #C6A312;
+	--highlight_5: #629466;
+	--gray_1: #404040;
+	--gray_2: #AAAAAA;
+}*/
+
+/* dark mode (3) */
+/*[data-theme="dark"] {
+	--background: #181A1B;
+	--select: #093E70;
+	--textcolor: #C2D4DF;
+	--highlight_1: #3A566D;
+	--highlight_2: #A04C66;
+	--highlight_3: #C06A29;
+	--highlight_4: #B7980D;
+	--highlight_5: #5D7B55;
+	--gray_1: #303030;
+	--gray_2: #8F8F8F;
+}*/
+
+/* dark mode (4) */
+/*[data-theme="dark"] {
+	--background: #181A1B;
+	--select: #093E70;
+	--textcolor: #C2D4DF;
+	--highlight_1: #3A566D;
+	--highlight_2: #A04C66;
+	--highlight_3: #C06A29;
+	--highlight_4: #B7980D;
+	--highlight_5: #5D7B55;
+	--gray_1: #303030;
+	--gray_2: #8F8F8F;
+}*/

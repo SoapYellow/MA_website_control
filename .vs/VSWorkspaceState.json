@@ -1,8 +1,14 @@
 {
   "ExpandedNodes": [
     "",
-    "\\src"
+    "\\src",
+    "\\src\\components",
+    "\\src\\components\\Stepper",
+    "\\src\\constants",
+    "\\src\\features\\ConfigurationContent",
+    "\\src\\features\\SessionSettings",
+    "\\src\\features\\websocket"
   ],
-  "SelectedNode": "\\src\\app",
+  "SelectedNode": "\\src\\components\\ExportState.jsx",
   "PreviewInSolutionExplorer": false
 }

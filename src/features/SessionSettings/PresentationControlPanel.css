@@ -1,0 +1,73 @@
+/* PresentationControlPanel.css*/
+@import '../../constants/ColorCodes.css';
+
+.presentation-control-panel {
+    padding-left: 5px;
+    padding-right: 5px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 600px;
+    margin: 5px auto;
+    text-align: center;
+    color: var(--textcolor);
+    background-color: var(--background);
+}
+
+.slides-preview {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.slide-counter{
+    justify-content: center;
+    align-content: center;
+}
+
+.current-slide-preview {
+    width: 60%;
+}
+
+    .current-slide-preview img {
+        border: 2px solid red;
+        border-radius: 5px;
+        width: 95%;
+        height: 95%
+    }
+
+.next-slide-preview {
+    width: 40%;
+    height: 40%;
+}
+
+    .next-slide-preview img {
+        border: 2px solid green;
+        width: 85%;
+        height: 85%
+    }
+
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    align-content: center;
+    margin-top: 5px;
+}
+
+.button-with-left-icon .bp5-button {
+    background-color: var(--background) !important;
+    color: var(--textcolor) !important;
+}
+
+.button-with-icon {
+    margin: 0;
+    padding: 0;
+}
+
+    .button-with-icon .bp5-button{
+        background-color: var(--background) !important;
+    }
+
+        .button-with-icon .bp5-button svg {
+            color: var(--select) !important;
+        }
