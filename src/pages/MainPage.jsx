@@ -1,4 +1,6 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
+import { Navbar, NavbarGroup, NavbarHeading, Button, Menu, MenuItem } from "@blueprintjs/core";
 import Hotkeys from '../Hotkeys'
 import { Divider, NavbarHeading, Button, Menu, MenuItem } from '@blueprintjs/core';
 import '../constants/ColorCodes.css';
@@ -7,7 +9,6 @@ import Stepper from "../components/Stepper/Stepper";
 import ConfigureSessionPage from '../pages/ConfigureSessionPage';
 import TeachRPage from '../pages/TeachRPage';
 import DashboardPage from '../pages/DashboardPage';
-
 import WebsocketStatusManager from '../components/WebsocketStatus/WebsocketStatusManager';
 import SessionSettingsManager from '../features/ConfigurationContent/SessionSettingsManager';
 import useDarkMode from '../components/DarkModeToggle/DarkModeToggle';
@@ -21,7 +22,7 @@ const steps = ['Configure Session', 'Teach-R', 'End Session'];
  * 1. configuration
  * 2. actual session 
  * 3. evaluation of the session
- * 
+ * The logo is also displayed on the left and the connection status and menu on the right.
  * @returns {JSX.Element} The rendered `MainPage` component.
  */
 const MainPage = () => {
@@ -41,6 +42,14 @@ const MainPage = () => {
         }
     };
 
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [darkMode, setDarkMode] = useDarkMode();
+
+    const { saveSettings, triggerLoadFile, resetToDefaultSettings } = SessionSettingsManager();
+
+    const menuRef = useRef(null);
+    const linksRef = useRef(null);
+
     const renderPage = () => {
         switch (currentStep) {
             case 0:
@@ -59,9 +68,13 @@ const MainPage = () => {
     //    setIsMenuOpen(!isMenuOpen);
     //};
 
+    // close menus if clicked somewhere outside
     const handleClickOutside = useCallback((event) => {
         if (menuRef.current && !menuRef.current.contains(event.target)) {
             setIsMenuOpen(false);
+        }
+        if (linksRef.current && !linksRef.current.contains(event.target)) {
+            setIsLinksOpen(false);
         }
     }, []);
 
