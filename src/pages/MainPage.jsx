@@ -1,6 +1,4 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import React, { useState, useCallback, useEffect, useRef } from 'react';
-import { Navbar, NavbarGroup, NavbarHeading, Button, Menu, MenuItem } from "@blueprintjs/core";
 import Hotkeys from '../Hotkeys'
 import { Divider, NavbarHeading, Button, Menu, MenuItem } from '@blueprintjs/core';
 import '../constants/ColorCodes.css';
@@ -42,12 +40,6 @@ const MainPage = () => {
         }
     };
 
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [darkMode, setDarkMode] = useDarkMode();
-
-    const { saveSettings, triggerLoadFile, resetToDefaultSettings } = SessionSettingsManager();
-
-    const menuRef = useRef(null);
     const linksRef = useRef(null);
 
     const renderPage = () => {
@@ -62,11 +54,6 @@ const MainPage = () => {
                 return <div>Unknown Step</div>;
         }
     };
-
-    //const toggleMenu = (event) => {
-    //    event.stopPropagation();
-    //    setIsMenuOpen(!isMenuOpen);
-    //};
 
     // close menus if clicked somewhere outside
     const handleClickOutside = useCallback((event) => {
@@ -206,14 +193,6 @@ const MainPage = () => {
 
             <Divider style={{ backgroundColor: 'var(--gray_1)' }} />
 
-            {/* Stepper */}
-            {/*<div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'center', backgroundColor: 'var(--background)' }}>*/}
-            {/*    <Stepper steps={steps} currentStep={currentStep} orientation="horizontal" />*/}
-            {/*</div>*/}
-
-            {/*<Divider style={{ backgroundColor: 'var(--gray_1)' }} />*/}
-
-            {/* Main Page Content */}
             <div style={{ padding: '1rem' }}>{renderPage()}</div>
         </div>
     );
