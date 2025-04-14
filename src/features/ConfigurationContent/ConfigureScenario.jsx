@@ -62,6 +62,13 @@ const ConfigureScenario = () => {
             const loadedEvents = Array.from(xmlDoc.getElementsByTagName('ScenarioEventXML')).map(eventNode => {
                 const action = eventNode.getElementsByTagName('action')[0].textContent;
                 const [actionType, actionValue] = action.split(':'); // Decompose into sound:filename or anim:animationname
+                console.log(`SCENARIO) action: ${action}, type: ${actionType}, value: ´${actionValue.trim()}`);
+
+                // The second string (action value) seems to have an encryption problem or something similar.
+                const cleanedActionValue = actionValue.replace(/[\x00-\x1F\x7F-\x9F\u200B\u200C\u200D\uFEFF]/g, '').trim();
+
+                const action2 = action.split(':'); // Decompose into sound:filename or anim:animationname
+                console.log(`SCENARIO2) action: ${action2}, type: ${action2[0]}, value: ´${cleanedActionValue}`);
 
                 return {
                     time: eventNode.getElementsByTagName('time')[0].textContent,
@@ -77,7 +84,7 @@ const ConfigureScenario = () => {
             setShowScenarioEditor(true);
         };
 
-        reader.readAsText(file);
+        reader.readAsText(file, "UTF-8");
     };
 
     const handleSaveScenario = () => {
