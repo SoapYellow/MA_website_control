@@ -60,21 +60,51 @@ const ConfigureScenario = () => {
             const loadedScenarioName = xmlDoc.getElementsByTagName('ScenarioName')[0].textContent;
 
             const loadedEvents = Array.from(xmlDoc.getElementsByTagName('ScenarioEventXML')).map(eventNode => {
-                const action = eventNode.getElementsByTagName('action')[0].textContent;
+                const action = eventNode.getElementsByTagName('action')[0].textContent.trim();
+                let type = "";
+                let value = "";
+
+                if (action.startsWith("anim:")) {
+                    type = "anim";
+                    value = action.substring(5);
+                }
+                else if (action.startsWith("sound:")) {
+                    type = "sound";
+                    value = action.substring(6);
+                }
+                else {
+                    console.log("unknown type of action");
+                }
+
+                console.log(`SCENARIO3) action: ${action}, type: ${type}, value: ´${value}`);
+                logControlChars(value);
+                console.log(stringToHexCodes(value));
+
                 const [actionType, actionValue] = action.split(':'); // Decompose into sound:filename or anim:animationname
-                console.log(`SCENARIO) action: ${action}, type: ${actionType}, value: ´${actionValue.trim()}`);
+                const actionValue2 = action.substring(5);
+                const fgdjhjhfgdjh = "SCENARIO4)" + action + " actionType " + actionType + " actionValue " + actionValue;
+                console.log(`fgdjhfgdjhfgdjh `, fgdjhjhfgdjh);
+
+                //logControlChars(action);
+                //console.log(stringToHexCodes(action));
+
+                logControlChars(actionValue);
+                console.log(stringToHexCodes(actionValue));
+
+                logControlChars(actionValue2);
+                console.log(stringToHexCodes(actionValue2));
 
                 // The second string (action value) seems to have an encryption problem or something similar.
-                const cleanedActionValue = actionValue.replace(/[\x00-\x1F\x7F-\x9F\u200B\u200C\u200D\uFEFF]/g, '').trim();
+                const cleanedActionValue = actionValue2.replace(/[^\x20-\x7E]/g, '').trim();
 
                 const action2 = action.split(':'); // Decompose into sound:filename or anim:animationname
-                console.log(`SCENARIO2) action: ${action2}, type: ${action2[0]}, value: ´${cleanedActionValue}`);
+                console.log(`SCENARIO2) action: ${action2}, type: ${action2[0]}, value: ´${action2[1]}`);
 
                 return {
                     time: eventNode.getElementsByTagName('time')[0].textContent,
                     target: eventNode.getElementsByTagName('target')[0].textContent,
                     actionType: actionType,
-                    actionValue: actionValue,
+                    actionValue: actionValue2,
                     duration: eventNode.getElementsByTagName('duration')[0].textContent
                 };
             });
@@ -87,9 +117,31 @@ const ConfigureScenario = () => {
         reader.readAsText(file, "UTF-8");
     };
 
+    const logControlChars = (str) => {
+        for (let i = 0; i < str.length; i++) {
+            const code = str.charCodeAt(i);
+            if (code < 32 || code === 127 || (code >= 0x200B && code <= 0x200F)) {
+                console.log(`CC| Index ${i}: U+${code.toString(16).padStart(4, '0').toUpperCase()} - ${JSON.stringify(str[i])}`);
+            }
+            else
+                console.log("no controll chars found");
+        }
+    };
+
+    function stringToHexCodes(str) {
+        return Array.from(str).map(char =>
+            char.charCodeAt(0)
+                .toString(16)            
+                .padStart(4, '0')        
+                .toUpperCase()
+        ).join(' ');
+    }
+
+
     const handleSaveScenario = () => {
         const xmlContent = buildScenarioXML(scenarioName, events);
-        const blob = new Blob([xmlContent], { type: 'application/xml' });
+        const utf8Bom = '\uFEFF';
+        const blob = new Blob([utf8Bom + xmlContent], { type: 'application/xml' });
 
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
@@ -97,7 +149,6 @@ const ConfigureScenario = () => {
 
         document.body.appendChild(link);
         link.click();
-
         document.body.removeChild(link);
     };
 
@@ -107,16 +158,19 @@ const ConfigureScenario = () => {
         xmlContent += `\t<ScenarioName>${scenarioName}</ScenarioName>\n`;
 
         events.forEach((event) => {
-            const actionPrefix = event.actionType === 'sound' ? 'sound:' : 'anim:';
+            const actionType = event.actionType;
+            const actionValue = event.actionValue;
+            const actionPrefix = actionType === 'sound' ? 'sound:' : 'anim:';
+
             xmlContent += `\t<ScenarioEventXML>\n`;
             xmlContent += `\t\t<time>${event.time}</time>\n`;
             xmlContent += `\t\t<target>${event.target}</target>\n`;
-            xmlContent += `\t\t<action>${actionPrefix}${event.actionValue}</action>\n`;
+            xmlContent += `\t\t<action>${actionPrefix}${actionValue}</action>\n`;
             xmlContent += `\t\t<duration>${event.duration}</duration>\n`;
             xmlContent += `\t</ScenarioEventXML>\n`;
         });
 
-        xmlContent += `</ScenarioSequenceXML>`;
+        xmlContent += `</ScenarioSequenceXML>\n`;
         return xmlContent;
     };
 
