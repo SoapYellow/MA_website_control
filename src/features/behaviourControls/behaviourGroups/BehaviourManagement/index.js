@@ -6,7 +6,7 @@ import ToggleAll from './ToggleAll'
 import ContextOptions from './ContextOptions'
 import SendBehaviour from './SendBehaviour'
 
-const BehaviourManagement = () => { //
+const BehaviourManagement = () => {
   return (
     <div>
       <div className="btn-group mt-2">

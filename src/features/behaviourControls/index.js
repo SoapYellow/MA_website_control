@@ -9,7 +9,7 @@ import Group from './Group'
 /**
  * Widget which groups all behaviour controls.
  */
-const BehaviourControls = () => { // 
+const BehaviourControls = () => {
   let group = useSelector(selectCurrentGroup)
 
   return (

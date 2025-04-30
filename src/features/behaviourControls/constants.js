@@ -2,7 +2,7 @@ export const behaviourColors = {}
 export const impulseColor = {}
 export const themeColor = {}
 
-export const toHex = { //
+export const toHex = {
   'light': '#F7F7f7',
   'success': '#5CB85C',
   'info': '#5BC0DE',

@@ -96,7 +96,7 @@ const TeachRPage = ({ onNext }) => {
                         <CollapsibleSection position="bottom" title="Circumstances" size={320} collapsible={true}>
                             <FeatureCard title='Teaching subject' collapsible={true} ><ThemeSelectionPanel /></FeatureCard>
                             <FeatureCard title='Scenario' collapsible={true} ><ScenarioSelectionPanel /></FeatureCard>
-                            <FeatureCard title='Actions for virtual Students' collapsible={true} ><BehaviourManagement /></FeatureCard> {/* Hier */}
+                            <FeatureCard title='Actions for virtual Students' collapsible={true} ><BehaviourManagement /></FeatureCard>
                             <FeatureCard title='Evaluation of Teacher Actions' collapsible={true} ><ImpulseControls/></FeatureCard>
                             {/*<FeatureCard title='Bottom 3' collapsible={true} >Insert idea for bottom content here!</FeatureCard>*/}
                         </CollapsibleSection>
