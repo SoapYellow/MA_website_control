@@ -34,6 +34,7 @@ const BehaviourButton = ({ behaviour, type, selectedImpulse }) => {
                     dispatch(setBehaviour({ behaviour, type, students }));
                 }
             }}
+            style={{ padding: '5px 4px', fontSize: '14px' }}
         >
             {behaviour}
         </button>

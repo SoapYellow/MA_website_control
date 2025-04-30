@@ -82,6 +82,7 @@ const TeachRPage = ({ onNext }) => {
                     <FeatureCard title='Weather' collapsible={true} ><Weather /></FeatureCard>
                     <FeatureCard title='School Gong' collapsible={true} ><SchoolGong/></FeatureCard>
                     <FeatureCard title='Presentation' collapsible={true} ><PresentationControlPanel/></FeatureCard>
+                    <FeatureCard title='Volume' collapsible={true} ><VolumeSlider/></FeatureCard>
                 </CollapsibleSection>
                 <Divider/>
                 {/* Classroom in the center */}

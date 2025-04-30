@@ -24,7 +24,7 @@ export const warning = ['Eating', 'Drinking', 'Playing', 'Staring', 'Tapping']
 warning.forEach(b => behaviourColors[b] = WARNING)
 
 export const DANGER = 'danger'
-export const bad = ['Hitting', 'Throwing', 'Chatting', 'HeatUpSubstanceWrong', 'FineKnobToMainKnob', 'UseLighterExplosion']
+export const bad = ['Hitting', 'Throwing', 'Chatting', 'Chatting+', 'HeatUpSubstanceWrong', 'FineKnobToMainKnob', 'UseLighterExplosion']
 bad.forEach(b => behaviourColors[b] = DANGER)
 
 export const IMPULSE = 'info'
