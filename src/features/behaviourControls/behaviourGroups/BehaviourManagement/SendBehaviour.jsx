@@ -23,16 +23,21 @@ const SendBehaviour = () => {
                 questions: qs.map(q => q.question),
                 students: qs.map(q => q.id)
             })
+        } else if (behaviour === "Chatting+") {
+            console.log(`CHATTING+ selected`);
+            behaviour = "Idle"; // DEBUG
+            action = triggerBehaviour({ behaviour, type }); // DEBUG
         } else {
             action = triggerBehaviour({ behaviour, type })
         }
-        
+        console.log(`behaviour: ${behaviour}`); // DEBUG
+
         dispatch(action)
         dispatch(unsetBehaviour())
     }
 
     return (
-        <button className="btn btn-success ml-3" onClick={onClick}>Trigger Behaviour</button>
+        <button className="btn btn-primary ml-3" onClick={onClick}>Trigger Behaviour</button>
     )
 }
 

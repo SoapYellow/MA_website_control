@@ -2,11 +2,13 @@
   "ExpandedNodes": [
     "",
     "\\src",
-    "\\src\\components",
     "\\src\\components\\MenuBar",
     "\\src\\constants",
+    "\\src\\features",
+    "\\src\\features\\behaviourControls",
+    "\\src\\features\\behaviourControls\\behaviourGroups",
+    "\\src\\features\\behaviourControls\\behaviourGroups\\BehaviourManagement",
     "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\components\\MenuBar\\MenuBar.jsx",
   "PreviewInSolutionExplorer": false
 }

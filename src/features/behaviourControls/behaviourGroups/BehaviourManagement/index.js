@@ -40,10 +40,10 @@ const BehaviourManagement = () => {
             <div className="mt-4" />
             <span className="h6">
                 Action Details
-                <span className='ml-3'><ToggleAll /></span>
-                <SendBehaviour />
+                <span className='ml-3'><ToggleAll/></span>
+                <SendBehaviour/>
             </span>
-            <ContextOptions />
+            <ContextOptions/>
         </div>
     )
 }
