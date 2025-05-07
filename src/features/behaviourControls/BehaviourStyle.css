@@ -1,0 +1,28 @@
+/* BehaviourStyle.css */
+@import '../../constants/ColorCodes.css';
+
+.buttonGroupContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-bottom: 5px;
+}
+
+.actionDetailsLeft {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.additionalInputContainer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.bottomRow {
+    margin-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

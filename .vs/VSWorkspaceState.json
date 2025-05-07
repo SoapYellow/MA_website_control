@@ -2,13 +2,14 @@
   "ExpandedNodes": [
     "",
     "\\src",
-    "\\src\\components\\MenuBar",
     "\\src\\constants",
     "\\src\\features",
     "\\src\\features\\behaviourControls",
     "\\src\\features\\behaviourControls\\behaviourGroups",
     "\\src\\features\\behaviourControls\\behaviourGroups\\BehaviourManagement",
+    "\\src\\features\\behaviourControls\\behaviourGroups\\BehaviourManagement\\contextOptions\\AskQuestionContext",
     "\\src\\pages"
   ],
+  "SelectedNode": "\\src\\features\\behaviourControls\\behaviourGroups\\BehaviourManagement",
   "PreviewInSolutionExplorer": false
 }

@@ -31,6 +31,12 @@ const BehaviourButton = ({ behaviour, type, selectedImpulse }) => {
                     dispatch(setBehaviour({ behaviour: selectedImpulse, type, students }));
                 } else {
                     console.log(`Behaviour button clicked: behaviour=${behaviour}, type=${type}`);
+                    if (behaviour === `Chatting+`) {
+                        console.log("CHATTING+");
+                    }
+                    else {
+                        console.log("OTHER BEHAVIOUR");
+                    }
                     dispatch(setBehaviour({ behaviour, type, students }));
                 }
             }}
