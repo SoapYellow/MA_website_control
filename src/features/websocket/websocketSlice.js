@@ -11,6 +11,7 @@ import { requestThemes } from '../SessionSettings/ThemeSelectionPanel'
 import { setScenarios } from '../SessionSettings/ScenarioSlice'
 import { requestScenarios } from '../SessionSettings/ScenarioSelectionPanel'
 import { setScriptInfoList, updateScriptLog } from '../SessionSettings/DataCollectionSlice'
+import { requestAskQuestions, requestChattingSoundFiles, setAskQuestions, setChattingSoundFiles } from '../behaviourControls/behaviourControlsSlice'
 import { sendConfigurationParameters, sendDataCollectionParameters, sendSpeechtoolsParameters, setNoiseLevel } from '../ConfigurationContent/ConfigurationOptionsSlice'
 
  
@@ -167,6 +168,12 @@ const messageHandlers = dispatch => ({
     updateScriptInfoEntry: (payload) => {
         const parsedPayload = typeof payload === "string" ? JSON.parse(payload) : payload;
         dispatch(updateScriptLog(parsedPayload));
+    },
+    setAksQuestionsByUnity: (payload) => {
+        dispatch(setAskQuestions(payload))
+    },
+    setChattingSoundFilesByUnity: (payload) => {
+        dispatch(setChattingSoundFiles(payload))
     }
 });
 
@@ -203,6 +210,8 @@ export const initSocket = (retry = false) => dispatch => {
             dispatch(sendSpeechtoolsParameters());
             requestThemes();
             requestScenarios();
+            requestAskQuestions();
+            requestChattingSoundFiles();
         }
 
         // Check available handlers after connection

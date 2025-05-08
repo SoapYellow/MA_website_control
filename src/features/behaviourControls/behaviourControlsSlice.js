@@ -12,7 +12,9 @@ const behaviourControlsSlice = createSlice({
         impulse: undefined,
         skipIntro: false,
         impulseButtonTexts: [],
-        context: { askQuestion: {} }
+        context: { askQuestion: {} },
+        askQuestionOptions: [],
+        chattingSoundOptions: []
     },
 
     reducers: {
@@ -63,9 +65,30 @@ const behaviourControlsSlice = createSlice({
         setContext: (state, action) => {
             let context = state.context[action.payload.context]
             context[action.payload.key] = action.payload.value
+        },
+
+        setAskQuestions: (state, action) => {
+            state.askQuestionOptions = action.payload;
+        },
+        setChattingSoundFiles: (state, action) => {
+            state.chattingSoundOptions = action.payload;
         }
     }
-})
+});
+
+// Request questions from Unity
+export const requestAskQuestions = () => {
+    console.log('ABC Requesting questions for AskQuestion from Unity...');
+/*    emit('requestAskQuestions');*/
+    emit({ type: 'requestAskQuestions' })
+};
+
+// Request chatting sound files from Unity
+export const requestChattingSoundFiles = () => {
+    console.log('ABC Requesting soundfiles for chatting+ from Unity...');
+    /*emit('requestChattingSoundFiles');*/
+    emit({ type: 'requestChattingSoundFiles' })
+};
 
 export const { setGroup, setBehaviour, toggleIntro, setImpulseButtonText, setContext } = behaviourControlsSlice.actions
 
@@ -80,5 +103,9 @@ export const selectType = state => state.behaviourControls.type
 export const selectSkipIntro = state => state.behaviourControls.skipIntro
 export const selectImpulseButtonTexts = state => state.behaviourControls.impulseButtonTexts
 export const selectContext = context => state => state.behaviourControls.context[context]
+
+export const { setAskQuestions, setChattingSoundFiles } = behaviourControlsSlice.actions;
+export const selectAskQuestionOptions = (state) => state.behaviourControls.askQuestionOptions;
+export const selectChattingSoundOptions = (state) => state.behaviourControls.chattingSoundOptions;
 
 export default behaviourControlsSlice.reducer

@@ -17,7 +17,7 @@ import VolumeSlider from '../features/SessionSettings/VolumeSlider';
 import PresentationControlPanel from '../features/SessionSettings/PresentationControlPanel';
 
 {/* Bottom */ }
-import BehaviourManagement from '../features/behaviourControls/behaviourGroups/BehaviourManagement/'
+import BehaviourManagement from '../features/behaviourControls/behaviourGroups/BehaviourManagement/BehaviourManagement'
 import ImpulseControls from '../features/behaviourControls/behaviourGroups/ImpulseControls'
 {/* Right */ }
 import DataCollectionControlPanel from '../features/SessionSettings/DataCollectionControlPanel';
