@@ -39,7 +39,7 @@ behaviourColors['evoke'] = IMPULSE;
 
 export const THEME_SELECTION = 'primary'
 export const themes = [
-  'TestThema', 'Bismarck', 'Wende', 'achterMai', 'Bunsenbrenner','Nachfrageverschiebung','Französisch1','Französisch2','Französisch3','Französisch4','Französisch5','Spanisch1','Spanisch2','Spanisch3','Spanisch4','Spanisch5',
+  'TestThema', 'Bismarck', 'Wende', 'achterMai', 'Bunsenbrenner', 'Bunsenbrenner_1', 'Bunsenbrenner_2', 'Bunsenbrenner_3', 'Bunsenbrenner_4', 'Bunsenbrenner_5', 'Bunsenbrenner_6','Nachfrageverschiebung','Französisch1','Französisch2','Französisch3','Französisch4','Französisch5','Spanisch1','Spanisch2','Spanisch3','Spanisch4','Spanisch5',
   'Englisch_Unterricht_1', 'Englisch_Unterricht_2', 'Englisch_Unterricht_3', 'Englisch_Unterricht_4', 'Englisch_Unterricht_5', 'Englisch_Unterricht_6', 
 ]
 themes.forEach(b => behaviourColors[b] = THEME_SELECTION)
