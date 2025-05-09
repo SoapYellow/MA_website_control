@@ -26,6 +26,7 @@ const BehaviourButton = ({ behaviour, type, selectedImpulse }) => {
             className={`btn btn-${color} ${active && 'active'}`}
             type='button'
             onClick={() => {
+                console.log(`CLICKED BUTTON: ${behaviour}, selectedImpulse=${selectedImpulse}`);
                 if (behaviour === "evoke") {
                     console.log(`Evoke button clicked with impulse=${selectedImpulse}`);
                     dispatch(setBehaviour({ behaviour: selectedImpulse, type, students }));

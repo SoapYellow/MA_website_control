@@ -88,6 +88,18 @@ const BehaviourManagement = () => {
             <ButtonGroup className="buttonGroupContainer">
                 {bad.map(b => <BehaviourButton key={b} behaviour={b} />)}
             </ButtonGroup>
+            {/*<div className="btn-group mt-2">*/}
+            {/*    {goodBehaviours.map(b => <BehaviourButton key={b} behaviour={b} />)}*/}
+            {/*</div>*/}
+            {/*<br />*/}
+            {/*<div className="btn-group mt-2">*/}
+            {/*    {goodBehaviours.map(b => <BehaviourButton key={b} behaviour={b} />)}*/}
+            {/*</div>*/}
+            {/*<br />*/}
+            {/*<div className="btn-group mt-2">*/}
+            {/*    {badBehaviours.map(b => <BehaviourButton key={b} behaviour={b} />)}*/}
+            {/*</div>*/}
+
 
             <div className="additionalInputContainer">
                 <span>AskQuestion:</span>

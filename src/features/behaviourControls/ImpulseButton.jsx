@@ -1,5 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { useDispatch, useSelector } from 'react-redux'
+import { findSelectedStudents } from '../classState/studentsSlice'
+import { setBehaviour } from './behaviourControlsSlice'
 import { behaviourColors } from './constants';
 
 /**
@@ -7,6 +10,8 @@ import { behaviourColors } from './constants';
  * @param {*} props 
  */
 const ImpulseButton = ({ impulse, type, setSelectedImpulse }) => {
+    const dispatch = useDispatch()
+    const students = useSelector(findSelectedStudents)
     let color = behaviourColors[impulse];
     let symbol = impulse === "positive" ? "+" : impulse === "neutral" ? "~" : impulse === "negative" ? "-" : "";
 
@@ -39,6 +44,7 @@ const ImpulseButton = ({ impulse, type, setSelectedImpulse }) => {
             onClick={() => {
                 console.log(`Impulse button clicked: impulse=${impulse}, type=${type}`);
                 setSelectedImpulse(impulse);  // Speichern des Impulses in der Elternkomponente
+                dispatch(setBehaviour({ behaviour: impulse, type:"impulse", students }))
             }}
             style={buttonStyle}>
             <span style={symbolStyle}>{symbol}</span>

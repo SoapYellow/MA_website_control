@@ -7,9 +7,10 @@
     "\\src\\features\\behaviourControls",
     "\\src\\features\\behaviourControls\\behaviourGroups",
     "\\src\\features\\behaviourControls\\behaviourGroups\\BehaviourManagement",
-    "\\src\\features\\behaviourControls\\behaviourGroups\\BehaviourManagement\\contextOptions\\AskQuestionContext",
+    "\\src\\features\\SessionSettings",
+    "\\src\\features\\websocket",
     "\\src\\pages"
   ],
-  "SelectedNode": "\\src\\features\\behaviourControls\\behaviourGroups\\BehaviourManagement",
+  "SelectedNode": "\\src\\features\\behaviourControls\\ImpulseButton.jsx",
   "PreviewInSolutionExplorer": false
 }

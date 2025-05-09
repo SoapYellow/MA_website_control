@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { evoke, impulses, toHex } from '../constants'
 import BehaviourButton from '../BehaviourButton'
 import ImpulseButton from '../ImpulseButton'
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
+
 import {selectImpulseButtonTexts, selectImpulse } from '../behaviourControlsSlice';
 import TeachRTooltip from "../../../components/Tooltip/TeachRTooltip" 
 
