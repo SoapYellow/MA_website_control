@@ -5,4 +5,4 @@ export const messageTypes = [INIT_STUDENTS, STOP_STUDENT].reduce(
   {}
 )
 
-export const uri = 'ws://localhost:10000'
+export const uri = 'ws://0.0.0.1:10000'

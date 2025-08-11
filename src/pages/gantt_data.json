@@ -1,0 +1,981 @@
+[
+  {
+    "x": "Student 1",
+    "y": [
+      1752211138791.87,
+      1752212038791.87
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "48i37o8k"
+  },
+  {
+    "x": "Student 2",
+    "y": [
+      1752177673474.5198,
+      1752178573474.5198
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "2kis19bi"
+  },
+  {
+    "x": "Student 3",
+    "y": [
+      1752208305420.4873,
+      1752209205420.4873
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "v3z8w0eq"
+  },
+  {
+    "x": "Student 4",
+    "y": [
+      1752207676028.6848,
+      1752208576028.6848
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "sp5esumj"
+  },
+  {
+    "x": "Student 5",
+    "y": [
+      1752202915398.443,
+      1752203815398.443
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "2e03ju4s"
+  },
+  {
+    "x": "Student 6",
+    "y": [
+      1752206904703.7847,
+      1752207804703.7847
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "5ur73d3q"
+  },
+  {
+    "x": "Student 7",
+    "y": [
+      1752177671514.5488,
+      1752178571514.5488
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "om7kjhytj"
+  },
+  {
+    "x": "Student 8",
+    "y": [
+      1752186820996.0903,
+      1752187720996.0903
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "dqy136y3g"
+  },
+  {
+    "x": "Student 9",
+    "y": [
+      1752211905061.265,
+      1752212805061.265
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "4pr3lk8m"
+  },
+  {
+    "x": "Student 10",
+    "y": [
+      1752211206052.2036,
+      1752212106052.2036
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "s5mbhe24"
+  },
+  {
+    "x": "Student 11",
+    "y": [
+      1752206803596.2158,
+      1752207703596.2158
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "62xwgvai"
+  },
+  {
+    "x": "Student 12",
+    "y": [
+      1752183912567.5671,
+      1752184812567.5671
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "vg2ha9df"
+  },
+  {
+    "x": "Student 13",
+    "y": [
+      1752200170826.763,
+      1752201070826.763
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "ctjzmoyf"
+  },
+  {
+    "x": "Student 14",
+    "y": [
+      1752205620732.5767,
+      1752206520732.5767
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "fonma6z2"
+  },
+  {
+    "x": "Student 15",
+    "y": [
+      1752184015027.6824,
+      1752184915027.6824
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "1tahujh8"
+  },
+  {
+    "x": "Student 16",
+    "y": [
+      1752185327103.4402,
+      1752186227103.4402
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "ofdstchqi"
+  },
+  {
+    "x": "Student 17",
+    "y": [
+      1752193119187.3113,
+      1752194019187.3113
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "m7ehlslm"
+  },
+  {
+    "x": "Student 18",
+    "y": [
+      1752180881967.1445,
+      1752181781967.1445
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "dn9xw2x5"
+  },
+  {
+    "x": "Student 19",
+    "y": [
+      1752209911055.293,
+      1752210811055.293
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "ztt625df"
+  },
+  {
+    "x": "Student 20",
+    "y": [
+      1752199090468.4243,
+      1752199990468.4243
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "yjdlgf9s"
+  },
+  {
+    "x": "Student 21",
+    "y": [
+      1752190440669.678,
+      1752191340669.678
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "7l2uim5j"
+  },
+  {
+    "x": "Student 22",
+    "y": [
+      1752183458194.731,
+      1752184358194.731
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "va2hger2j"
+  },
+  {
+    "x": "Student 23",
+    "y": [
+      1752197872754.4,
+      1752198772754.4
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "wguq7oq5"
+  },
+  {
+    "x": "Student 24",
+    "y": [
+      1752178505396.724,
+      1752179405396.724
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "4hkiauan"
+  },
+  {
+    "x": "Student 25",
+    "y": [
+      1752198041304.9211,
+      1752198941304.9211
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "h92r3x2f"
+  },
+  {
+    "x": "Student 26",
+    "y": [
+      1752185874737.5886,
+      1752186774737.5886
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "f3jyaujug"
+  },
+  {
+    "x": "Student 27",
+    "y": [
+      1752191126692.8474,
+      1752192026692.8474
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "ajbk345k"
+  },
+  {
+    "x": "Student 28",
+    "y": [
+      1752208703824.4792,
+      1752209603824.4792
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "umincqbk"
+  },
+  {
+    "x": "Student 29",
+    "y": [
+      1752197596768.6113,
+      1752198496768.6113
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "hua0f76t"
+  },
+  {
+    "x": "Student 30",
+    "y": [
+      1752190313049.4502,
+      1752191213049.4502
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "btrgtm9b"
+  },
+  {
+    "x": "Student 23",
+    "y": [
+      1752194008088.9268,
+      1752194908088.9268
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "kwqjqaeb"
+  },
+  {
+    "x": "Student 5",
+    "y": [
+      1752213886677.202,
+      1752214786677.202
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "175smor8"
+  },
+  {
+    "x": "Student 26",
+    "y": [
+      1752176451953.3381,
+      1752177351953.3381
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "56v0142l"
+  },
+  {
+    "x": "Student 9",
+    "y": [
+      1752206251138.3118,
+      1752207151138.3118
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "uip72o07"
+  },
+  {
+    "x": "Student 9",
+    "y": [
+      1752191198020.3406,
+      1752192098020.3406
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "lr3kwyng"
+  },
+  {
+    "x": "Student 13",
+    "y": [
+      1752208854406.9722,
+      1752209754406.9722
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "spo1adsy"
+  },
+  {
+    "x": "Student 19",
+    "y": [
+      1752190196795.9631,
+      1752191096795.9631
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "ohy0kho2"
+  },
+  {
+    "x": "Student 27",
+    "y": [
+      1752177090460.399,
+      1752177990460.399
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "l2lj6ulx"
+  },
+  {
+    "x": "Student 16",
+    "y": [
+      1752189778329.2964,
+      1752190678329.2964
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "rzxjx17i"
+  },
+  {
+    "x": "Student 13",
+    "y": [
+      1752204293951.761,
+      1752205193951.761
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "5mdo5zk6"
+  },
+  {
+    "x": "Student 10",
+    "y": [
+      1752213401676.282,
+      1752214301676.282
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "z34ki5osf"
+  },
+  {
+    "x": "Student 25",
+    "y": [
+      1752203963261.2183,
+      1752204863261.2183
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "q4gi2rbbk"
+  },
+  {
+    "x": "Student 19",
+    "y": [
+      1752208447292.3926,
+      1752209347292.3926
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "3nzfx7gz"
+  },
+  {
+    "x": "Student 27",
+    "y": [
+      1752174224607.2485,
+      1752175124607.2485
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "90f451mo"
+  },
+  {
+    "x": "Student 19",
+    "y": [
+      1752183623026.9114,
+      1752184523026.9114
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "u7wgpql6"
+  },
+  {
+    "x": "Student 7",
+    "y": [
+      1752203666963.836,
+      1752204566963.836
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "a2c9h2c6"
+  },
+  {
+    "x": "Student 16",
+    "y": [
+      1752182301688.6746,
+      1752183201688.6746
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "b3bn6ucu"
+  },
+  {
+    "x": "Student 7",
+    "y": [
+      1752198630103.3796,
+      1752199530103.3796
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "2ilwiwo8"
+  },
+  {
+    "x": "Student 10",
+    "y": [
+      1752177613542.0117,
+      1752178513542.0117
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "ydtzkvhd"
+  },
+  {
+    "x": "Student 4",
+    "y": [
+      1752188610766.9514,
+      1752189510766.9514
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "jkuft0c"
+  },
+  {
+    "x": "Student 13",
+    "y": [
+      1752180425593.4875,
+      1752181325593.4875
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "97e5j4j8"
+  },
+  {
+    "x": "Student 10",
+    "y": [
+      1752212683807.2283,
+      1752213583807.2283
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "ntc7dogej"
+  },
+  {
+    "x": "Student 3",
+    "y": [
+      1752212811077.4094,
+      1752213711077.4094
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "iroxk57l"
+  },
+  {
+    "x": "Student 16",
+    "y": [
+      1752197172606.9292,
+      1752198072606.9292
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "vfcqt58c"
+  },
+  {
+    "x": "Student 19",
+    "y": [
+      1752211741161.2156,
+      1752212641161.2156
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "mw5p90jr"
+  },
+  {
+    "x": "Student 8",
+    "y": [
+      1752216662028.9524,
+      1752217562028.9524
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "vyasym0s"
+  },
+  {
+    "x": "Student 25",
+    "y": [
+      1752182143931.0176,
+      1752183043931.0176
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "c8mcuexd"
+  },
+  {
+    "x": "Student 11",
+    "y": [
+      1752206630029.1133,
+      1752207530029.1133
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "onm8mx3lj"
+  },
+  {
+    "x": "Student 20",
+    "y": [
+      1752183116487.159,
+      1752184016487.159
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "ghjssg32"
+  },
+  {
+    "x": "Student 28",
+    "y": [
+      1752194066872.6316,
+      1752194966872.6316
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "1w0zjtig"
+  },
+  {
+    "x": "Student 10",
+    "y": [
+      1752211492761.6296,
+      1752212392761.6296
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "w318bm67"
+  },
+  {
+    "x": "Student 20",
+    "y": [
+      1752192434359.8633,
+      1752193334359.8633
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "n77lcpkzk"
+  },
+  {
+    "x": "Student 8",
+    "y": [
+      1752183730039.1013,
+      1752184630039.1013
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "m6u5w5ot"
+  },
+  {
+    "x": "Student 11",
+    "y": [
+      1752200399159.4817,
+      1752201299159.4817
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "0yf4qjn2"
+  },
+  {
+    "x": "Student 11",
+    "y": [
+      1752206086132.4934,
+      1752206986132.4934
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "tgd580de"
+  },
+  {
+    "x": "Student 11",
+    "y": [
+      1752208451178.1257,
+      1752209351178.1257
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "ps7aue39"
+  },
+  {
+    "x": "Student 12",
+    "y": [
+      1752188684794.7253,
+      1752189584794.7253
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "yosp7s2j"
+  },
+  {
+    "x": "Student 22",
+    "y": [
+      1752195442080.2026,
+      1752196342080.2026
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "abdccly3"
+  },
+  {
+    "x": "Student 8",
+    "y": [
+      1752194168665.352,
+      1752195068665.352
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "1s0o2qn9k"
+  },
+  {
+    "x": "Student 5",
+    "y": [
+      1752216318183.7637,
+      1752217218183.7637
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "0mucbaf6"
+  },
+  {
+    "x": "Student 16",
+    "y": [
+      1752191171109.0212,
+      1752192071109.0212
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "yf4uak0vl"
+  },
+  {
+    "x": "Student 5",
+    "y": [
+      1752175294920.3948,
+      1752176194920.3948
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "638iay8i"
+  },
+  {
+    "x": "Student 8",
+    "y": [
+      1752182446777.3245,
+      1752183346777.3245
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "fr06u8p7"
+  },
+  {
+    "x": "Student 12",
+    "y": [
+      1752207308094.9744,
+      1752208208094.9744
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "ndhiupy4"
+  },
+  {
+    "x": "Student 21",
+    "y": [
+      1752181861199.469,
+      1752182761199.469
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "jzmxmtzp"
+  },
+  {
+    "x": "Student 9",
+    "y": [
+      1752186086907.3057,
+      1752186986907.3057
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "hw3np2oe"
+  },
+  {
+    "x": "Student 27",
+    "y": [
+      1752203055931.6545,
+      1752203955931.6545
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "735oucab"
+  },
+  {
+    "x": "Student 16",
+    "y": [
+      1752191025151.012,
+      1752191925151.012
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "fc4hdntk"
+  },
+  {
+    "x": "Student 6",
+    "y": [
+      1752189321251.3723,
+      1752190221251.3723
+    ],
+    "status": "Medium",
+    "fillColor": "#f1c40f",
+    "label": "Chatting",
+    "rangeName": "5rxtjbzu"
+  },
+  {
+    "x": "Student 7",
+    "y": [
+      1752182155989.797,
+      1752183055989.797
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "zxbztkon"
+  },
+  {
+    "x": "Student 24",
+    "y": [
+      1752204541676.358,
+      1752205441676.358
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "mx7xztjq"
+  },
+  {
+    "x": "Student 21",
+    "y": [
+      1752191357488.7654,
+      1752192257488.7654
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "casltvmk"
+  },
+  {
+    "x": "Student 8",
+    "y": [
+      1752194955024.3267,
+      1752195855024.3267
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "phbj6fkv"
+  },
+  {
+    "x": "Student 19",
+    "y": [
+      1752183963910.922,
+      1752184863910.922
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "ckelhg0g"
+  },
+  {
+    "x": "Student 15",
+    "y": [
+      1752198375580.028,
+      1752199275580.028
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "nxhahw5s"
+  },
+  {
+    "x": "Student 4",
+    "y": [
+      1752187787318.5454,
+      1752188687318.5454
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "23vqnlb6"
+  },
+  {
+    "x": "Student 14",
+    "y": [
+      1752200456445.1545,
+      1752201356445.1545
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "1yoj5u2o"
+  },
+  {
+    "x": "Student 6",
+    "y": [
+      1752178889640.471,
+      1752179789640.471
+    ],
+    "status": "Severe",
+    "fillColor": "#e74c3c",
+    "label": "Challenging Teachers",
+    "rangeName": "qm67kflr"
+  },
+  {
+    "x": "Student 4",
+    "y": [
+      1752175074716.164,
+      1752175974716.164
+    ],
+    "status": "Slight",
+    "fillColor": "#3498db",
+    "label": "Drinking",
+    "rangeName": "gpg4f86x"
+  }
+]

@@ -22,7 +22,7 @@ const WebSocketState = () => {
 
   useEffect(() => {
     connect()
-  })
+  },[])
 
   return (
     <button

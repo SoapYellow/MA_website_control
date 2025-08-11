@@ -1,0 +1,57 @@
+.chart-wrapper {
+    position: relative;
+    height: 400px; /* or same height as your charts */
+    overflow: hidden;
+  }
+  
+  .chart-view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+    opacity: 0;
+  }
+  
+  .chart-view.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+.apexcharts-toolbar {
+  position: fixed !important;
+  top: 50% !important;
+  right: 16px;
+  transform: translateY(-50%); /* ✅ Vertically center */
+  
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px;
+
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
+}
+
+.apexcharts-toolbar-icon.active {
+  filter: brightness(60%) !important;
+  transition: filter 0.2s ease;
+}
+
+.apexcharts-toolbar .custom-analysis-btn:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  background: #333;
+  color: rgb(255, 255, 255);
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 4px;
+  top: -50%;
+  right: 0;
+  white-space: nowrap;
+  z-index: 9999;
+}
+

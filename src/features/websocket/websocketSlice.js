@@ -22,8 +22,13 @@ export const websocketSlice = createSlice({
         error: '',
         connecting: false,
         availableHandlers: {},
-        controllers: []
+        controllers: [],
+        heartRateData: [],
+        studentNames: [],
+        initialTeacherPosition: [],
+        behaviourData:[]
     },
+
     reducers: {
         connectionState: (state, action) => ({ ...state, status: action.payload, connecting: false }),
         socketError: (state, action) => ({ ...state, error: action.payload }),
@@ -35,11 +40,18 @@ export const websocketSlice = createSlice({
         setControllers: (state, action) => {
             console.log("Received controllers:", action.payload);
             return { ...state, controllers: action.payload };
-        }
+        },
+        setHeartRateData: (state, action) => {state.heartRateData = action.payload;
+        },
+        setStudentNames: (state,action) => {state.studentNames = action.payload;},
+        setStudentPosition: (state, action) => {state.studentPosition = action.payload;},
+        setInitialTeacherPosition: (state, action) => { state.initialTeacherPosition = action.payload; },
+        setBehaviourData: (state, action) => {state.behaviourData = action.payload;}
     }
 })
 
-export const { connectionState, socketError, tryConnect, setAvailableHandlers, setControllers } = websocketSlice.actions
+export const { connectionState, socketError, tryConnect, setAvailableHandlers, setControllers, 
+    setHeartRateData, setStudentNames, setStudentPosition, setInitialTeacherPosition, setBehaviourData} = websocketSlice.actions
 
 let socket
 
@@ -174,6 +186,69 @@ const messageHandlers = dispatch => ({
     },
     setChattingSoundFilesByUnity: (payload) => {
         dispatch(setChattingSoundFiles(payload))
+    },
+
+     HeartRateData: (payload) => {
+        console.log("[HeartRateData] Received payload:", payload);
+
+        const parsed = payload.map(entry => ({
+            timestamp: new Date(entry.timestamp),
+            heartRate: parseInt(entry.heartRate, 10)
+        }));
+
+        dispatch(setHeartRateData(parsed));
+        console.table(parsed);
+    },
+
+
+    StudentPosition: (payload) => {
+    console.log("[StudentPosition] Received payload:", payload);
+
+    const studentNames = Object.keys(payload);
+    const studentPosition = Object.entries(payload).reduce((acc, [name, coords]) => {
+        acc[name] = { x: coords.x, y: coords.y };
+        return acc;
+    }, {});
+
+    console.log("Parsed student names:", studentNames);
+    console.log("Parsed student positions:", studentPosition);
+
+    // Optional: store both in Redux or context
+    dispatch(setStudentNames(studentNames));
+    dispatch(setStudentPosition(studentPosition));
+    },
+
+   InitialTeacherPosition: (payload) => {
+    const parsed = typeof payload === "string" ? JSON.parse(payload) : payload;
+    console.log("[Parsed InitialTeacherPosition]:", parsed);
+    dispatch(setInitialTeacherPosition(parsed));
+    },
+
+
+
+   BehaviourData: (payload) => {
+    console.log("[BehaviourData] Received payload:", payload);
+    let parsed;
+    try {
+        parsed = typeof payload === 'string' ? JSON.parse(payload) : payload;
+
+        if (!Array.isArray(parsed)) {
+            console.error("BehaviourData payload is not an array:", parsed);
+            return;
+        }
+    } catch (e) {
+        console.error("Failed to parse BehaviourData payload:", e);
+        return;
+    }
+
+    const formatted = parsed.map(entry => ({
+        timestamp: new Date(entry.timestamp),
+        activityName: entry.activityName,
+        behaviourType: entry.instructionType
+    }));
+
+    dispatch(setBehaviourData(formatted));
+    console.table("formatted behaviour data received",formatted);
     }
 });
 
@@ -192,6 +267,7 @@ export const initSocket = (retry = false) => dispatch => {
     if (socket && !retry) return // Don't run this twice
 
     socket = new WebSocket("ws://localhost:10000/SockServer")
+    
     dispatch(tryConnect())
 
     socket.onopen = e => {
@@ -229,6 +305,15 @@ export const initSocket = (retry = false) => dispatch => {
 
         if (action.type === 'syncTeacher') {
             console.log("[DEBUG] Received message: syncTeacher [shortened]");
+        }
+        else if(action.type == 'HeartRateData') {
+            console.log("[DEBUG] Heart Rate Message: Heart Rate Received", e.data);
+        } else if(action.type == 'StudentPosition') {
+            console.log("[DEBUG] Student Position:", e.data);
+        } else if (action.type == 'InitialTeacherPosition') {
+            console.log("[DEBUG] Initial Teacher Postion", e.data);
+        } else if(action.type == 'BehaviourData') {
+            console.log("[DEBUG] Behaviour Data", e.data);
         }
         else {
             console.log("[DEBUG] Received message:", e.data);
